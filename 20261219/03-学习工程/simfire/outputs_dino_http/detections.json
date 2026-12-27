@@ -1,0 +1,1848 @@
+{
+  "backend": {
+    "name": "dino_http",
+    "available": true,
+    "url": "http://127.0.0.1:18083",
+    "prompt": "fire. flames. smoke. person.",
+    "threshold": 0.3,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "description": "GroundingDINO-tiny-360p via HTTP /detect; provider reported by service (OHOS XH2A/tcim_lite).",
+    "frame_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "post_filter": {
+      "name": "bright_flame_core_pixel_fraction",
+      "min_fraction": 0.43,
+      "note": "Synthetic-scene post-filter to reject orange cone decoys mistaken for fire by DINO; retune for real data."
+    }
+  },
+  "prompt": "fire. flames. smoke. person.",
+  "threshold": 0.3,
+  "frame_count": 12,
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.8496,
+          "bbox_xyxy": [
+            443.16,
+            125.11,
+            496.84,
+            244.73
+          ],
+          "raw_label": "person",
+          "frame": 0,
+          "map_xyz": [
+            2.196490678044146,
+            2.540229796932923,
+            0.9278469685293885
+          ],
+          "ground_xy": [
+            2.196490678044146,
+            2.540229796932923
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1662,
+          "cluster_depth_m": [
+            7.961443867889893,
+            8.461443867889894
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.928,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.7917,
+          "bbox_xyxy": [
+            91.27,
+            126.21,
+            155.14,
+            266.48
+          ],
+          "raw_label": "person",
+          "frame": 0,
+          "map_xyz": [
+            -2.4478303017836,
+            1.339023279473141,
+            0.918637706290508
+          ],
+          "ground_xy": [
+            -2.4478303017836,
+            1.339023279473141
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1671,
+          "cluster_depth_m": [
+            6.767824019610068,
+            7.267824019610068
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.919,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.4876,
+          "bbox_xyxy": [
+            278.95,
+            2.72,
+            391.05,
+            185.36
+          ],
+          "raw_label": "smoke",
+          "frame": 0,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.4415,
+          "bbox_xyxy": [
+            280.92,
+            177.45,
+            337.83,
+            236.34
+          ],
+          "raw_label": "fire flames",
+          "frame": 0,
+          "flame_core_fraction": 0.5094,
+          "map_xyz": [
+            -0.15128183364868164,
+            3.477856397628784,
+            0.0
+          ],
+          "ground_xy": [
+            -0.15128183364868164,
+            3.477856397628784
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 229,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304472,
+            "lon": 121.4736994,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.4,
+          "bbox_xyxy": [
+            526.0,
+            218.03,
+            599.0,
+            277.67
+          ],
+          "flame_core_fraction": 0.4034,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 267.3,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 1,
+      "time_s": 0.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.8516,
+          "bbox_xyxy": [
+            443.16,
+            125.16,
+            496.84,
+            244.69
+          ],
+          "raw_label": "person",
+          "frame": 1,
+          "map_xyz": [
+            2.197024189932445,
+            2.5397403554853453,
+            0.9258794875888977
+          ],
+          "ground_xy": [
+            2.197024189932445,
+            2.5397403554853453
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1667,
+          "cluster_depth_m": [
+            7.958833442420251,
+            8.45883344242025
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.926,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.7786,
+          "bbox_xyxy": [
+            91.15,
+            125.02,
+            155.25,
+            267.32
+          ],
+          "raw_label": "person",
+          "frame": 1,
+          "map_xyz": [
+            -2.448092597659372,
+            1.3388663988520666,
+            0.9192292752848263
+          ],
+          "ground_xy": [
+            -2.448092597659372,
+            1.3388663988520666
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1686,
+          "cluster_depth_m": [
+            6.761720661643763,
+            7.261720661643763
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.919,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "fire",
+          "score": 0.4079,
+          "bbox_xyxy": [
+            282.36,
+            183.12,
+            336.7,
+            235.24
+          ],
+          "raw_label": "fire flames",
+          "frame": 1,
+          "flame_core_fraction": 0.5503,
+          "map_xyz": [
+            -0.15897098183631897,
+            3.491055965423584,
+            0.0
+          ],
+          "ground_xy": [
+            -0.15897098183631897,
+            3.491055965423584
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 203,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304474,
+            "lon": 121.4736993,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        },
+        {
+          "label": "smoke",
+          "score": 0.4807,
+          "bbox_xyxy": [
+            283.01,
+            2.72,
+            395.12,
+            185.36
+          ],
+          "raw_label": "smoke",
+          "frame": 1,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.3904,
+          "bbox_xyxy": [
+            526.37,
+            217.81,
+            599.26,
+            277.54
+          ],
+          "flame_core_fraction": 0.4046,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 214.5,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 2,
+      "time_s": 1.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.8493,
+          "bbox_xyxy": [
+            443.26,
+            124.85,
+            496.74,
+            244.64
+          ],
+          "raw_label": "person",
+          "frame": 2,
+          "map_xyz": [
+            2.196255625009823,
+            2.5399307517730603,
+            0.9278097846412513
+          ],
+          "ground_xy": [
+            2.196255625009823,
+            2.5399307517730603
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1666,
+          "cluster_depth_m": [
+            7.9639159569320555,
+            8.463915956932055
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.928,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.7599,
+          "bbox_xyxy": [
+            91.27,
+            125.38,
+            155.14,
+            266.62
+          ],
+          "raw_label": "person",
+          "frame": 2,
+          "map_xyz": [
+            -2.447914688854627,
+            1.3390432641728112,
+            0.918323302984575
+          ],
+          "ground_xy": [
+            -2.447914688854627,
+            1.3390432641728112
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1676,
+          "cluster_depth_m": [
+            6.751822158966875,
+            7.251822158966875
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.918,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.4834,
+          "bbox_xyxy": [
+            283.63,
+            2.55,
+            388.24,
+            183.08
+          ],
+          "raw_label": "smoke",
+          "frame": 2,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.4273,
+          "bbox_xyxy": [
+            283.46,
+            180.73,
+            336.54,
+            234.47
+          ],
+          "raw_label": "fire flames",
+          "frame": 2,
+          "flame_core_fraction": 0.5224,
+          "map_xyz": [
+            -0.15212196856737137,
+            3.504410743713379,
+            0.0
+          ],
+          "ground_xy": [
+            -0.15212196856737137,
+            3.504410743713379
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 192,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304475,
+            "lon": 121.4736994,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.4004,
+          "bbox_xyxy": [
+            526.48,
+            217.77,
+            599.14,
+            277.58
+          ],
+          "flame_core_fraction": 0.4018,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 214.4,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 3,
+      "time_s": 1.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.8554,
+          "bbox_xyxy": [
+            443.12,
+            125.02,
+            496.88,
+            244.82
+          ],
+          "raw_label": "person",
+          "frame": 3,
+          "map_xyz": [
+            2.1969214790934197,
+            2.5398257751006623,
+            0.9250350100038274
+          ],
+          "ground_xy": [
+            2.1969214790934197,
+            2.5398257751006623
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1665,
+          "cluster_depth_m": [
+            7.964083358828876,
+            8.464083358828876
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.925,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.813,
+          "bbox_xyxy": [
+            91.27,
+            125.64,
+            155.14,
+            266.35
+          ],
+          "raw_label": "person",
+          "frame": 3,
+          "map_xyz": [
+            -2.447744375081371,
+            1.3395575480781299,
+            0.9241623774955912
+          ],
+          "ground_xy": [
+            -2.447744375081371,
+            1.3395575480781299
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1668,
+          "cluster_depth_m": [
+            6.761207737371289,
+            7.261207737371289
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.924,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.4881,
+          "bbox_xyxy": [
+            286.88,
+            3.43,
+            385.0,
+            179.91
+          ],
+          "raw_label": "smoke",
+          "frame": 3,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.4286,
+          "bbox_xyxy": [
+            282.54,
+            175.1,
+            337.46,
+            235.88
+          ],
+          "raw_label": "fire flames",
+          "frame": 3,
+          "flame_core_fraction": 0.4897,
+          "map_xyz": [
+            -0.15148469060659409,
+            3.4885010719299316,
+            0.0
+          ],
+          "ground_xy": [
+            -0.15148469060659409,
+            3.4885010719299316
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 220,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304473,
+            "lon": 121.4736994,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.3741,
+          "bbox_xyxy": [
+            526.05,
+            217.88,
+            598.95,
+            277.82
+          ],
+          "flame_core_fraction": 0.4046,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 213.9,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 4,
+      "time_s": 2.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.845,
+          "bbox_xyxy": [
+            443.16,
+            124.98,
+            496.84,
+            244.86
+          ],
+          "raw_label": "person",
+          "frame": 4,
+          "map_xyz": [
+            2.1971728138183675,
+            2.539695294479041,
+            0.9279628114156581
+          ],
+          "ground_xy": [
+            2.1971728138183675,
+            2.539695294479041
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1669,
+          "cluster_depth_m": [
+            7.959321450468279,
+            8.459321450468279
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.928,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.7536,
+          "bbox_xyxy": [
+            91.27,
+            125.86,
+            155.14,
+            266.13
+          ],
+          "raw_label": "person",
+          "frame": 4,
+          "map_xyz": [
+            -2.4481105178077374,
+            1.339459350407302,
+            0.9211089989603907
+          ],
+          "ground_xy": [
+            -2.4481105178077374,
+            1.339459350407302
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1671,
+          "cluster_depth_m": [
+            6.767483073595097,
+            7.267483073595097
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.921,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.4291,
+          "bbox_xyxy": [
+            287.85,
+            3.25,
+            385.27,
+            176.75
+          ],
+          "raw_label": "smoke",
+          "frame": 4,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.4002,
+          "bbox_xyxy": [
+            283.16,
+            180.55,
+            334.96,
+            233.59
+          ],
+          "raw_label": "fire flames",
+          "frame": 4,
+          "flame_core_fraction": 0.5628,
+          "map_xyz": [
+            -0.15606515109539032,
+            3.518207550048828,
+            0.0
+          ],
+          "ground_xy": [
+            -0.15606515109539032,
+            3.518207550048828
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 177,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304476,
+            "lon": 121.4736994,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.4082,
+          "bbox_xyxy": [
+            526.37,
+            217.66,
+            599.26,
+            277.69
+          ],
+          "flame_core_fraction": 0.4039,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 210.1,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 5,
+      "time_s": 2.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.842,
+          "bbox_xyxy": [
+            443.12,
+            124.94,
+            496.88,
+            244.91
+          ],
+          "raw_label": "person",
+          "frame": 5,
+          "map_xyz": [
+            2.1968305432209734,
+            2.539813243183626,
+            0.9262696548398004
+          ],
+          "ground_xy": [
+            2.1968305432209734,
+            2.539813243183626
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1666,
+          "cluster_depth_m": [
+            7.963337080338119,
+            8.46333708033812
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.926,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.7645,
+          "bbox_xyxy": [
+            91.27,
+            125.55,
+            155.14,
+            266.44
+          ],
+          "raw_label": "person",
+          "frame": 5,
+          "map_xyz": [
+            -2.44785183077075,
+            1.339235393662037,
+            0.9218720405379515
+          ],
+          "ground_xy": [
+            -2.44785183077075,
+            1.339235393662037
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1674,
+          "cluster_depth_m": [
+            6.772984896353927,
+            7.272984896353927
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.922,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.4723,
+          "bbox_xyxy": [
+            281.91,
+            2.81,
+            388.09,
+            179.82
+          ],
+          "raw_label": "smoke",
+          "frame": 5,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.4117,
+          "bbox_xyxy": [
+            279.67,
+            179.21,
+            339.08,
+            238.45
+          ],
+          "raw_label": "fire flames",
+          "frame": 5,
+          "flame_core_fraction": 0.4548,
+          "map_xyz": [
+            -0.15322918444871902,
+            3.4374544620513916,
+            0.0
+          ],
+          "ground_xy": [
+            -0.15322918444871902,
+            3.4374544620513916
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 252,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304469,
+            "lon": 121.4736994,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.3827,
+          "bbox_xyxy": [
+            526.13,
+            218.23,
+            598.87,
+            277.82
+          ],
+          "flame_core_fraction": 0.4034,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 203.2,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 6,
+      "time_s": 3.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.8362,
+          "bbox_xyxy": [
+            443.26,
+            125.2,
+            496.74,
+            245.0
+          ],
+          "raw_label": "person",
+          "frame": 6,
+          "map_xyz": [
+            2.1970568685096827,
+            2.539848253694064,
+            0.9247841199987915
+          ],
+          "ground_xy": [
+            2.1970568685096827,
+            2.539848253694064
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1667,
+          "cluster_depth_m": [
+            7.958508177940708,
+            8.458508177940708
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.925,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.7818,
+          "bbox_xyxy": [
+            91.33,
+            125.38,
+            155.08,
+            266.62
+          ],
+          "raw_label": "person",
+          "frame": 6,
+          "map_xyz": [
+            -2.4482127906881157,
+            1.3391737268707038,
+            0.9223615034384718
+          ],
+          "ground_xy": [
+            -2.4482127906881157,
+            1.3391737268707038
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1678,
+          "cluster_depth_m": [
+            6.766255999129886,
+            7.266255999129886
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.922,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.4738,
+          "bbox_xyxy": [
+            283.63,
+            3.16,
+            386.37,
+            186.86
+          ],
+          "raw_label": "smoke",
+          "frame": 6,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.3995,
+          "bbox_xyxy": [
+            282.03,
+            179.21,
+            337.34,
+            234.93
+          ],
+          "raw_label": "fire flames",
+          "frame": 6,
+          "flame_core_fraction": 0.5195,
+          "map_xyz": [
+            -0.15330003201961517,
+            3.5045361518859863,
+            0.0
+          ],
+          "ground_xy": [
+            -0.15330003201961517,
+            3.5045361518859863
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 203,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304475,
+            "lon": 121.4736994,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.3758,
+          "bbox_xyxy": [
+            526.48,
+            217.99,
+            599.14,
+            277.71
+          ],
+          "flame_core_fraction": 0.4021,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 207.9,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 7,
+      "time_s": 3.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.8467,
+          "bbox_xyxy": [
+            443.26,
+            125.11,
+            496.74,
+            244.73
+          ],
+          "raw_label": "person",
+          "frame": 7,
+          "map_xyz": [
+            2.196564200628235,
+            2.5404207325843444,
+            0.929212435910756
+          ],
+          "ground_xy": [
+            2.196564200628235,
+            2.5404207325843444
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1660,
+          "cluster_depth_m": [
+            7.956697966075249,
+            8.45669796607525
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.929,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.8093,
+          "bbox_xyxy": [
+            91.11,
+            125.82,
+            154.98,
+            266.18
+          ],
+          "raw_label": "person",
+          "frame": 7,
+          "map_xyz": [
+            -2.4487542891802367,
+            1.3389215847201659,
+            0.921301157912658
+          ],
+          "ground_xy": [
+            -2.4487542891802367,
+            1.3389215847201659
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1669,
+          "cluster_depth_m": [
+            6.763363877466406,
+            7.263363877466406
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.921,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.5118,
+          "bbox_xyxy": [
+            282.46,
+            3.08,
+            386.91,
+            186.94
+          ],
+          "raw_label": "smoke",
+          "frame": 7,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.4155,
+          "bbox_xyxy": [
+            283.24,
+            179.23,
+            337.38,
+            235.61
+          ],
+          "raw_label": "fire flames",
+          "frame": 7,
+          "flame_core_fraction": 0.5344,
+          "map_xyz": [
+            -0.1546594649553299,
+            3.4872816801071167,
+            0.0
+          ],
+          "ground_xy": [
+            -0.1546594649553299,
+            3.4872816801071167
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 214,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304473,
+            "lon": 121.4736994,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.3802,
+          "bbox_xyxy": [
+            526.23,
+            217.99,
+            599.39,
+            277.71
+          ],
+          "flame_core_fraction": 0.4037,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 232.9,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 8,
+      "time_s": 4.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.8503,
+          "bbox_xyxy": [
+            443.12,
+            125.33,
+            496.88,
+            244.86
+          ],
+          "raw_label": "person",
+          "frame": 8,
+          "map_xyz": [
+            2.196939435807076,
+            2.540112118105273,
+            0.9237951010370532
+          ],
+          "ground_xy": [
+            2.196939435807076,
+            2.540112118105273
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1665,
+          "cluster_depth_m": [
+            7.957096523847649,
+            8.45709652384765
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.924,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.7941,
+          "bbox_xyxy": [
+            91.33,
+            125.6,
+            155.08,
+            266.4
+          ],
+          "raw_label": "person",
+          "frame": 8,
+          "map_xyz": [
+            -2.448780393600464,
+            1.3391595842595585,
+            0.9215629777175021
+          ],
+          "ground_xy": [
+            -2.448780393600464,
+            1.3391595842595585
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1670,
+          "cluster_depth_m": [
+            6.762660428678374,
+            7.262660428678374
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.922,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.5761,
+          "bbox_xyxy": [
+            285.35,
+            3.34,
+            389.65,
+            184.57
+          ],
+          "raw_label": "smoke",
+          "frame": 8,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.4485,
+          "bbox_xyxy": [
+            283.24,
+            181.03,
+            334.57,
+            233.46
+          ],
+          "raw_label": "fire flames",
+          "frame": 8,
+          "flame_core_fraction": 0.5189,
+          "map_xyz": [
+            -0.16240455210208893,
+            3.642454147338867,
+            0.0
+          ],
+          "ground_xy": [
+            -0.16240455210208893,
+            3.642454147338867
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 175,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304487,
+            "lon": 121.4736993,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.403,
+          "bbox_xyxy": [
+            526.13,
+            217.86,
+            598.87,
+            277.49
+          ],
+          "flame_core_fraction": 0.3984,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 214.5,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 9,
+      "time_s": 4.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.8556,
+          "bbox_xyxy": [
+            443.12,
+            124.89,
+            496.88,
+            244.95
+          ],
+          "raw_label": "person",
+          "frame": 9,
+          "map_xyz": [
+            2.1975993272362713,
+            2.539693998663049,
+            0.9267880058546303
+          ],
+          "ground_xy": [
+            2.1975993272362713,
+            2.539693998663049
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1672,
+          "cluster_depth_m": [
+            7.96346473611997,
+            8.46346473611997
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.927,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.7941,
+          "bbox_xyxy": [
+            91.21,
+            125.55,
+            155.2,
+            266.44
+          ],
+          "raw_label": "person",
+          "frame": 9,
+          "map_xyz": [
+            -2.447962790122311,
+            1.339025912034184,
+            0.9206866519962379
+          ],
+          "ground_xy": [
+            -2.447962790122311,
+            1.339025912034184
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1674,
+          "cluster_depth_m": [
+            6.761139922655538,
+            7.261139922655538
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.921,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.4748,
+          "bbox_xyxy": [
+            285.04,
+            2.81,
+            381.21,
+            187.73
+          ],
+          "raw_label": "smoke",
+          "frame": 9,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.3691,
+          "bbox_xyxy": [
+            282.99,
+            175.65,
+            337.32,
+            234.98
+          ],
+          "raw_label": "fire flames",
+          "frame": 9,
+          "flame_core_fraction": 0.4878,
+          "map_xyz": [
+            -0.15229475498199463,
+            3.498058557510376,
+            0.0
+          ],
+          "ground_xy": [
+            -0.15229475498199463,
+            3.498058557510376
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 201,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304474,
+            "lon": 121.4736994,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.3698,
+          "bbox_xyxy": [
+            526.13,
+            217.68,
+            598.87,
+            277.67
+          ],
+          "flame_core_fraction": 0.4039,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 205.1,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 10,
+      "time_s": 5.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.8382,
+          "bbox_xyxy": [
+            443.03,
+            125.16,
+            496.97,
+            244.69
+          ],
+          "raw_label": "person",
+          "frame": 10,
+          "map_xyz": [
+            2.1968870112129877,
+            2.539741465708873,
+            0.9261959471855196
+          ],
+          "ground_xy": [
+            2.1968870112129877,
+            2.539741465708873
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1665,
+          "cluster_depth_m": [
+            7.95741308844931,
+            8.45741308844931
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.926,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.7759,
+          "bbox_xyxy": [
+            91.21,
+            125.2,
+            155.2,
+            267.14
+          ],
+          "raw_label": "person",
+          "frame": 10,
+          "map_xyz": [
+            -2.4477591843636244,
+            1.339038234321508,
+            0.9192487677386953
+          ],
+          "ground_xy": [
+            -2.4477591843636244,
+            1.339038234321508
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1681,
+          "cluster_depth_m": [
+            6.76149218114645,
+            7.26149218114645
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.919,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.4621,
+          "bbox_xyxy": [
+            279.45,
+            3.25,
+            394.3,
+            180.09
+          ],
+          "raw_label": "smoke",
+          "frame": 10,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.41,
+          "bbox_xyxy": [
+            281.39,
+            177.03,
+            337.99,
+            236.76
+          ],
+          "raw_label": "fire flames",
+          "frame": 10,
+          "flame_core_fraction": 0.495,
+          "map_xyz": [
+            -0.15372586250305176,
+            3.472062826156616,
+            0.0
+          ],
+          "ground_xy": [
+            -0.15372586250305176,
+            3.472062826156616
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 230,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304472,
+            "lon": 121.4736994,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.3774,
+          "bbox_xyxy": [
+            526.0,
+            218.08,
+            599.0,
+            277.62
+          ],
+          "flame_core_fraction": 0.4041,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 202.5,
+      "rknn_avg_ms_50loops": null
+    },
+    {
+      "frame": 11,
+      "time_s": 5.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.8401,
+          "bbox_xyxy": [
+            443.12,
+            125.11,
+            496.88,
+            244.73
+          ],
+          "raw_label": "person",
+          "frame": 11,
+          "map_xyz": [
+            2.197049349170998,
+            2.5399721804391717,
+            0.9273111796800657
+          ],
+          "ground_xy": [
+            2.197049349170998,
+            2.5399721804391717
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1667,
+          "cluster_depth_m": [
+            7.956339588922644,
+            8.456339588922644
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.927,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-03"
+        },
+        {
+          "label": "person",
+          "score": 0.7666,
+          "bbox_xyxy": [
+            91.17,
+            125.33,
+            154.92,
+            267.01
+          ],
+          "raw_label": "person",
+          "frame": 11,
+          "map_xyz": [
+            -2.4483352332632364,
+            1.3388619797306494,
+            0.9202714939968032
+          ],
+          "ground_xy": [
+            -2.4483352332632364,
+            1.3388619797306494
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1678,
+          "cluster_depth_m": [
+            6.769597473669418,
+            7.269597473669418
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.230428,
+            "lon": 121.4736753,
+            "alt_m": 0.92,
+            "status": "simulated_anchor"
+          },
+          "track_id": 2,
+          "event_id": "EV-04"
+        },
+        {
+          "label": "smoke",
+          "score": 0.4732,
+          "bbox_xyxy": [
+            284.41,
+            2.86,
+            400.59,
+            179.43
+          ],
+          "raw_label": "smoke",
+          "frame": 11,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "no_direct_lidar_surface_for_smoke",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unlocalized",
+          "geo": null,
+          "track_id": 3,
+          "event_id": "EV-02"
+        },
+        {
+          "label": "fire",
+          "score": 0.4033,
+          "bbox_xyxy": [
+            281.37,
+            181.43,
+            337.38,
+            235.17
+          ],
+          "raw_label": "fire flames",
+          "frame": 11,
+          "flame_core_fraction": 0.5212,
+          "map_xyz": [
+            -0.15473755449056625,
+            3.490017890930176,
+            0.0
+          ],
+          "ground_xy": [
+            -0.15473755449056625,
+            3.490017890930176
+          ],
+          "position_source": "pointcloud_ground_surface_inside_bbox",
+          "point_count": 210,
+          "cluster_depth_m": null,
+          "localization_quality": "fair",
+          "geo": {
+            "lat": 31.2304474,
+            "lon": 121.4736994,
+            "alt_m": 0.0,
+            "status": "simulated_anchor"
+          },
+          "track_id": 4,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire flames",
+          "score": 0.3983,
+          "bbox_xyxy": [
+            526.31,
+            217.99,
+            599.32,
+            277.71
+          ],
+          "flame_core_fraction": 0.4023,
+          "reason": "bright_yellow_white_flame_core_missing (orange decoy guard)"
+        }
+      ],
+      "elapsed_ms": 207.7,
+      "rknn_avg_ms_50loops": null
+    }
+  ]
+}

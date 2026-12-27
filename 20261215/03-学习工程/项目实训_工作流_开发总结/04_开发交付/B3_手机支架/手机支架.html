@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桌面手机支架 · 参数化三维模型（B3）</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#131c31; --panel-2:#1b2742; --line:#2a3a5c;
+    --text:#e6edf8; --muted:#8fa2c4; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; --danger:#f87171;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0; background:radial-gradient(1100px 600px at 20% -10%, #1b3557 0%, transparent 55%), var(--bg);
+    color:var(--text); font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    display:flex; flex-direction:column; min-height:100vh; overflow-x:hidden;
+  }
+  header{
+    display:flex; flex-wrap:wrap; align-items:center; gap:14px;
+    padding:12px 20px; background:var(--panel); border-bottom:1px solid var(--line);
+  }
+  header h1{ margin:0; font-size:19px; letter-spacing:2px; }
+  header .tag{ font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:3px 10px; }
+  header .spacer{ flex:1; }
+  button.btn{
+    background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:10px;
+    padding:8px 14px; font-size:13px; font-family:inherit; cursor:pointer;
+  }
+  button.btn:hover{ background:#26365a; }
+  button.btn.accent{ border-color:#0ea5e9; background:#0c4a6e; color:#e0f2fe; }
+  button.btn.accent:hover{ background:#075985; }
+  .layout{ flex:1; display:flex; min-height:0; }
+  .stage{
+    position:relative; flex:1; min-width:0; min-height:420px;
+    background:radial-gradient(900px 520px at 55% 40%, #152238 0%, #0b1220 100%);
+    overflow:hidden;
+  }
+  canvas#gl{
+    display:block; width:100%; height:100%; cursor:grab; touch-action:none; outline:none;
+  }
+  canvas#gl.dragging{ cursor:grabbing; }
+  .canvas-mask-tip{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    color:var(--muted); font-size:14px; display:none; text-align:center; line-height:1.8;
+    background:rgba(8,15,28,.75); border:1px solid var(--line); border-radius:12px; padding:14px 20px;
+  }
+  .canvas-mask-tip.show{ display:block; }
+  aside{
+    width:348px; flex:0 0 348px; border-left:1px solid var(--line); background:var(--panel);
+    padding:16px 16px 20px; overflow-y:auto; max-height:calc(100vh - 58px);
+  }
+  aside h2{ font-size:14px; margin:0 0 10px; letter-spacing:1px; color:var(--muted); }
+  .hud{
+    background:linear-gradient(180deg, #0e1930, #0b1526); border:1px solid var(--line); border-radius:14px;
+    padding:12px 14px; margin-bottom:14px;
+  }
+  .hud-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .hud-cell{ background:#0b1424; border:1px solid #1e2c44; border-radius:10px; padding:7px 9px; }
+  .hud-cell .k{ font-size:11px; color:var(--muted); display:block; margin-bottom:2px; }
+  .hud-cell .v{ font-size:19px; font-weight:700; color:#e0f2fe; font-variant-numeric:tabular-nums; }
+  .hud-cell .v small{ font-size:11px; font-weight:400; color:var(--muted); margin-left:2px; }
+  .hud-line{
+    display:flex; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--muted);
+    margin-top:8px; border-top:1px dashed #22324e; padding-top:8px;
+  }
+  .hud-line b{ color:var(--ok); font-weight:700; }
+  .hud-summary{
+    margin-top:10px; font-size:12px; color:var(--muted); line-height:1.7;
+    background:#0b1424; border:1px solid #1e2c44; border-radius:10px; padding:8px 10px;
+  }
+  .hud-summary code{ color:#bae6fd; }
+  .control{ margin-bottom:12px; }
+  .control .row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+  .control label{ font-size:13px; color:#cbd5e1; }
+  .control .unit{ font-size:12px; color:var(--muted); }
+  .control .inputs{ display:flex; gap:8px; align-items:center; }
+  .control input[type="range"]{ flex:1; accent-color:#38bdf8; min-width:0; }
+  .control input[type="number"]{
+    width:70px; background:#0e1729; border:1px solid var(--line); color:var(--text); border-radius:8px;
+    padding:5px 7px; font-size:13px; font-family:inherit; outline:none; text-align:right;
+  }
+  .control input[type="number"]:focus{ border-color:var(--accent); }
+  .presets{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 10px; }
+  .presets button{ flex:1; min-width:120px; }
+  .note{ font-size:12px; color:var(--muted); line-height:1.75; margin:10px 0 0; }
+  .note strong{ color:#fbbf24; }
+  .kbd{ display:inline-block; border:1px solid var(--line); border-radius:5px; padding:0 5px; font-size:11px; color:#cbd5e1; background:#0e1729; }
+  @media (max-width: 900px){
+    .layout{ flex-direction:column; }
+    aside{ width:100%; flex:1 1 auto; border-left:none; border-top:1px solid var(--line); max-height:none; }
+    .stage{ height:56vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>桌面手机支架</h1>
+  <span class="tag">B3 · 参数化三维模型</span>
+  <span class="tag">WebGL 单文件 · 离线可用</span>
+  <span class="spacer"></span>
+  <button type="button" class="btn" id="btn-reset-view">重置视角</button>
+  <button type="button" class="btn" id="btn-export-stl">导出 STL</button>
+</header>
+
+<div class="layout">
+  <div class="stage" id="stage">
+    <canvas id="gl" tabindex="0" aria-label="手机支架三维视图：拖动旋转，滚轮缩放"></canvas>
+    <div class="canvas-mask-tip" id="webgl-tip">当前环境无法创建 WebGL 上下文。<br>仍可修改参数并导出 STL；离线渲染图请运行 make_stand.py。</div>
+  </div>
+
+  <aside>
+    <h2>参数 HUD</h2>
+    <div class="hud" id="hud">
+      <div class="hud-grid">
+        <div class="hud-cell"><span class="k">底座宽 W</span><span class="v" id="hud-width">82<small>mm</small></span></div>
+        <div class="hud-cell"><span class="k">底座深 D</span><span class="v" id="hud-depth">96<small>mm</small></span></div>
+        <div class="hud-cell"><span class="k">靠背后倾 θ</span><span class="v" id="hud-tilt">17<small>°</small></span></div>
+        <div class="hud-cell"><span class="k">前挡边高 H</span><span class="v" id="hud-front">14<small>mm</small></span></div>
+        <div class="hud-cell"><span class="k">线槽宽 G</span><span class="v" id="hud-slot">20<small>mm</small></span></div>
+        <div class="hud-cell"><span class="k">单侧挡边</span><span class="v" id="hud-guard">31.0<small>mm</small></span></div>
+      </div>
+      <div class="hud-line"><span>槽中心 x = 0（居中）</span><b id="hud-slot-range">x ∈ [-10, 10]</b></div>
+      <div class="hud-summary" id="hud-summary">左右挡边各 (82 − 20) / 2 = 31 mm</div>
+    </div>
+
+    <h2>参数（修改后实时重建）</h2>
+    <div class="control">
+      <div class="row"><label for="param-width">底座宽 W</label><span class="unit">mm</span></div>
+      <div class="inputs"><input type="range" id="param-width-range" min="50" max="120" step="1" value="82" aria-label="底座宽滑块"><input type="number" id="param-width" min="50" max="120" step="1" value="82"></div>
+    </div>
+    <div class="control">
+      <div class="row"><label for="param-depth">底座深 D</label><span class="unit">mm</span></div>
+      <div class="inputs"><input type="range" id="param-depth-range" min="60" max="150" step="1" value="96" aria-label="底座深滑块"><input type="number" id="param-depth" min="60" max="150" step="1" value="96"></div>
+    </div>
+    <div class="control">
+      <div class="row"><label for="param-tilt">靠背后倾角 θ</label><span class="unit">度</span></div>
+      <div class="inputs"><input type="range" id="param-tilt-range" min="0" max="45" step="1" value="17" aria-label="靠背倾角滑块"><input type="number" id="param-tilt" min="0" max="45" step="1" value="17"></div>
+    </div>
+    <div class="control">
+      <div class="row"><label for="param-front">前挡边高 H</label><span class="unit">mm</span></div>
+      <div class="inputs"><input type="range" id="param-front-range" min="6" max="35" step="1" value="14" aria-label="前挡边高滑块"><input type="number" id="param-front" min="6" max="35" step="1" value="14"></div>
+    </div>
+    <div class="control">
+      <div class="row"><label for="param-slot">线槽宽 G</label><span class="unit">mm</span></div>
+      <div class="inputs"><input type="range" id="param-slot-range" min="0" max="60" step="1" value="20" aria-label="线槽宽滑块"><input type="number" id="param-slot" min="0" max="60" step="1" value="20"></div>
+    </div>
+
+    <div class="presets">
+      <button type="button" class="btn" id="btn-preset-default">默认 17° / 20mm</button>
+      <button type="button" class="btn accent" id="btn-preset-22">22° / 24mm 版</button>
+    </div>
+
+    <p class="note">
+      操作：<b>左键拖动</b> 旋转视角 · <b>滚轮</b> 缩放（有上下限）· <kbd class="kbd">R</kbd> 重置视角。<br>
+      模型为参数化分块几何（底座 + 两段前挡边 + 靠背）；线槽在 <code>#param-slot</code> 居中，前挡边被分为左右两段。<br>
+      <strong>声明：未进行实体打印或承重测试；模型仅作造型展示，分块几何非水密（STL 未做布尔合并）。</strong>
+    </p>
+  </aside>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ===================== 参数（集中定义，便于修改；与 make_stand.py 一致） =====================
+  var PARAMS = {
+    W: 82,          // 底座宽 (mm)
+    D: 96,          // 底座深 (mm)
+    TILT: 17,       // 靠背后倾角 (度，与竖直方向夹角，向后倾)
+    FRONT_H: 14,    // 前挡边高 (mm)
+    SLOT: 20,       // 充电线槽宽 (mm)，居中：x ∈ [-SLOT/2, +SLOT/2]
+    BASE_T: 6,      // 底座厚 (mm)
+    FRONT_T: 8,     // 前挡边厚 (mm)
+    BACK_T: 8,      // 靠背厚 (mm)
+    BACK_H: 100     // 靠背高 (mm)
+  };
+  var PRESETS = {
+    'default': { TILT: 17, SLOT: 20 },
+    '22_24':   { TILT: 22, SLOT: 24 }
+  };
+  var LIMITS = {
+    W: [50, 120], D: [60, 150], TILT: [0, 45], FRONT_H: [6, 35], SLOT: [0, 60]
+  };
+  // 相机默认值 / 缩放上下限
+  var CAMERA_HOME = { yaw: 0.65, pitch: 0.42, dist: 300, target: [0, 38, 46] };
+  var DIST_MIN = 110, DIST_MAX = 900, PITCH_MIN = -0.15, PITCH_MAX = 1.45;
+
+  // ===================== 当前参数（基准值保持 82/96/17/14/20） =====================
+  var current = { W: PARAMS.W, D: PARAMS.D, TILT: PARAMS.TILT, FRONT_H: PARAMS.FRONT_H, SLOT: PARAMS.SLOT };
+
+  // ===================== 纯逻辑几何函数（不依赖 WebGL，可被 Node 仿真直接调用） =====================
+  function clamp(v, lo, hi){ v = Number(v); if (!isFinite(v)) return lo; return Math.max(lo, Math.min(hi, v)); }
+
+  function derive(p){
+    p = p || current;
+    var w = Number(p.W), d = Number(p.D), slot = Number(p.SLOT);
+    var guard = (w - slot) / 2;           // 单侧挡边宽 = (82 - 20)/2 = 31
+    return {
+      W: w, D: d, TILT: Number(p.TILT), FRONT_H: Number(p.FRONT_H), SLOT: slot,
+      guard: guard,
+      slotCenter: 0,
+      slotX0: -slot / 2, slotX1: slot / 2,
+      leftGuard: [-w / 2, -slot / 2],     // 左挡边 x 范围（默认 [-41, -10]）
+      rightGuard: [slot / 2, w / 2]       // 右挡边 x 范围（默认 [10, 41]）
+    };
+  }
+
+  // 把分块长方体展开成三角形集合。
+  // 注意：靠背是"倾斜长方体"，必须用它自己的局部坐标系 (u,v,w) 的 8 个角点做刚体旋转，
+  // **不能**把旋转后的 8 个角点再取 AABB——那样会把 17° 斜角"拉直"成直立的长方体（渲染里斜角就消失了）。
+  function buildStandGeometry(params){
+    var p = params || current;
+    var w = Number(p.W), d = Number(p.D), tiltDeg = Number(p.TILT), fh = Number(p.FRONT_H), slot = Number(p.SLOT);
+    var bt = PARAMS.BASE_T, ft = PARAMS.FRONT_T, bkt = PARAMS.BACK_T, bh = PARAMS.BACK_H;
+    var boxes = [];
+    boxes.push({ name: 'base', x0: -w / 2, x1: w / 2, y0: 0, y1: bt, z0: 0, z1: d });
+    if (slot < w){
+      // 前挡边被居中槽分成左右两段：左 [-W/2, -SLOT/2]，右 [SLOT/2, W/2]
+      boxes.push({ name: 'front_left',  x0: -w / 2,   x1: -slot / 2, y0: 0, y1: fh, z0: 0, z1: ft });
+      boxes.push({ name: 'front_right', x0: slot / 2, x1: w / 2,     y0: 0, y1: fh, z0: 0, z1: ft });
+    } else {
+      // 槽宽 >= 底座宽：无挡边（仅底座 + 靠背）
+      boxes.push({ name: 'front_none', x0: -w / 2, x1: w / 2, y0: 0, y1: 0, z0: 0, z1: ft });
+    }
+    // 靠背（倾斜长方体）：局部 (u=X, v=沿靠背向上, w=厚度)，绕 X 轴向后倾 tilt 度
+    // 世界坐标：Y = bt + v·cosθ + ww·sinθ；Z = zAnchor − v·sinθ + ww·cosθ（y 增大时 z 减小 → 向后倾）
+    var tilt = tiltDeg * Math.PI / 180, s = Math.sin(tilt), c = Math.cos(tilt);
+    var zAnchor = d - 4;
+    var backPart = {
+      name: 'back', kind: 'tilted',
+      x0: -w / 2, x1: w / 2, v0: 0, v1: bh, w0: 0, w1: bkt,
+      yBase: bt, zAnchor: zAnchor, sin: s, cos: c, tiltDeg: tiltDeg
+    };
+    // 统一为 parts：轴对齐长方体 + 倾斜靠背
+    var parts = [];
+    for (var bi = 0; bi < boxes.length; bi++) parts.push({ kind: 'box', box: boxes[bi] });
+    parts.push({ kind: 'tilted', box: backPart });
+    // boxes 仍保持与旧版一致的顺序与字段名（base/front_left/front_right/back），
+    // back 额外带 kind:'tilted' 与局部参数（不取 AABB，避免把斜角拉直）
+    boxes.push({
+      name: 'back', kind: 'tilted', x0: backPart.x0, x1: backPart.x1,
+      y0: 0, y1: 0, z0: 0, z1: 0,
+      v0: backPart.v0, v1: backPart.v1, w0: backPart.w0, w1: backPart.w1,
+      yBase: backPart.yBase, zAnchor: backPart.zAnchor,
+      sin: backPart.sin, cos: backPart.cos, tiltDeg: backPart.tiltDeg
+    });
+
+    var positions = [], normals = [], groups = [], triangles = [];
+    var triCount = 0;
+    for (var b = 0; b < parts.length; b++){
+      var part = parts[b], bx = part.box;
+      var v8;
+      if (part.kind === 'box'){
+        v8 = [
+          [bx.x0, bx.y0, bx.z0], [bx.x1, bx.y0, bx.z0], [bx.x1, bx.y1, bx.z0], [bx.x0, bx.y1, bx.z0],
+          [bx.x0, bx.y0, bx.z1], [bx.x1, bx.y0, bx.z1], [bx.x1, bx.y1, bx.z1], [bx.x0, bx.y1, bx.z1]
+        ];
+      } else {
+        // 倾斜靠背：8 个角点各做刚体变换（保留斜角）。
+        // 索引与 box 的 v8 完全一致：0=(u0v0w0) 1=(u1v0w0) 2=(u1v1w0) 3=(u0v1w0) 4=(u0v0w1) 5=(u1v0w1) 6=(u1v1w1) 7=(u0v1w1)
+        var bbT = bx, tilt_s = bbT.sin, tilt_c = bbT.cos;
+        function twist(uu, vv, ww){
+          return [uu, bbT.yBase + vv * tilt_c + ww * tilt_s, bbT.zAnchor - vv * tilt_s + ww * tilt_c];
+        }
+        v8 = [
+          twist(bbT.x0, bbT.v0, bbT.w0), twist(bbT.x1, bbT.v0, bbT.w0),
+          twist(bbT.x1, bbT.v1, bbT.w0), twist(bbT.x0, bbT.v1, bbT.w0),
+          twist(bbT.x0, bbT.v0, bbT.w1), twist(bbT.x1, bbT.v0, bbT.w1),
+          twist(bbT.x1, bbT.v1, bbT.w1), twist(bbT.x0, bbT.v1, bbT.w1)
+        ];
+      }
+      var faces = [
+        [4, 5, 6, 7], [1, 0, 3, 2], [5, 1, 2, 6], [0, 4, 7, 3], [7, 6, 2, 3], [0, 1, 5, 4]
+      ];
+      for (var f = 0; f < faces.length; f++){
+        var q = faces[f];
+        var triIdx = [[q[0], q[1], q[2]], [q[0], q[2], q[3]]];
+        for (var t = 0; t < 2; t++){
+          var a = v8[triIdx[t][0]], bbp = v8[triIdx[t][1]], cc = v8[triIdx[t][2]];
+          var e1 = [bbp[0] - a[0], bbp[1] - a[1], bbp[2] - a[2]];
+          var e2 = [cc[0] - a[0], cc[1] - a[1], cc[2] - a[2]];
+          var n = normalize(cross(e1, e2));
+          positions.push(a[0], a[1], a[2], bbp[0], bbp[1], bbp[2], cc[0], cc[1], cc[2]);
+          normals.push(n[0], n[1], n[2], n[0], n[1], n[2], n[0], n[1], n[2]);
+          groups.push(b, b, b);
+          triangles.push([a, bbp, cc]);
+          triCount++;
+        }
+      }
+    }
+    var triGroups = [];
+    for (var gi = 0; gi < groups.length; gi += 3) triGroups.push(groups[gi]);
+    return {
+      positions: positions, normals: normals, groups: groups, triangleGroups: triGroups,
+      boxes: boxes, backPart: backPart, triangles: triangles,
+      params: { W: w, D: d, TILT: tiltDeg, FRONT_H: fh, SLOT: slot },
+      derived: derive(p)
+    };
+  }
+
+  function cross(a, b){ return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+  function normalize(v){ var l = Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; }
+  function sub(a, b){ return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+  function dot(a, b){ return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
+
+  // ===================== 4x4 矩阵（列主序） =====================
+  function mat4Multiply(a, b){
+    var o = new Array(16);
+    for (var c = 0; c < 4; c++){
+      for (var r = 0; r < 4; r++){
+        o[c*4+r] = a[0*4+r]*b[c*4+0] + a[1*4+r]*b[c*4+1] + a[2*4+r]*b[c*4+2] + a[3*4+r]*b[c*4+3];
+      }
+    }
+    return o;
+  }
+  function mat4Perspective(fovy, aspect, near, far){
+    var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+    return [f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0];
+  }
+  function mat4LookAt(eye, target, up){
+    var z = normalize(sub(eye, target));
+    var x = normalize(cross(up, z));
+    var y = cross(z, x);
+    return [
+      x[0], y[0], z[0], 0,
+      x[1], y[1], z[1], 0,
+      x[2], y[2], z[2], 0,
+      -dot(x, eye), -dot(y, eye), -dot(z, eye), 1
+    ];
+  }
+
+  function computeCamera(cam){
+    cam = cam || camera;
+    var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    var off = [Math.sin(cam.yaw) * cp, sp, Math.cos(cam.yaw) * cp];
+    var eye = [cam.target[0] + off[0]*cam.dist, cam.target[1] + off[1]*cam.dist, cam.target[2] + off[2]*cam.dist];
+    var view = mat4LookAt(eye, cam.target, [0, 1, 0]);
+    return { eye: eye, off: off, right: [Math.cos(cam.yaw), 0, -Math.sin(cam.yaw)], up: [0, 1, 0], target: cam.target.slice(), dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch, view: view };
+  }
+
+  function projectPoint(p, viewProj, width, height){
+    var x = p[0], y = p[1], z = p[2];
+    var cx = viewProj[0]*x + viewProj[4]*y + viewProj[8]*z + viewProj[12];
+    var cy = viewProj[1]*x + viewProj[5]*y + viewProj[9]*z + viewProj[13];
+    var cw = viewProj[3]*x + viewProj[7]*y + viewProj[11]*z + viewProj[15];
+    if (Math.abs(cw) < 1e-6) cw = 1e-6;
+    var ndcX = cx / cw, ndcY = cy / cw;
+    return [(ndcX * 0.5 + 0.5) * width, (1 - (ndcY * 0.5 + 0.5)) * height, cw];
+  }
+
+  // ===================== 相机状态 =====================
+  var camera = { yaw: CAMERA_HOME.yaw, pitch: CAMERA_HOME.pitch, dist: CAMERA_HOME.dist, target: CAMERA_HOME.target.slice() };
+
+  // ===================== DOM =====================
+  var canvas = document.getElementById('gl');
+  var stage = document.getElementById('stage');
+  var tipEl = document.getElementById('webgl-tip');
+  var paramInputs = {
+    W: document.getElementById('param-width'),
+    D: document.getElementById('param-depth'),
+    TILT: document.getElementById('param-tilt'),
+    FRONT_H: document.getElementById('param-front'),
+    SLOT: document.getElementById('param-slot')
+  };
+  var paramRanges = {
+    W: document.getElementById('param-width-range'),
+    D: document.getElementById('param-depth-range'),
+    TILT: document.getElementById('param-tilt-range'),
+    FRONT_H: document.getElementById('param-front-range'),
+    SLOT: document.getElementById('param-slot-range')
+  };
+  var hud = {
+    width: document.getElementById('hud-width'),
+    depth: document.getElementById('hud-depth'),
+    tilt: document.getElementById('hud-tilt'),
+    front: document.getElementById('hud-front'),
+    slot: document.getElementById('hud-slot'),
+    guard: document.getElementById('hud-guard'),
+    slotRange: document.getElementById('hud-slot-range'),
+    summary: document.getElementById('hud-summary')
+  };
+  var btnReset = document.getElementById('btn-reset-view');
+  var btnExport = document.getElementById('btn-export-stl');
+  var btnPreset22 = document.getElementById('btn-preset-22');
+  var btnPresetDefault = document.getElementById('btn-preset-default');
+
+  // ===================== WebGL 初始化（失败时优雅降级，不影响参数/HUD/STL） =====================
+  var gl = null;
+  try {
+    gl = canvas.getContext('webgl', { antialias: true, alpha: false }) ||
+         canvas.getContext('experimental-webgl', { antialias: true, alpha: false });
+  } catch (e) { gl = null; }
+  var glState = null;
+
+  function compileShader(type, src){
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){
+      throw new Error('shader compile failed: ' + gl.getShaderInfoLog(sh));
+    }
+    return sh;
+  }
+  function createProgram(vsSrc, fsSrc){
+    var vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+    var fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)){
+      throw new Error('program link failed: ' + gl.getProgramInfoLog(prog));
+    }
+    return prog;
+  }
+
+  var VS_SRC = [
+    'attribute vec3 aPos;',
+    'attribute vec3 aNormal;',
+    'uniform mat4 uViewProj;',
+    'varying vec3 vNormal;',
+    'varying vec3 vPos;',
+    'void main(){',
+    '  vNormal = aNormal;',
+    '  vPos = aPos;',
+    '  gl_Position = uViewProj * vec4(aPos, 1.0);',
+    '}'
+  ].join('\n');
+  var FS_SRC = [
+    'precision mediump float;',
+    'varying vec3 vNormal;',
+    'varying vec3 vPos;',
+    'uniform vec3 uColor;',
+    'uniform vec3 uLightDir;',
+    'uniform vec3 uEye;',
+    'void main(){',
+    '  vec3 n = normalize(vNormal);',
+    '  float lam = max(dot(n, normalize(uLightDir)), 0.0);',
+    '  float rim = pow(1.0 - max(dot(n, normalize(uEye - vPos)), 0.0), 2.5) * 0.18;',
+    '  vec3 col = uColor * (0.34 + 0.72 * lam) + vec3(0.55, 0.78, 1.0) * rim;',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+  var groundVS = [
+    'attribute vec3 aPos;',
+    'uniform mat4 uViewProj;',
+    'varying vec3 vPos;',
+    'void main(){ vPos = aPos; gl_Position = uViewProj * vec4(aPos, 1.0); }'
+  ].join('\n');
+  var groundFS = [
+    'precision mediump float;',
+    'varying vec3 vPos;',
+    'uniform vec3 uEye;',
+    'float gridLine(float v, float w){',
+    '  float g = abs(mod(v + w * 0.5, w) - w * 0.5);',
+    '  return 1.0 - smoothstep(0.0, 0.9, g);',
+    '}',
+    'void main(){',
+    '  float d = length(vPos.xz - uEye.xz);',
+    '  float fade = clamp(1.0 - d / 520.0, 0.0, 1.0);',
+    '  vec3 base = mix(vec3(0.045, 0.070, 0.120), vec3(0.085, 0.125, 0.20), fade);',
+    '  float g = max(gridLine(vPos.x, 20.0), gridLine(vPos.z, 20.0)) * (0.35 + 0.45 * fade);',
+    '  vec3 col = base + vec3(0.10, 0.16, 0.24) * g;',
+    '  float radial = 1.0 - clamp(length(vPos.xz) / 420.0, 0.0, 1.0);',
+    '  gl_FragColor = vec4(col * (0.72 + 0.38 * radial), 1.0);',
+    '}'
+  ].join('\n');
+  var lineVS = [
+    'attribute vec3 aPos;',
+    'uniform mat4 uViewProj;',
+    'void main(){ gl_Position = uViewProj * vec4(aPos, 1.0); }'
+  ].join('\n');
+  var lineFS = [
+    'precision mediump float;',
+    'uniform vec4 uColor;',
+    'void main(){ gl_FragColor = uColor; }'
+  ].join('\n');
+
+  function initGL(){
+    if (!gl) return;
+    var prog = createProgram(VS_SRC, FS_SRC);
+    var gprog = createProgram(groundVS, groundFS);
+    var lprog = createProgram(lineVS, lineFS);
+    glState = {
+      prog: prog, gprog: gprog, lprog: lprog,
+      loc: {
+        aPos: gl.getAttribLocation(prog, 'aPos'),
+        aNormal: gl.getAttribLocation(prog, 'aNormal'),
+        uViewProj: gl.getUniformLocation(prog, 'uViewProj'),
+        uColor: gl.getUniformLocation(prog, 'uColor'),
+        uLightDir: gl.getUniformLocation(prog, 'uLightDir'),
+        uEye: gl.getUniformLocation(prog, 'uEye')
+      },
+      gloc: {
+        aPos: gl.getAttribLocation(gprog, 'aPos'),
+        uViewProj: gl.getUniformLocation(gprog, 'uViewProj'),
+        uEye: gl.getUniformLocation(gprog, 'uEye')
+      },
+      lloc: {
+        aPos: gl.getAttribLocation(lprog, 'aPos'),
+        uViewProj: gl.getUniformLocation(lprog, 'uViewProj'),
+        uColor: gl.getUniformLocation(lprog, 'uColor')
+      },
+      posBuf: gl.createBuffer(),
+      normBuf: gl.createBuffer(),
+      groundBuf: gl.createBuffer(),
+      lineBuf: gl.createBuffer(),
+      count: 0
+    };
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.BACK);
+    // 地面：大四边形 y = 0
+    var G = 700;
+    var groundVerts = new Float32Array([-G, -0.01, -G,  G, -0.01, -G,  G, -0.01, G,  -G, -0.01, -G,  G, -0.01, G,  -G, -0.01, G]);
+    gl.bindBuffer(gl.ARRAY_BUFFER, glState.groundBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, groundVerts, gl.STATIC_DRAW);
+  }
+
+  function uploadGeometry(geo){
+    if (!gl || !glState) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, glState.posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(geo.positions), gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, glState.normBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(geo.normals), gl.DYNAMIC_DRAW);
+    glState.count = geo.positions.length / 3;
+  }
+
+  function drawLineBuffer(points, color){
+    gl.bindBuffer(gl.ARRAY_BUFFER, glState.lineBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points), gl.DYNAMIC_DRAW);
+    gl.vertexAttribPointer(glState.lloc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(glState.lloc.aPos);
+    gl.uniform4fv(glState.lloc.uColor, color);
+    gl.drawArrays(gl.LINES, 0, points.length / 3);
+  }
+
+  // 尺寸标注线（世界坐标）
+  function annotationLines(p){
+    var w = Number(p.W), d = Number(p.D), fh = Number(p.FRONT_H), slot = Number(p.SLOT);
+    var ym = -0.6, xm = w / 2 + 10, zm = d + 10;
+    return {
+      widthLine: [-w/2, ym, zm,  w/2, ym, zm,   -w/2, ym, zm, -w/2, 0, zm,   w/2, ym, zm, w/2, 0, zm],
+      depthLine: [xm, ym, 0,  xm, ym, d,   xm, ym, 0, w/2, ym, 0,   xm, ym, d, w/2, ym, d],
+      frontLine: [-w/2 - 9, 0, 0,  -w/2 - 9, fh, 0,   -w/2 - 9, fh, 0, -w/2, fh, 0],
+      slotLine:  [-slot/2, fh + 6, 0,  slot/2, fh + 6, 0,   -slot/2, fh + 6, 0, -slot/2, fh, 0,   slot/2, fh + 6, 0, slot/2, fh, 0]
+    };
+  }
+
+  var rafPending = false;
+  function requestDraw(){
+    if (rafPending) return;
+    rafPending = true;
+    var raf = window.requestAnimationFrame || function(cb){ return setTimeout(cb, 16); };
+    raf(function(){ rafPending = false; draw(); });
+  }
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = stage.clientWidth || 800, h = stage.clientHeight || 520;
+    canvas.width = Math.max(1, Math.round(w * dpr));
+    canvas.height = Math.max(1, Math.round(h * dpr));
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+
+  function draw(){
+    resize();
+    var cam = computeCamera(camera);
+    var aspect = canvas.width / Math.max(1, canvas.height);
+    var proj = mat4Perspective(38 * Math.PI / 180, aspect, 5, 4000);
+    var viewProj = mat4Multiply(proj, cam.view);
+
+    if (!gl || !glState){
+      updateLabels(viewProj);
+      return;
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0.043, 0.071, 0.125, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    // 地面
+    gl.useProgram(glState.gprog);
+    gl.uniformMatrix4fv(glState.gloc.uViewProj, false, new Float32Array(viewProj));
+    gl.uniform3fv(glState.gloc.uEye, new Float32Array(cam.eye));
+    gl.bindBuffer(gl.ARRAY_BUFFER, glState.groundBuf);
+    gl.vertexAttribPointer(glState.gloc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(glState.gloc.aPos);
+    gl.disable(gl.CULL_FACE);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.enable(gl.CULL_FACE);
+
+    // 支架本体
+    gl.useProgram(glState.prog);
+    gl.uniformMatrix4fv(glState.loc.uViewProj, false, new Float32Array(viewProj));
+    gl.uniform3fv(glState.loc.uLightDir, new Float32Array([-0.42, 0.80, 0.43]));
+    gl.uniform3fv(glState.loc.uEye, new Float32Array(cam.eye));
+    gl.bindBuffer(gl.ARRAY_BUFFER, glState.posBuf);
+    gl.vertexAttribPointer(glState.loc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(glState.loc.aPos);
+    gl.bindBuffer(gl.ARRAY_BUFFER, glState.normBuf);
+    gl.vertexAttribPointer(glState.loc.aNormal, 3, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(glState.loc.aNormal);
+
+    // 分组着色：底座 / 左挡边 / 右挡边 / 靠背（每块 12 个三角形 = 36 顶点，顺序与 buildStandBoxes 一致）
+    var boxGroups = currentGeometry ? currentGeometry.boxes.length : 0;
+    var vertsPerBox = 36;
+    var palette = [
+      [0.34, 0.55, 0.72],   // base
+      [0.47, 0.72, 0.88],   // front_left
+      [0.47, 0.72, 0.88],   // front_right
+      [0.40, 0.64, 0.82]    // back
+    ];
+    for (var g = 0; g < boxGroups; g++){
+      var col = palette[Math.min(g, palette.length - 1)];
+      gl.uniform3f(glState.loc.uColor, col[0], col[1], col[2]);
+      gl.drawArrays(gl.TRIANGLES, g * vertsPerBox, vertsPerBox);
+    }
+
+    // 标注线
+    gl.useProgram(glState.lprog);
+    gl.uniformMatrix4fv(glState.lloc.uViewProj, false, new Float32Array(viewProj));
+    gl.enableVertexAttribArray(glState.lloc.aPos);
+    var lines = annotationLines(current);
+    drawLineBuffer(lines.widthLine, [1.0, 0.62, 0.26, 0.95]);
+    drawLineBuffer(lines.depthLine, [1.0, 0.62, 0.26, 0.95]);
+    drawLineBuffer(lines.frontLine, [0.34, 0.85, 1.0, 0.95]);
+    drawLineBuffer(lines.slotLine, [0.60, 1.0, 0.70, 0.95]);
+
+    updateLabels(viewProj);
+  }
+
+  // 尺寸标签（DOM overlay，随相机投影定位）
+  var overlay = document.createElement('div');
+  overlay.id = 'dim-overlay';
+  overlay.style.cssText = 'position:absolute;inset:0;pointer-events:none;font-size:12px;font-family:Consolas,monospace;';
+  stage.appendChild(overlay);
+  var labelEls = {};
+  function makeLabel(key, text, color){
+    var el = document.createElement('span');
+    el.className = 'dim-label';
+    el.setAttribute('data-key', key);
+    el.textContent = text;
+    el.style.cssText = 'position:absolute;transform:translate(-50%,-50%);padding:1px 6px;border-radius:6px;white-space:nowrap;' +
+      'background:rgba(8,15,28,.82);border:1px solid rgba(56,189,248,.35);color:' + color + ';';
+    overlay.appendChild(el);
+    labelEls[key] = el;
+  }
+  makeLabel('width', 'W 82 mm', '#fdba74');
+  makeLabel('depth', 'D 96 mm', '#fdba74');
+  makeLabel('front', 'H 14 mm', '#7dd3fc');
+  makeLabel('slot', '槽宽 20 mm', '#a7f3d0');
+
+  function fmt(v){ var n = Number(v); return (Math.round(n * 10) / 10).toString(); }
+
+  function updateLabels(viewProj){
+    if (!currentGeometry) return;
+    var p = currentGeometry.params, w = p.W, d = p.D, fh = p.FRONT_H;
+    var W = canvas.clientWidth || 800, H = canvas.clientHeight || 520;
+    var pts = {
+      width: [0, -6, d + 14],
+      depth: [w / 2 + 16, -6, d / 2],
+      front: [-w / 2 - 14, fh + 6, 0],
+      slot: [0, fh + 16, 0]
+    };
+    for (var key in pts){
+      if (!Object.prototype.hasOwnProperty.call(pts, key)) continue;
+      var s = projectPoint(pts[key], viewProj, W, H);
+      var el = labelEls[key];
+      if (!el) continue;
+      if (s[2] <= 0 || !isFinite(s[0]) || !isFinite(s[1])){
+        el.style.display = 'none';
+        continue;
+      }
+      el.style.display = '';
+      el.style.left = s[0].toFixed(1) + 'px';
+      el.style.top = s[1].toFixed(1) + 'px';
+    }
+    if (labelEls.width) labelEls.width.textContent = 'W ' + fmt(p.W) + ' mm';
+    if (labelEls.depth) labelEls.depth.textContent = 'D ' + fmt(p.D) + ' mm';
+    if (labelEls.front) labelEls.front.textContent = 'H ' + fmt(p.FRONT_H) + ' mm';
+    if (labelEls.slot) labelEls.slot.textContent = '槽宽 ' + fmt(p.SLOT) + ' mm';
+  }
+
+  // ===================== 状态 =====================
+  var currentGeometry = null;
+
+  // ===================== HUD / 控件同步 =====================
+  function updateHUD(){
+    var d = derive(current);
+    hud.width.innerHTML = fmt(d.W) + '<small>mm</small>';
+    hud.depth.innerHTML = fmt(d.D) + '<small>mm</small>';
+    hud.tilt.innerHTML = fmt(d.TILT) + '<small>°</small>';
+    hud.front.innerHTML = fmt(d.FRONT_H) + '<small>mm</small>';
+    hud.slot.innerHTML = fmt(d.SLOT) + '<small>mm</small>';
+    hud.guard.innerHTML = (Math.round(d.guard * 10) / 10).toFixed(1) + '<small>mm</small>';
+    hud.slotRange.textContent = 'x ∈ [' + fmt(d.slotX0) + ', ' + fmt(d.slotX1) + ']';
+    hud.summary.innerHTML = '左右挡边各 (' + fmt(d.W) + ' − ' + fmt(d.SLOT) + ') / 2 = <code>' + (Math.round(d.guard * 10) / 10) + ' mm</code>' +
+      '；左挡边 x ∈ [' + fmt(d.leftGuard[0]) + ', ' + fmt(d.leftGuard[1]) + ']，右挡边 x ∈ [' + fmt(d.rightGuard[0]) + ', ' + fmt(d.rightGuard[1]) + ']';
+    for (var key in paramInputs){
+      if (!paramInputs.hasOwnProperty(key)) continue;
+      if (paramInputs[key] && String(paramInputs[key].value) !== String(current[key])) paramInputs[key].value = current[key];
+      if (paramRanges[key] && String(paramRanges[key].value) !== String(current[key])) paramRanges[key].value = current[key];
+    }
+  }
+
+  function rebuild(){
+    currentGeometry = buildStandGeometry(current);
+    updateHUD();
+    if (gl && glState) uploadGeometry(currentGeometry);
+    requestDraw();
+  }
+
+  function setParam(key, value){
+    if (!Object.prototype.hasOwnProperty.call(current, key)) return;
+    var lim = LIMITS[key] || [0, 999];
+    var v = clamp(value, lim[0], lim[1]);
+    current[key] = v;
+    rebuild();
+  }
+  function applyPreset(name){
+    var p = PRESETS[name] || PRESETS['default'];
+    current.TILT = p.TILT;
+    current.SLOT = p.SLOT;
+    rebuild();
+  }
+
+  Object.keys(paramInputs).forEach(function(key){
+    var num = paramInputs[key], range = paramRanges[key];
+    if (num){
+      num.addEventListener('input', function(){ setParam(key, num.value); });
+      num.addEventListener('change', function(){ setParam(key, num.value); num.value = current[key]; });
+    }
+    if (range){
+      range.addEventListener('input', function(){ setParam(key, range.value); });
+      range.addEventListener('change', function(){ setParam(key, range.value); });
+    }
+  });
+
+  // ===================== 鼠标旋转 / 滚轮缩放 / 重置视角 =====================
+  var dragging = false, lastX = 0, lastY = 0;
+  function onDown(ev){
+    if (typeof ev.button === 'number' && ev.button !== 0) return;
+    dragging = true;
+    lastX = (typeof ev.clientX === 'number') ? ev.clientX : 0;
+    lastY = (typeof ev.clientY === 'number') ? ev.clientY : 0;
+    canvas.classList.add('dragging');
+    if (typeof ev.preventDefault === 'function') ev.preventDefault();
+  }
+  function onMove(ev){
+    if (!dragging) return;
+    var x = (typeof ev.clientX === 'number') ? ev.clientX : lastX;
+    var y = (typeof ev.clientY === 'number') ? ev.clientY : lastY;
+    var dx = x - lastX, dy = y - lastY;
+    lastX = x; lastY = y;
+    camera.yaw -= dx * 0.008;                                               // 左右拖动 → 绕 Y 轴旋转
+    camera.pitch = clamp(camera.pitch + dy * 0.006, PITCH_MIN, PITCH_MAX);  // 上下拖动 → 俯仰
+    requestDraw();
+    if (typeof ev.preventDefault === 'function') ev.preventDefault();
+  }
+  function onUp(){
+    if (!dragging) return;
+    dragging = false;
+    canvas.classList.remove('dragging');
+  }
+  canvas.addEventListener('mousedown', onDown);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+  canvas.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+  canvas.addEventListener('contextmenu', function(e){ if (e && e.preventDefault) e.preventDefault(); });
+
+  function onWheel(ev){
+    var delta = (ev && typeof ev.deltaY === 'number') ? ev.deltaY : 0;
+    camera.dist = clamp(camera.dist * Math.exp(delta * 0.0012), DIST_MIN, DIST_MAX);
+    requestDraw();
+    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+  }
+  canvas.addEventListener('wheel', onWheel, { passive: false });
+
+  function resetView(){
+    camera.yaw = CAMERA_HOME.yaw;
+    camera.pitch = CAMERA_HOME.pitch;
+    camera.dist = CAMERA_HOME.dist;
+    camera.target = CAMERA_HOME.target.slice();
+    requestDraw();
+  }
+  btnReset.addEventListener('click', resetView);
+  window.addEventListener('keydown', function(ev){
+    if (ev && (ev.key === 'r' || ev.key === 'R') && !(ev.target && /^(INPUT|TEXTAREA)$/.test(ev.target.tagName || ''))) resetView();
+  });
+
+  btnPreset22.addEventListener('click', function(){ applyPreset('22_24'); });
+  btnPresetDefault.addEventListener('click', function(){ applyPreset('default'); });
+
+  // ===================== STL 导出（页面内：当前参数，二进制 STL） =====================
+  function binarySTL(params){
+    var geo = buildStandGeometry(params || current);
+    var tris = geo.triangles;
+    var buffer = new ArrayBuffer(84 + tris.length * 50);
+    var dv = new DataView(buffer);
+    var header = 'B3 phone stand W=' + fmt(geo.params.W) + ' D=' + fmt(geo.params.D) + ' tilt=' + fmt(geo.params.TILT) +
+                 ' front=' + fmt(geo.params.FRONT_H) + ' slot=' + fmt(geo.params.SLOT) + ' mm (blocks, not watertight)';
+    for (var i = 0; i < Math.min(80, header.length); i++) dv.setUint8(i, header.charCodeAt(i) & 0xff);
+    dv.setUint32(80, tris.length, true);
+    var off = 84;
+    for (var t = 0; t < tris.length; t++){
+      var a = tris[t][0], b = tris[t][1], c = tris[t][2];
+      var n = normalize(cross(sub(b, a), sub(c, a)));
+      dv.setFloat32(off, n[0], true); dv.setFloat32(off + 4, n[1], true); dv.setFloat32(off + 8, n[2], true); off += 12;
+      for (var k = 0; k < 3; k++){
+        var v = tris[t][k];
+        dv.setFloat32(off, v[0], true); dv.setFloat32(off + 4, v[1], true); dv.setFloat32(off + 8, v[2], true); off += 12;
+      }
+      dv.setUint16(off, 0, true); off += 2;
+    }
+    return buffer;
+  }
+  function exportSTL(){
+    try {
+      var buf = binarySTL(current);
+      var blob = new Blob([buf], { type: 'model/stl' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '手机支架.stl';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+      return buf;
+    } catch (e) {
+      return null;
+    }
+  }
+  btnExport.addEventListener('click', exportSTL);
+
+  // ===================== 测试钩子 =====================
+  window.__stand = {
+    PARAMS: PARAMS,
+    LIMITS: LIMITS,
+    PRESETS: PRESETS,
+    CAMERA_HOME: CAMERA_HOME,
+    DIST_MIN: DIST_MIN,
+    DIST_MAX: DIST_MAX,
+    camera: camera,
+    getParams: function(){ return JSON.parse(JSON.stringify(current)); },
+    getDerived: function(){ return derive(current); },
+    getCamera: function(){ return { yaw: camera.yaw, pitch: camera.pitch, dist: camera.dist, target: camera.target.slice() }; },
+    setParam: setParam,
+    applyPreset: applyPreset,
+    resetView: resetView,
+    buildStandGeometry: buildStandGeometry,
+    buildStandBoxes: function(params){ return buildStandGeometry(params || current).boxes; },
+    getBackPart: function(params){ return buildStandGeometry(params || current).backPart; },
+    derive: derive,
+    exportSTL: exportSTL,
+    binarySTL: binarySTL,
+    computeCamera: computeCamera,
+    hasWebGL: function(){ return !!gl; }
+  };
+  window.buildStandGeometry = buildStandGeometry;
+  window.deriveStand = derive;
+
+  // ===================== 初始化 =====================
+  function boot(){
+    try {
+      initGL();
+    } catch (e) {
+      gl = null;
+      glState = null;
+    }
+    if (!gl || !glState){
+      tipEl.classList.add('show');
+    }
+    rebuild();
+    window.addEventListener('resize', function(){ requestDraw(); });
+    requestDraw();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

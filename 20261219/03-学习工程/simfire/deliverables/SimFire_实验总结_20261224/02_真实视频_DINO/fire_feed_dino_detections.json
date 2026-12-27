@@ -1,0 +1,3292 @@
+{
+  "feed": "fire_feed",
+  "source_video": "F:\\work\\video_prase\\fire_feed.mp4",
+  "media_info": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 14.866666666666667,
+    "sample_fps": 5.0,
+    "sample_count": 75
+  },
+  "model": {
+    "name": "GroundingDINO-tiny-360p",
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D board 10.77.0.14:8710 (XH2A NPU)",
+    "prompt": "fire. thick smoke.",
+    "server_threshold": 0.2,
+    "display_score_min": 0.3,
+    "input": "640x360 (same as native model canvas; downscaled from1920x1080 before HTTP)",
+    "selection": "dominant (top-score) fire and smoke detection per sampled frame"
+  },
+  "coordinate_system": "2D pixel xyxy in original1920x1080 frame only; no camera calibration/point cloud for real video, so no 3D/map/WGS84 positions",
+  "frames": [
+    {
+      "k": 0,
+      "time_s": 0.0,
+      "source_frame": 0,
+      "elapsed_ms": 324.4,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3797,
+          "bbox_xyxy": [
+            892.98,
+            395.76,
+            1141.41,
+            563.46
+          ],
+          "bbox_model640_xyxy": [
+            297.66,
+            131.92,
+            380.47,
+            187.82
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4196,
+          "bbox_xyxy": [
+            4.23,
+            461.43,
+            980.16,
+            1044.66
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            153.81,
+            326.72,
+            348.22
+          ]
+        }
+      ]
+    },
+    {
+      "k": 1,
+      "time_s": 0.2,
+      "source_frame": 6,
+      "elapsed_ms": 248.1,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4276,
+          "bbox_xyxy": [
+            895.2,
+            395.31,
+            1141.05,
+            566.04
+          ],
+          "bbox_model640_xyxy": [
+            298.4,
+            131.77,
+            380.35,
+            188.68
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.3798,
+          "bbox_xyxy": [
+            7.5,
+            456.69,
+            979.68,
+            1042.02
+          ],
+          "bbox_model640_xyxy": [
+            2.5,
+            152.23,
+            326.56,
+            347.34
+          ]
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "time_s": 0.4,
+      "source_frame": 12,
+      "elapsed_ms": 235.0,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.396,
+          "bbox_xyxy": [
+            901.77,
+            399.12,
+            1138.23,
+            562.2
+          ],
+          "bbox_model640_xyxy": [
+            300.59,
+            133.04,
+            379.41,
+            187.4
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.3839,
+          "bbox_xyxy": [
+            6.57,
+            455.1,
+            990.0,
+            1046.79
+          ],
+          "bbox_model640_xyxy": [
+            2.19,
+            151.7,
+            330.0,
+            348.93
+          ]
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "time_s": 0.6,
+      "source_frame": 18,
+      "elapsed_ms": 204.6,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3748,
+          "bbox_xyxy": [
+            896.01,
+            398.88,
+            1136.49,
+            564.6
+          ],
+          "bbox_model640_xyxy": [
+            298.67,
+            132.96,
+            378.83,
+            188.2
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.359,
+          "bbox_xyxy": [
+            7.98,
+            2.1,
+            1018.59,
+            1063.14
+          ],
+          "bbox_model640_xyxy": [
+            2.66,
+            0.7,
+            339.53,
+            354.38
+          ]
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "time_s": 0.8,
+      "source_frame": 24,
+      "elapsed_ms": 228.2,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4107,
+          "bbox_xyxy": [
+            1013.37,
+            400.65,
+            1135.38,
+            558.6
+          ],
+          "bbox_model640_xyxy": [
+            337.79,
+            133.55,
+            378.46,
+            186.2
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4274,
+          "bbox_xyxy": [
+            6.57,
+            2.1,
+            1017.18,
+            1062.06
+          ],
+          "bbox_model640_xyxy": [
+            2.19,
+            0.7,
+            339.06,
+            354.02
+          ]
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "time_s": 1.0,
+      "source_frame": 30,
+      "elapsed_ms": 228.0,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4942,
+          "bbox_xyxy": [
+            1014.03,
+            404.07,
+            1134.72,
+            562.02
+          ],
+          "bbox_model640_xyxy": [
+            338.01,
+            134.69,
+            378.24,
+            187.34
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4012,
+          "bbox_xyxy": [
+            6.09,
+            3.15,
+            1013.91,
+            1063.65
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            1.05,
+            337.97,
+            354.55
+          ]
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "time_s": 1.2,
+      "source_frame": 36,
+      "elapsed_ms": 217.8,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5083,
+          "bbox_xyxy": [
+            1013.67,
+            402.75,
+            1135.08,
+            561.75
+          ],
+          "bbox_model640_xyxy": [
+            337.89,
+            134.25,
+            378.36,
+            187.25
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4479,
+          "bbox_xyxy": [
+            4.23,
+            3.15,
+            1009.23,
+            1061.01
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            1.05,
+            336.41,
+            353.67
+          ]
+        }
+      ]
+    },
+    {
+      "k": 7,
+      "time_s": 1.4,
+      "source_frame": 42,
+      "elapsed_ms": 228.2,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4777,
+          "bbox_xyxy": [
+            1011.75,
+            403.68,
+            1135.14,
+            563.46
+          ],
+          "bbox_model640_xyxy": [
+            337.25,
+            134.56,
+            378.38,
+            187.82
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.3902,
+          "bbox_xyxy": [
+            6.09,
+            2.91,
+            1013.91,
+            1063.92
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            0.97,
+            337.97,
+            354.64
+          ]
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "time_s": 1.6,
+      "source_frame": 48,
+      "elapsed_ms": 255.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4458,
+          "bbox_xyxy": [
+            1015.02,
+            402.57,
+            1137.48,
+            567.75
+          ],
+          "bbox_model640_xyxy": [
+            338.34,
+            134.19,
+            379.16,
+            189.25
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4061,
+          "bbox_xyxy": [
+            6.09,
+            456.69,
+            1005.48,
+            1047.3
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            152.23,
+            335.16,
+            349.1
+          ]
+        }
+      ]
+    },
+    {
+      "k": 9,
+      "time_s": 1.8,
+      "source_frame": 54,
+      "elapsed_ms": 215.2,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3866,
+          "bbox_xyxy": [
+            1015.38,
+            404.46,
+            1139.01,
+            562.68
+          ],
+          "bbox_model640_xyxy": [
+            338.46,
+            134.82,
+            379.67,
+            187.56
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4064,
+          "bbox_xyxy": [
+            4.23,
+            0.78,
+            1006.41,
+            1063.38
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            0.26,
+            335.47,
+            354.46
+          ]
+        }
+      ]
+    },
+    {
+      "k": 10,
+      "time_s": 2.0,
+      "source_frame": 60,
+      "elapsed_ms": 207.4,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4409,
+          "bbox_xyxy": [
+            1009.68,
+            403.56,
+            1140.93,
+            565.71
+          ],
+          "bbox_model640_xyxy": [
+            336.56,
+            134.52,
+            380.31,
+            188.57
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4177,
+          "bbox_xyxy": [
+            4.68,
+            1.59,
+            1008.75,
+            1064.7
+          ],
+          "bbox_model640_xyxy": [
+            1.56,
+            0.53,
+            336.25,
+            354.9
+          ]
+        }
+      ]
+    },
+    {
+      "k": 11,
+      "time_s": 2.2,
+      "source_frame": 66,
+      "elapsed_ms": 230.1,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3368,
+          "bbox_xyxy": [
+            1013.55,
+            402.03,
+            1142.7,
+            569.85
+          ],
+          "bbox_model640_xyxy": [
+            337.85,
+            134.01,
+            380.9,
+            189.95
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4213,
+          "bbox_xyxy": [
+            6.57,
+            1.05,
+            994.68,
+            1063.14
+          ],
+          "bbox_model640_xyxy": [
+            2.19,
+            0.35,
+            331.56,
+            354.38
+          ]
+        }
+      ]
+    },
+    {
+      "k": 12,
+      "time_s": 2.4,
+      "source_frame": 72,
+      "elapsed_ms": 234.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3388,
+          "bbox_xyxy": [
+            947.88,
+            399.72,
+            1144.62,
+            571.65
+          ],
+          "bbox_model640_xyxy": [
+            315.96,
+            133.24,
+            381.54,
+            190.55
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.394,
+          "bbox_xyxy": [
+            4.23,
+            2.37,
+            1006.41,
+            1062.87
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            0.79,
+            335.47,
+            354.29
+          ]
+        }
+      ]
+    },
+    {
+      "k": 13,
+      "time_s": 2.6,
+      "source_frame": 78,
+      "elapsed_ms": 220.5,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3839,
+          "bbox_xyxy": [
+            857.82,
+            398.79,
+            1146.57,
+            566.25
+          ],
+          "bbox_model640_xyxy": [
+            285.94,
+            132.93,
+            382.19,
+            188.75
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4303,
+          "bbox_xyxy": [
+            4.23,
+            1.59,
+            1019.52,
+            1065.75
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            0.53,
+            339.84,
+            355.25
+          ]
+        }
+      ]
+    },
+    {
+      "k": 14,
+      "time_s": 2.8,
+      "source_frame": 84,
+      "elapsed_ms": 212.8,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3576,
+          "bbox_xyxy": [
+            859.11,
+            403.47,
+            1149.03,
+            568.41
+          ],
+          "bbox_model640_xyxy": [
+            286.37,
+            134.49,
+            383.01,
+            189.47
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.446,
+          "bbox_xyxy": [
+            4.23,
+            453.51,
+            1029.84,
+            1048.35
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            151.17,
+            343.28,
+            349.45
+          ]
+        }
+      ]
+    },
+    {
+      "k": 15,
+      "time_s": 3.0,
+      "source_frame": 90,
+      "elapsed_ms": 216.3,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4283,
+          "bbox_xyxy": [
+            881.37,
+            401.04,
+            1149.27,
+            568.2
+          ],
+          "bbox_model640_xyxy": [
+            293.79,
+            133.68,
+            383.09,
+            189.4
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4062,
+          "bbox_xyxy": [
+            3.27,
+            440.61,
+            1052.34,
+            1046.52
+          ],
+          "bbox_model640_xyxy": [
+            1.09,
+            146.87,
+            350.78,
+            348.84
+          ]
+        }
+      ]
+    },
+    {
+      "k": 16,
+      "time_s": 3.2,
+      "source_frame": 96,
+      "elapsed_ms": 218.8,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5009,
+          "bbox_xyxy": [
+            1024.5,
+            401.04,
+            1146.75,
+            570.33
+          ],
+          "bbox_model640_xyxy": [
+            341.5,
+            133.68,
+            382.25,
+            190.11
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4754,
+          "bbox_xyxy": [
+            3.75,
+            435.6,
+            1041.57,
+            1047.3
+          ],
+          "bbox_model640_xyxy": [
+            1.25,
+            145.2,
+            347.19,
+            349.1
+          ]
+        }
+      ]
+    },
+    {
+      "k": 17,
+      "time_s": 3.4,
+      "source_frame": 102,
+      "elapsed_ms": 237.4,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4183,
+          "bbox_xyxy": [
+            1023.51,
+            400.32,
+            1149.6,
+            573.15
+          ],
+          "bbox_model640_xyxy": [
+            341.17,
+            133.44,
+            383.2,
+            191.05
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.5463,
+          "bbox_xyxy": [
+            4.68,
+            430.59,
+            1014.36,
+            1049.16
+          ],
+          "bbox_model640_xyxy": [
+            1.56,
+            143.53,
+            338.12,
+            349.72
+          ]
+        }
+      ]
+    },
+    {
+      "k": 18,
+      "time_s": 3.6,
+      "source_frame": 108,
+      "elapsed_ms": 222.3,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5259,
+          "bbox_xyxy": [
+            1020.6,
+            398.34,
+            1150.65,
+            571.44
+          ],
+          "bbox_model640_xyxy": [
+            340.2,
+            132.78,
+            383.55,
+            190.48
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.5681,
+          "bbox_xyxy": [
+            3.75,
+            432.15,
+            1018.14,
+            1048.62
+          ],
+          "bbox_model640_xyxy": [
+            1.25,
+            144.05,
+            339.38,
+            349.54
+          ]
+        }
+      ]
+    },
+    {
+      "k": 19,
+      "time_s": 3.8,
+      "source_frame": 114,
+      "elapsed_ms": 229.3,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4645,
+          "bbox_xyxy": [
+            1017.48,
+            394.71,
+            1150.02,
+            572.43
+          ],
+          "bbox_model640_xyxy": [
+            339.16,
+            131.57,
+            383.34,
+            190.81
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.5286,
+          "bbox_xyxy": [
+            3.27,
+            429.51,
+            1049.52,
+            1048.11
+          ],
+          "bbox_model640_xyxy": [
+            1.09,
+            143.17,
+            349.84,
+            349.37
+          ]
+        }
+      ]
+    },
+    {
+      "k": 20,
+      "time_s": 4.0,
+      "source_frame": 120,
+      "elapsed_ms": 215.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4278,
+          "bbox_xyxy": [
+            1015.65,
+            397.95,
+            1151.85,
+            572.37
+          ],
+          "bbox_model640_xyxy": [
+            338.55,
+            132.65,
+            383.95,
+            190.79
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6149,
+          "bbox_xyxy": [
+            4.23,
+            427.14,
+            1065.48,
+            1050.48
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            142.38,
+            355.16,
+            350.16
+          ]
+        }
+      ]
+    },
+    {
+      "k": 21,
+      "time_s": 4.2,
+      "source_frame": 126,
+      "elapsed_ms": 206.2,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3991,
+          "bbox_xyxy": [
+            883.23,
+            397.89,
+            1154.88,
+            577.71
+          ],
+          "bbox_model640_xyxy": [
+            294.41,
+            132.63,
+            384.96,
+            192.57
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6433,
+          "bbox_xyxy": [
+            5.64,
+            421.86,
+            1077.18,
+            1049.4
+          ],
+          "bbox_model640_xyxy": [
+            1.88,
+            140.62,
+            359.06,
+            349.8
+          ]
+        }
+      ]
+    },
+    {
+      "k": 22,
+      "time_s": 4.4,
+      "source_frame": 132,
+      "elapsed_ms": 212.0,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4897,
+          "bbox_xyxy": [
+            1011.9,
+            401.25,
+            1153.71,
+            575.94
+          ],
+          "bbox_model640_xyxy": [
+            337.3,
+            133.75,
+            384.57,
+            191.98
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6052,
+          "bbox_xyxy": [
+            4.23,
+            422.67,
+            1090.77,
+            1050.72
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            140.89,
+            363.59,
+            350.24
+          ]
+        }
+      ]
+    },
+    {
+      "k": 23,
+      "time_s": 4.6,
+      "source_frame": 138,
+      "elapsed_ms": 212.3,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.453,
+          "bbox_xyxy": [
+            1014.21,
+            397.35,
+            1151.43,
+            576.12
+          ],
+          "bbox_model640_xyxy": [
+            338.07,
+            132.45,
+            383.81,
+            192.04
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6219,
+          "bbox_xyxy": [
+            3.75,
+            423.18,
+            1065.0,
+            1050.21
+          ],
+          "bbox_model640_xyxy": [
+            1.25,
+            141.06,
+            355.0,
+            350.07
+          ]
+        }
+      ]
+    },
+    {
+      "k": 24,
+      "time_s": 4.8,
+      "source_frame": 144,
+      "elapsed_ms": 227.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4867,
+          "bbox_xyxy": [
+            1007.58,
+            398.22,
+            1152.42,
+            576.84
+          ],
+          "bbox_model640_xyxy": [
+            335.86,
+            132.74,
+            384.14,
+            192.28
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.657,
+          "bbox_xyxy": [
+            3.27,
+            424.26,
+            1035.48,
+            1051.26
+          ],
+          "bbox_model640_xyxy": [
+            1.09,
+            141.42,
+            345.16,
+            350.42
+          ]
+        }
+      ]
+    },
+    {
+      "k": 25,
+      "time_s": 5.0,
+      "source_frame": 150,
+      "elapsed_ms": 211.2,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5217,
+          "bbox_xyxy": [
+            995.22,
+            398.28,
+            1151.67,
+            581.52
+          ],
+          "bbox_model640_xyxy": [
+            331.74,
+            132.76,
+            383.89,
+            193.84
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6598,
+          "bbox_xyxy": [
+            5.16,
+            425.58,
+            1020.48,
+            1049.94
+          ],
+          "bbox_model640_xyxy": [
+            1.72,
+            141.86,
+            340.16,
+            349.98
+          ]
+        }
+      ]
+    },
+    {
+      "k": 26,
+      "time_s": 5.2,
+      "source_frame": 156,
+      "elapsed_ms": 226.6,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5846,
+          "bbox_xyxy": [
+            997.02,
+            399.66,
+            1155.48,
+            580.68
+          ],
+          "bbox_model640_xyxy": [
+            332.34,
+            133.22,
+            385.16,
+            193.56
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6695,
+          "bbox_xyxy": [
+            5.64,
+            414.75,
+            1013.43,
+            1050.21
+          ],
+          "bbox_model640_xyxy": [
+            1.88,
+            138.25,
+            337.81,
+            350.07
+          ]
+        }
+      ]
+    },
+    {
+      "k": 27,
+      "time_s": 5.4,
+      "source_frame": 162,
+      "elapsed_ms": 277.8,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5055,
+          "bbox_xyxy": [
+            1007.76,
+            399.99,
+            1154.13,
+            580.86
+          ],
+          "bbox_model640_xyxy": [
+            335.92,
+            133.33,
+            384.71,
+            193.62
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.656,
+          "bbox_xyxy": [
+            9.36,
+            421.35,
+            1006.86,
+            1048.89
+          ],
+          "bbox_model640_xyxy": [
+            3.12,
+            140.45,
+            335.62,
+            349.63
+          ]
+        }
+      ]
+    },
+    {
+      "k": 28,
+      "time_s": 5.6,
+      "source_frame": 168,
+      "elapsed_ms": 214.1,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5545,
+          "bbox_xyxy": [
+            1007.46,
+            401.31,
+            1152.54,
+            583.77
+          ],
+          "bbox_model640_xyxy": [
+            335.82,
+            133.77,
+            384.18,
+            194.59
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6498,
+          "bbox_xyxy": [
+            10.77,
+            422.13,
+            997.02,
+            1049.16
+          ],
+          "bbox_model640_xyxy": [
+            3.59,
+            140.71,
+            332.34,
+            349.72
+          ]
+        }
+      ]
+    },
+    {
+      "k": 29,
+      "time_s": 5.8,
+      "source_frame": 174,
+      "elapsed_ms": 231.6,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5508,
+          "bbox_xyxy": [
+            1006.83,
+            400.05,
+            1155.06,
+            583.44
+          ],
+          "bbox_model640_xyxy": [
+            335.61,
+            133.35,
+            385.02,
+            194.48
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.5661,
+          "bbox_xyxy": [
+            14.52,
+            450.87,
+            985.77,
+            1047.84
+          ],
+          "bbox_model640_xyxy": [
+            4.84,
+            150.29,
+            328.59,
+            349.28
+          ]
+        }
+      ]
+    },
+    {
+      "k": 30,
+      "time_s": 6.0,
+      "source_frame": 180,
+      "elapsed_ms": 201.0,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4614,
+          "bbox_xyxy": [
+            1011.09,
+            398.61,
+            1156.41,
+            583.83
+          ],
+          "bbox_model640_xyxy": [
+            337.03,
+            132.87,
+            385.47,
+            194.61
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6471,
+          "bbox_xyxy": [
+            7.98,
+            443.22,
+            998.91,
+            1051.26
+          ],
+          "bbox_model640_xyxy": [
+            2.66,
+            147.74,
+            332.97,
+            350.42
+          ]
+        }
+      ]
+    },
+    {
+      "k": 31,
+      "time_s": 6.2,
+      "source_frame": 186,
+      "elapsed_ms": 216.1,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4998,
+          "bbox_xyxy": [
+            1009.38,
+            395.31,
+            1156.23,
+            587.13
+          ],
+          "bbox_model640_xyxy": [
+            336.46,
+            131.77,
+            385.41,
+            195.71
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6562,
+          "bbox_xyxy": [
+            6.57,
+            471.18,
+            1005.0,
+            1050.72
+          ],
+          "bbox_model640_xyxy": [
+            2.19,
+            157.06,
+            335.0,
+            350.24
+          ]
+        }
+      ]
+    },
+    {
+      "k": 32,
+      "time_s": 6.4,
+      "source_frame": 192,
+      "elapsed_ms": 218.8,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5817,
+          "bbox_xyxy": [
+            1012.08,
+            397.95,
+            1159.17,
+            581.85
+          ],
+          "bbox_model640_xyxy": [
+            337.36,
+            132.65,
+            386.39,
+            193.95
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6332,
+          "bbox_xyxy": [
+            5.16,
+            470.64,
+            1047.66,
+            1051.26
+          ],
+          "bbox_model640_xyxy": [
+            1.72,
+            156.88,
+            349.22,
+            350.42
+          ]
+        }
+      ]
+    },
+    {
+      "k": 33,
+      "time_s": 6.6,
+      "source_frame": 198,
+      "elapsed_ms": 200.5,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5232,
+          "bbox_xyxy": [
+            1008.63,
+            399.78,
+            1162.62,
+            580.53
+          ],
+          "bbox_model640_xyxy": [
+            336.21,
+            133.26,
+            387.54,
+            193.51
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6391,
+          "bbox_xyxy": [
+            3.75,
+            452.46,
+            1050.0,
+            1049.4
+          ],
+          "bbox_model640_xyxy": [
+            1.25,
+            150.82,
+            350.0,
+            349.8
+          ]
+        }
+      ]
+    },
+    {
+      "k": 34,
+      "time_s": 6.8,
+      "source_frame": 204,
+      "elapsed_ms": 243.0,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4033,
+          "bbox_xyxy": [
+            1013.97,
+            402.75,
+            1161.03,
+            580.74
+          ],
+          "bbox_model640_xyxy": [
+            337.99,
+            134.25,
+            387.01,
+            193.58
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6509,
+          "bbox_xyxy": [
+            4.68,
+            468.81,
+            1070.64,
+            1050.99
+          ],
+          "bbox_model640_xyxy": [
+            1.56,
+            156.27,
+            356.88,
+            350.33
+          ]
+        }
+      ]
+    },
+    {
+      "k": 35,
+      "time_s": 7.0,
+      "source_frame": 210,
+      "elapsed_ms": 223.4,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4148,
+          "bbox_xyxy": [
+            1002.12,
+            403.29,
+            1159.74,
+            579.15
+          ],
+          "bbox_model640_xyxy": [
+            334.04,
+            134.43,
+            386.58,
+            193.05
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6539,
+          "bbox_xyxy": [
+            6.57,
+            472.77,
+            1090.32,
+            1051.26
+          ],
+          "bbox_model640_xyxy": [
+            2.19,
+            157.59,
+            363.44,
+            350.42
+          ]
+        }
+      ]
+    },
+    {
+      "k": 36,
+      "time_s": 7.2,
+      "source_frame": 216,
+      "elapsed_ms": 210.1,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3902,
+          "bbox_xyxy": [
+            868.83,
+            398.4,
+            1165.56,
+            587.73
+          ],
+          "bbox_model640_xyxy": [
+            289.61,
+            132.8,
+            388.52,
+            195.91
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6424,
+          "bbox_xyxy": [
+            6.09,
+            467.22,
+            1106.73,
+            1051.53
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            155.74,
+            368.91,
+            350.51
+          ]
+        }
+      ]
+    },
+    {
+      "k": 37,
+      "time_s": 7.4,
+      "source_frame": 222,
+      "elapsed_ms": 204.2,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.453,
+          "bbox_xyxy": [
+            1007.1,
+            400.98,
+            1164.15,
+            589.89
+          ],
+          "bbox_model640_xyxy": [
+            335.7,
+            133.66,
+            388.05,
+            196.63
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6836,
+          "bbox_xyxy": [
+            5.64,
+            451.68,
+            1124.07,
+            1050.21
+          ],
+          "bbox_model640_xyxy": [
+            1.88,
+            150.56,
+            374.69,
+            350.07
+          ]
+        }
+      ]
+    },
+    {
+      "k": 38,
+      "time_s": 7.6,
+      "source_frame": 228,
+      "elapsed_ms": 216.6,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4087,
+          "bbox_xyxy": [
+            1010.16,
+            404.4,
+            1161.09,
+            586.47
+          ],
+          "bbox_model640_xyxy": [
+            336.72,
+            134.8,
+            387.03,
+            195.49
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6506,
+          "bbox_xyxy": [
+            6.57,
+            447.72,
+            1120.32,
+            1049.94
+          ],
+          "bbox_model640_xyxy": [
+            2.19,
+            149.24,
+            373.44,
+            349.98
+          ]
+        }
+      ]
+    },
+    {
+      "k": 39,
+      "time_s": 7.8,
+      "source_frame": 234,
+      "elapsed_ms": 223.6,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4753,
+          "bbox_xyxy": [
+            1011.33,
+            401.85,
+            1161.81,
+            590.64
+          ],
+          "bbox_model640_xyxy": [
+            337.11,
+            133.95,
+            387.27,
+            196.88
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6474,
+          "bbox_xyxy": [
+            5.64,
+            445.08,
+            1129.68,
+            1051.53
+          ],
+          "bbox_model640_xyxy": [
+            1.88,
+            148.36,
+            376.56,
+            350.51
+          ]
+        }
+      ]
+    },
+    {
+      "k": 40,
+      "time_s": 8.0,
+      "source_frame": 240,
+      "elapsed_ms": 218.4,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5016,
+          "bbox_xyxy": [
+            1014.09,
+            403.74,
+            1162.8,
+            597.15
+          ],
+          "bbox_model640_xyxy": [
+            338.03,
+            134.58,
+            387.6,
+            199.05
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6832,
+          "bbox_xyxy": [
+            5.16,
+            436.38,
+            1108.59,
+            1049.67
+          ],
+          "bbox_model640_xyxy": [
+            1.72,
+            145.46,
+            369.53,
+            349.89
+          ]
+        }
+      ]
+    },
+    {
+      "k": 41,
+      "time_s": 8.2,
+      "source_frame": 246,
+      "elapsed_ms": 230.8,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5169,
+          "bbox_xyxy": [
+            1017.54,
+            404.13,
+            1163.1,
+            599.4
+          ],
+          "bbox_model640_xyxy": [
+            339.18,
+            134.71,
+            387.7,
+            199.8
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6162,
+          "bbox_xyxy": [
+            4.68,
+            433.2,
+            1117.5,
+            1049.67
+          ],
+          "bbox_model640_xyxy": [
+            1.56,
+            144.4,
+            372.5,
+            349.89
+          ]
+        }
+      ]
+    },
+    {
+      "k": 42,
+      "time_s": 8.4,
+      "source_frame": 252,
+      "elapsed_ms": 202.3,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5891,
+          "bbox_xyxy": [
+            1011.21,
+            407.49,
+            1163.79,
+            593.4
+          ],
+          "bbox_model640_xyxy": [
+            337.07,
+            135.83,
+            387.93,
+            197.8
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6178,
+          "bbox_xyxy": [
+            4.68,
+            428.46,
+            1124.07,
+            1049.16
+          ],
+          "bbox_model640_xyxy": [
+            1.56,
+            142.82,
+            374.69,
+            349.72
+          ]
+        }
+      ]
+    },
+    {
+      "k": 43,
+      "time_s": 8.6,
+      "source_frame": 258,
+      "elapsed_ms": 236.7,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5472,
+          "bbox_xyxy": [
+            1015.08,
+            411.72,
+            1167.42,
+            596.04
+          ],
+          "bbox_model640_xyxy": [
+            338.36,
+            137.24,
+            389.14,
+            198.68
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6269,
+          "bbox_xyxy": [
+            4.23,
+            419.49,
+            1136.73,
+            1047.57
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            139.83,
+            378.91,
+            349.19
+          ]
+        }
+      ]
+    },
+    {
+      "k": 44,
+      "time_s": 8.8,
+      "source_frame": 264,
+      "elapsed_ms": 237.5,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5878,
+          "bbox_xyxy": [
+            1014.84,
+            413.04,
+            1165.77,
+            601.56
+          ],
+          "bbox_model640_xyxy": [
+            338.28,
+            137.68,
+            388.59,
+            200.52
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6153,
+          "bbox_xyxy": [
+            5.64,
+            415.8,
+            1149.36,
+            1049.16
+          ],
+          "bbox_model640_xyxy": [
+            1.88,
+            138.6,
+            383.12,
+            349.72
+          ]
+        }
+      ]
+    },
+    {
+      "k": 45,
+      "time_s": 9.0,
+      "source_frame": 270,
+      "elapsed_ms": 223.5,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5753,
+          "bbox_xyxy": [
+            1015.5,
+            409.62,
+            1167.0,
+            603.93
+          ],
+          "bbox_model640_xyxy": [
+            338.5,
+            136.54,
+            389.0,
+            201.31
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7007,
+          "bbox_xyxy": [
+            4.23,
+            409.74,
+            1139.52,
+            1048.89
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            136.58,
+            379.84,
+            349.63
+          ]
+        }
+      ]
+    },
+    {
+      "k": 46,
+      "time_s": 9.2,
+      "source_frame": 276,
+      "elapsed_ms": 214.8,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.577,
+          "bbox_xyxy": [
+            1023.75,
+            408.63,
+            1166.25,
+            604.92
+          ],
+          "bbox_model640_xyxy": [
+            341.25,
+            136.21,
+            388.75,
+            201.64
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6797,
+          "bbox_xyxy": [
+            7.02,
+            405.78,
+            1151.73,
+            1049.67
+          ],
+          "bbox_model640_xyxy": [
+            2.34,
+            135.26,
+            383.91,
+            349.89
+          ]
+        }
+      ]
+    },
+    {
+      "k": 47,
+      "time_s": 9.4,
+      "source_frame": 282,
+      "elapsed_ms": 224.4,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5285,
+          "bbox_xyxy": [
+            1026.03,
+            413.31,
+            1169.58,
+            607.62
+          ],
+          "bbox_model640_xyxy": [
+            342.01,
+            137.77,
+            389.86,
+            202.54
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6764,
+          "bbox_xyxy": [
+            5.64,
+            383.64,
+            1140.0,
+            1047.57
+          ],
+          "bbox_model640_xyxy": [
+            1.88,
+            127.88,
+            380.0,
+            349.19
+          ]
+        }
+      ]
+    },
+    {
+      "k": 48,
+      "time_s": 9.6,
+      "source_frame": 288,
+      "elapsed_ms": 222.0,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5072,
+          "bbox_xyxy": [
+            1031.13,
+            415.14,
+            1170.12,
+            607.89
+          ],
+          "bbox_model640_xyxy": [
+            343.71,
+            138.38,
+            390.04,
+            202.63
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.699,
+          "bbox_xyxy": [
+            5.16,
+            351.75,
+            1140.48,
+            1048.89
+          ],
+          "bbox_model640_xyxy": [
+            1.72,
+            117.25,
+            380.16,
+            349.63
+          ]
+        }
+      ]
+    },
+    {
+      "k": 49,
+      "time_s": 9.8,
+      "source_frame": 294,
+      "elapsed_ms": 221.8,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5155,
+          "bbox_xyxy": [
+            1036.11,
+            414.36,
+            1170.75,
+            607.62
+          ],
+          "bbox_model640_xyxy": [
+            345.37,
+            138.12,
+            390.25,
+            202.54
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7073,
+          "bbox_xyxy": [
+            4.23,
+            324.33,
+            1142.34,
+            1048.89
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            108.11,
+            380.78,
+            349.63
+          ]
+        }
+      ]
+    },
+    {
+      "k": 50,
+      "time_s": 10.0,
+      "source_frame": 300,
+      "elapsed_ms": 205.1,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5446,
+          "bbox_xyxy": [
+            1046.67,
+            415.41,
+            1171.47,
+            611.31
+          ],
+          "bbox_model640_xyxy": [
+            348.89,
+            138.47,
+            390.49,
+            203.77
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6697,
+          "bbox_xyxy": [
+            4.68,
+            305.34,
+            1140.93,
+            1046.79
+          ],
+          "bbox_model640_xyxy": [
+            1.56,
+            101.78,
+            380.31,
+            348.93
+          ]
+        }
+      ]
+    },
+    {
+      "k": 51,
+      "time_s": 10.2,
+      "source_frame": 306,
+      "elapsed_ms": 208.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4787,
+          "bbox_xyxy": [
+            1039.92,
+            418.44,
+            1170.69,
+            602.49
+          ],
+          "bbox_model640_xyxy": [
+            346.64,
+            139.48,
+            390.23,
+            200.83
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6776,
+          "bbox_xyxy": [
+            6.09,
+            286.35,
+            1151.73,
+            1046.79
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            95.45,
+            383.91,
+            348.93
+          ]
+        }
+      ]
+    },
+    {
+      "k": 52,
+      "time_s": 10.4,
+      "source_frame": 312,
+      "elapsed_ms": 263.0,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3844,
+          "bbox_xyxy": [
+            1041.81,
+            419.76,
+            1172.58,
+            605.91
+          ],
+          "bbox_model640_xyxy": [
+            347.27,
+            139.92,
+            390.86,
+            201.97
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6561,
+          "bbox_xyxy": [
+            6.57,
+            271.32,
+            1157.82,
+            1047.03
+          ],
+          "bbox_model640_xyxy": [
+            2.19,
+            90.44,
+            385.94,
+            349.01
+          ]
+        }
+      ]
+    },
+    {
+      "k": 53,
+      "time_s": 10.6,
+      "source_frame": 318,
+      "elapsed_ms": 243.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4036,
+          "bbox_xyxy": [
+            1048.08,
+            420.57,
+            1171.92,
+            609.87
+          ],
+          "bbox_model640_xyxy": [
+            349.36,
+            140.19,
+            390.64,
+            203.29
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6675,
+          "bbox_xyxy": [
+            6.09,
+            285.57,
+            1174.23,
+            1047.57
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            95.19,
+            391.41,
+            349.19
+          ]
+        }
+      ]
+    },
+    {
+      "k": 54,
+      "time_s": 10.8,
+      "source_frame": 324,
+      "elapsed_ms": 238.4,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4507,
+          "bbox_xyxy": [
+            1051.92,
+            424.83,
+            1173.69,
+            620.88
+          ],
+          "bbox_model640_xyxy": [
+            350.64,
+            141.61,
+            391.23,
+            206.96
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6827,
+          "bbox_xyxy": [
+            5.64,
+            247.59,
+            1178.43,
+            1047.57
+          ],
+          "bbox_model640_xyxy": [
+            1.88,
+            82.53,
+            392.81,
+            349.19
+          ]
+        }
+      ]
+    },
+    {
+      "k": 55,
+      "time_s": 11.0,
+      "source_frame": 330,
+      "elapsed_ms": 202.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5588,
+          "bbox_xyxy": [
+            1054.56,
+            426.03,
+            1172.94,
+            622.32
+          ],
+          "bbox_model640_xyxy": [
+            351.52,
+            142.01,
+            390.98,
+            207.44
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6345,
+          "bbox_xyxy": [
+            5.64,
+            226.5,
+            1178.43,
+            1048.62
+          ],
+          "bbox_model640_xyxy": [
+            1.88,
+            75.5,
+            392.81,
+            349.54
+          ]
+        }
+      ]
+    },
+    {
+      "k": 56,
+      "time_s": 11.2,
+      "source_frame": 336,
+      "elapsed_ms": 204.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.5425,
+          "bbox_xyxy": [
+            1049.88,
+            430.11,
+            1177.62,
+            633.0
+          ],
+          "bbox_model640_xyxy": [
+            349.96,
+            143.37,
+            392.54,
+            211.0
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.6446,
+          "bbox_xyxy": [
+            6.09,
+            195.39,
+            1178.91,
+            1047.03
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            65.13,
+            392.97,
+            349.01
+          ]
+        }
+      ]
+    },
+    {
+      "k": 57,
+      "time_s": 11.4,
+      "source_frame": 342,
+      "elapsed_ms": 206.8,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4746,
+          "bbox_xyxy": [
+            1053.75,
+            433.62,
+            1183.14,
+            629.52
+          ],
+          "bbox_model640_xyxy": [
+            351.25,
+            144.54,
+            394.38,
+            209.84
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4478,
+          "bbox_xyxy": [
+            6.09,
+            99.66,
+            1190.16,
+            1055.22
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            33.22,
+            396.72,
+            351.74
+          ]
+        }
+      ]
+    },
+    {
+      "k": 58,
+      "time_s": 11.6,
+      "source_frame": 348,
+      "elapsed_ms": 204.3,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4813,
+          "bbox_xyxy": [
+            1056.09,
+            433.68,
+            1182.66,
+            628.41
+          ],
+          "bbox_model640_xyxy": [
+            352.03,
+            144.56,
+            394.22,
+            209.47
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.3882,
+          "bbox_xyxy": [
+            6.09,
+            131.85,
+            1193.91,
+            1053.63
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            43.95,
+            397.97,
+            351.21
+          ]
+        }
+      ]
+    },
+    {
+      "k": 59,
+      "time_s": 11.8,
+      "source_frame": 354,
+      "elapsed_ms": 200.1,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4205,
+          "bbox_xyxy": [
+            1057.74,
+            431.43,
+            1184.76,
+            635.37
+          ],
+          "bbox_model640_xyxy": [
+            352.58,
+            143.81,
+            394.92,
+            211.79
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.4653,
+          "bbox_xyxy": [
+            7.02,
+            87.0,
+            1200.48,
+            1049.94
+          ],
+          "bbox_model640_xyxy": [
+            2.34,
+            29.0,
+            400.16,
+            349.98
+          ]
+        }
+      ]
+    },
+    {
+      "k": 60,
+      "time_s": 12.0,
+      "source_frame": 360,
+      "elapsed_ms": 233.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3982,
+          "bbox_xyxy": [
+            1059.27,
+            435.66,
+            1185.12,
+            639.6
+          ],
+          "bbox_model640_xyxy": [
+            353.09,
+            145.22,
+            395.04,
+            213.2
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7227,
+          "bbox_xyxy": [
+            6.09,
+            117.33,
+            1199.52,
+            1049.16
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            39.11,
+            399.84,
+            349.72
+          ]
+        }
+      ]
+    },
+    {
+      "k": 61,
+      "time_s": 12.2,
+      "source_frame": 366,
+      "elapsed_ms": 260.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4236,
+          "bbox_xyxy": [
+            1057.02,
+            437.22,
+            1185.48,
+            640.14
+          ],
+          "bbox_model640_xyxy": [
+            352.34,
+            145.74,
+            395.16,
+            213.38
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7144,
+          "bbox_xyxy": [
+            6.09,
+            79.89,
+            1200.48,
+            1051.8
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            26.63,
+            400.16,
+            350.6
+          ]
+        }
+      ]
+    },
+    {
+      "k": 62,
+      "time_s": 12.4,
+      "source_frame": 372,
+      "elapsed_ms": 209.6,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3823,
+          "bbox_xyxy": [
+            1066.5,
+            437.55,
+            1181.64,
+            591.81
+          ],
+          "bbox_model640_xyxy": [
+            355.5,
+            145.85,
+            393.88,
+            197.27
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7034,
+          "bbox_xyxy": [
+            6.09,
+            102.84,
+            1207.02,
+            1050.99
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            34.28,
+            402.34,
+            350.33
+          ]
+        }
+      ]
+    },
+    {
+      "k": 63,
+      "time_s": 12.6,
+      "source_frame": 378,
+      "elapsed_ms": 216.7,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3932,
+          "bbox_xyxy": [
+            1064.64,
+            438.63,
+            1183.47,
+            638.22
+          ],
+          "bbox_model640_xyxy": [
+            354.88,
+            146.21,
+            394.49,
+            212.74
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7506,
+          "bbox_xyxy": [
+            5.16,
+            102.84,
+            1210.77,
+            1053.12
+          ],
+          "bbox_model640_xyxy": [
+            1.72,
+            34.28,
+            403.59,
+            351.04
+          ]
+        }
+      ]
+    },
+    {
+      "k": 64,
+      "time_s": 12.8,
+      "source_frame": 384,
+      "elapsed_ms": 233.5,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3951,
+          "bbox_xyxy": [
+            1068.36,
+            432.21,
+            1183.5,
+            640.38
+          ],
+          "bbox_model640_xyxy": [
+            356.12,
+            144.07,
+            394.5,
+            213.46
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7515,
+          "bbox_xyxy": [
+            6.09,
+            85.17,
+            1213.59,
+            1051.8
+          ],
+          "bbox_model640_xyxy": [
+            2.03,
+            28.39,
+            404.53,
+            350.6
+          ]
+        }
+      ]
+    },
+    {
+      "k": 65,
+      "time_s": 13.0,
+      "source_frame": 390,
+      "elapsed_ms": 235.2,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3972,
+          "bbox_xyxy": [
+            1071.72,
+            436.65,
+            1182.03,
+            576.39
+          ],
+          "bbox_model640_xyxy": [
+            357.24,
+            145.55,
+            394.01,
+            192.13
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.756,
+          "bbox_xyxy": [
+            5.16,
+            43.5,
+            1216.41,
+            1059.69
+          ],
+          "bbox_model640_xyxy": [
+            1.72,
+            14.5,
+            405.47,
+            353.23
+          ]
+        }
+      ]
+    },
+    {
+      "k": 66,
+      "time_s": 13.2,
+      "source_frame": 396,
+      "elapsed_ms": 200.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3693,
+          "bbox_xyxy": [
+            1073.82,
+            436.98,
+            1181.82,
+            575.01
+          ],
+          "bbox_model640_xyxy": [
+            357.94,
+            145.66,
+            393.94,
+            191.67
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7696,
+          "bbox_xyxy": [
+            3.75,
+            27.15,
+            1224.36,
+            1060.23
+          ],
+          "bbox_model640_xyxy": [
+            1.25,
+            9.05,
+            408.12,
+            353.41
+          ]
+        }
+      ]
+    },
+    {
+      "k": 67,
+      "time_s": 13.4,
+      "source_frame": 402,
+      "elapsed_ms": 208.7,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4199,
+          "bbox_xyxy": [
+            1076.52,
+            436.89,
+            1182.87,
+            576.66
+          ],
+          "bbox_model640_xyxy": [
+            358.84,
+            145.63,
+            394.29,
+            192.22
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7715,
+          "bbox_xyxy": [
+            3.75,
+            20.58,
+            1226.25,
+            1061.55
+          ],
+          "bbox_model640_xyxy": [
+            1.25,
+            6.86,
+            408.75,
+            353.85
+          ]
+        }
+      ]
+    },
+    {
+      "k": 68,
+      "time_s": 13.6,
+      "source_frame": 408,
+      "elapsed_ms": 214.9,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4026,
+          "bbox_xyxy": [
+            1076.1,
+            438.36,
+            1183.26,
+            575.19
+          ],
+          "bbox_model640_xyxy": [
+            358.7,
+            146.12,
+            394.42,
+            191.73
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.792,
+          "bbox_xyxy": [
+            4.23,
+            25.83,
+            1233.27,
+            1059.42
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            8.61,
+            411.09,
+            353.14
+          ]
+        }
+      ]
+    },
+    {
+      "k": 69,
+      "time_s": 13.8,
+      "source_frame": 414,
+      "elapsed_ms": 217.4,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3752,
+          "bbox_xyxy": [
+            1076.01,
+            435.66,
+            1183.35,
+            578.97
+          ],
+          "bbox_model640_xyxy": [
+            358.67,
+            145.22,
+            394.45,
+            192.99
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7684,
+          "bbox_xyxy": [
+            5.16,
+            16.08,
+            1238.91,
+            1061.28
+          ],
+          "bbox_model640_xyxy": [
+            1.72,
+            5.36,
+            412.97,
+            353.76
+          ]
+        }
+      ]
+    },
+    {
+      "k": 70,
+      "time_s": 14.0,
+      "source_frame": 420,
+      "elapsed_ms": 272.4,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4312,
+          "bbox_xyxy": [
+            1074.69,
+            435.45,
+            1184.67,
+            575.46
+          ],
+          "bbox_model640_xyxy": [
+            358.23,
+            145.15,
+            394.89,
+            191.82
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7753,
+          "bbox_xyxy": [
+            4.23,
+            10.56,
+            1242.66,
+            1061.01
+          ],
+          "bbox_model640_xyxy": [
+            1.41,
+            3.52,
+            414.22,
+            353.67
+          ]
+        }
+      ]
+    },
+    {
+      "k": 71,
+      "time_s": 14.2,
+      "source_frame": 426,
+      "elapsed_ms": 205.5,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4154,
+          "bbox_xyxy": [
+            1067.28,
+            433.62,
+            1184.58,
+            577.83
+          ],
+          "bbox_model640_xyxy": [
+            355.76,
+            144.54,
+            394.86,
+            192.61
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7918,
+          "bbox_xyxy": [
+            3.27,
+            7.65,
+            1245.48,
+            1061.82
+          ],
+          "bbox_model640_xyxy": [
+            1.09,
+            2.55,
+            415.16,
+            353.94
+          ]
+        }
+      ]
+    },
+    {
+      "k": 72,
+      "time_s": 14.4,
+      "source_frame": 432,
+      "elapsed_ms": 201.3,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4952,
+          "bbox_xyxy": [
+            1067.52,
+            435.0,
+            1184.37,
+            575.4
+          ],
+          "bbox_model640_xyxy": [
+            355.84,
+            145.0,
+            394.79,
+            191.8
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7712,
+          "bbox_xyxy": [
+            4.68,
+            6.6,
+            1246.86,
+            1060.74
+          ],
+          "bbox_model640_xyxy": [
+            1.56,
+            2.2,
+            415.62,
+            353.58
+          ]
+        }
+      ]
+    },
+    {
+      "k": 73,
+      "time_s": 14.6,
+      "source_frame": 438,
+      "elapsed_ms": 222.0,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.4751,
+          "bbox_xyxy": [
+            1068.36,
+            438.63,
+            1183.5,
+            573.36
+          ],
+          "bbox_model640_xyxy": [
+            356.12,
+            146.21,
+            394.5,
+            191.12
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7786,
+          "bbox_xyxy": [
+            3.75,
+            6.06,
+            1245.93,
+            1061.28
+          ],
+          "bbox_model640_xyxy": [
+            1.25,
+            2.02,
+            415.31,
+            353.76
+          ]
+        }
+      ]
+    },
+    {
+      "k": 74,
+      "time_s": 14.8,
+      "source_frame": 444,
+      "elapsed_ms": 202.8,
+      "detections": [
+        {
+          "label": "fire",
+          "raw_label": "fire",
+          "score": 0.3648,
+          "bbox_xyxy": [
+            1080.09,
+            439.98,
+            1184.91,
+            567.78
+          ],
+          "bbox_model640_xyxy": [
+            360.03,
+            146.66,
+            394.97,
+            189.26
+          ]
+        },
+        {
+          "label": "smoke",
+          "raw_label": "thick smoke",
+          "score": 0.7958,
+          "bbox_xyxy": [
+            8.91,
+            4.23,
+            1244.52,
+            1061.01
+          ],
+          "bbox_model640_xyxy": [
+            2.97,
+            1.41,
+            414.84,
+            353.67
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event_id": "fire-1",
+      "label": "fire",
+      "detected_frames": 75,
+      "total_samples": 75,
+      "first_time_s": 0.0,
+      "last_time_s": 14.8,
+      "mean_conf": 0.459,
+      "min_conf": 0.337,
+      "max_conf": 0.589,
+      "mean_bbox_xyxy": [
+        1013.1,
+        412.1,
+        1162.2,
+        587.8
+      ]
+    },
+    {
+      "event_id": "smoke-1",
+      "label": "smoke",
+      "detected_frames": 75,
+      "total_samples": 75,
+      "first_time_s": 0.0,
+      "last_time_s": 14.8,
+      "mean_conf": 0.606,
+      "min_conf": 0.359,
+      "max_conf": 0.796,
+      "mean_bbox_xyxy": [
+        5.5,
+        268.2,
+        1104.8,
+        1052.7
+      ]
+    }
+  ],
+  "model_elapsed_ms": {
+    "samples": [
+      324.4,
+      248.1,
+      235.0,
+      204.6,
+      228.2,
+      228.0,
+      217.8,
+      228.2,
+      255.9,
+      215.2,
+      207.4,
+      230.1,
+      234.9,
+      220.5,
+      212.8,
+      216.3,
+      218.8,
+      237.4,
+      222.3,
+      229.3,
+      215.9,
+      206.2,
+      212.0,
+      212.3,
+      227.9,
+      211.2,
+      226.6,
+      277.8,
+      214.1,
+      231.6,
+      201.0,
+      216.1,
+      218.8,
+      200.5,
+      243.0,
+      223.4,
+      210.1,
+      204.2,
+      216.6,
+      223.6,
+      218.4,
+      230.8,
+      202.3,
+      236.7,
+      237.5,
+      223.5,
+      214.8,
+      224.4,
+      222.0,
+      221.8,
+      205.1,
+      208.9,
+      263.0,
+      243.9,
+      238.4,
+      202.9,
+      204.9,
+      206.8,
+      204.3,
+      200.1,
+      233.9,
+      260.9,
+      209.6,
+      216.7,
+      233.5,
+      235.2,
+      200.9,
+      208.7,
+      214.9,
+      217.4,
+      272.4,
+      205.5,
+      201.3,
+      222.0,
+      202.8
+    ],
+    "mean": 223.4,
+    "p95": 260.9
+  }
+}

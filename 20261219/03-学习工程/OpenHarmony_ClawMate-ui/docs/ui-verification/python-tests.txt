@@ -1,0 +1,32 @@
+test_browser_query_is_encoded_inside_configured_search_url_and_cannot_override_host (test_bridge.BridgeTests.test_browser_query_is_encoded_inside_configured_search_url_and_cannot_override_host) ... ok
+test_browser_search_field_uses_hint_when_empty_and_page_link_has_measured_target (test_bridge.BridgeTests.test_browser_search_field_uses_hint_when_empty_and_page_link_has_measured_target) ... ok
+test_browser_start_url_is_preserved_and_cannot_be_a_private_file_or_shell_command (test_bridge.BridgeTests.test_browser_start_url_is_preserved_and_cannot_be_a_private_file_or_shell_command) ... ok
+test_cancel_during_replacement_does_not_type_or_submit_the_search (test_bridge.BridgeTests.test_cancel_during_replacement_does_not_type_or_submit_the_search) ... ok
+test_cancel_prevents_future_actions_but_allows_return_and_close (test_bridge.BridgeTests.test_cancel_prevents_future_actions_but_allows_return_and_close) ... ok
+test_cancel_unblocks_inflight_action_and_close (test_bridge.BridgeTests.test_cancel_unblocks_inflight_action_and_close) ... ok
+test_expired_session_reclaimed_without_stealing_active_session (test_bridge.BridgeTests.test_expired_session_reclaimed_without_stealing_active_session) ... ok
+test_invalid_coordinates_and_image_headers (test_bridge.BridgeTests.test_invalid_coordinates_and_image_headers) ... ok
+test_labelled_target_click_uses_measured_center_and_is_invalidated_after_input (test_bridge.BridgeTests.test_labelled_target_click_uses_measured_center_and_is_invalidated_after_input) ... ok
+test_real_command_plan_requires_screen_and_converts_normalized_coordinates (test_bridge.BridgeTests.test_real_command_plan_requires_screen_and_converts_normalized_coordinates) ... ok
+test_search_input_replaces_and_submits_in_order_without_executing_text_as_shell (test_bridge.BridgeTests.test_search_input_replaces_and_submits_in_order_without_executing_text_as_shell) ... ok
+test_shell_text_is_quoted_as_data_and_not_host_shell_code (test_bridge.BridgeTests.test_shell_text_is_quoted_as_data_and_not_host_shell_code) ... ok
+test_stale_session_cannot_affect_new_session (test_bridge.BridgeTests.test_stale_session_cannot_affect_new_session) ... ok
+test_ui_targets_use_full_screen_bounds_and_ignore_hidden_disabled_and_status_bar (test_bridge.BridgeTests.test_ui_targets_use_full_screen_bounds_and_ignore_hidden_disabled_and_status_bar) ... ok
+test_unknown_app_or_shell_action_never_reaches_device (test_bridge.BridgeTests.test_unknown_app_or_shell_action_never_reaches_device) ... ok
+test_visible_browser_text_excludes_other_apps_notifications_and_offscreen_content (test_bridge.BridgeTests.test_visible_browser_text_excludes_other_apps_notifications_and_offscreen_content) ... ok
+test_bridge_auth_happens_before_dispatch (test_http_services.HTTPTests.test_bridge_auth_happens_before_dispatch) ... ok
+test_model_rejects_device_uri_as_image_data (test_http_services.HTTPTests.test_model_rejects_device_uri_as_image_data) ... ok
+test_model_requires_auth_and_refuses_fake_gui_success (test_http_services.HTTPTests.test_model_requires_auth_and_refuses_fake_gui_success) ... ok
+test_model_response_changes_with_actual_request (test_http_services.HTTPTests.test_model_response_changes_with_actual_request) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.428s
+
+OK
+bridge: POST /capabilities
+bridge: POST /capabilities
+classroom inspection: POST /v1/chat/completions
+classroom inspection: POST /v1/chat/completions
+classroom inspection: POST /v1/chat/completions
+classroom inspection: POST /v1/chat/completions
+classroom inspection: POST /v1/chat/completions

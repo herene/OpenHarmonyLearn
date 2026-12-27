@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "两台 OpenHarmony 设备上的双人井字棋"
+    },
+    {
+      "name": "permission_reason",
+      "value": "用于发现、绑定附近设备并同步双人井字棋对局"
+    }
+  ]
+}

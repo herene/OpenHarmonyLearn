@@ -1,0 +1,64 @@
+RoboPi 外置后摩 XH2A / XH2 探测记录（只读）
+时间：2026-12-23 14:44–14:46 Asia/Shanghai
+设备：USB HDC target 51010144473658414bb200498127ac00（当前 SysLong RoboPi，OpenHarmony 6.1.0.35，root）
+
+[PCIe 设备与驱动]
+/sys/bus/pci/devices/0000:01:00.0
+  vendor = 0x1f6b
+  device = 0x0c00
+  subsystem = 0x00ff:0x0055 (uevent PCI_SUBSYS_ID=00FF:0055)
+  class = 0x058000 (Memory controller / other)
+  driver = /sys/bus/pci/drivers/houmo,xh2a
+  module = xh2a_drv
+  driver_version = "xh2a driver version v1.5.0: 2026-12-11 16:53:16 CST"
+  PCI resource: BAR0 f0200000- f02fffff, BAR2 f0300000-f03fffff, BAR4 f0400000-f04fffff (各1 MiB)
+sysfs classes: xh2a_ctl, xh2a_fast_memory_device, xh2a_i2c_device, xh2a_ipu,
+               xh2a_memory_allocator_device, xh2a_memory_transfer_device,
+               xh2a_qspi_device, xh2a_rpmsg_device, xh2a_sys_device, xh2a_transport_device
+/dev: xh2a_ctl0, xh2a_fast_memory_device0, xh2a_i2c_device0, xh2a_ipu0,
+      xh2a_memory_allocator_device0_ddr/spm0/spm1, xh2a_memory_transfer_device0,
+      xh2a_qspi_device0, xh2a_rpmsg_device0_0, xh2a_system_device0
+权限：root/su 可访问（当前 hdc shell uid=0 root，context=u:r:su:s0）
+sysfs ipu0: device_id=0, device_dbdf=0000:01:00.00
+注意：RKNPU 的 fdab0000.npu 是内置 RK3588 NPU，与 xh2a 是两个不同硬件子系统。
+
+[已安装的后摩用户态 SDK 残片/运行时（在 /data/local，来源待确认）]
+/data/local/houmo/bin/get_devices          184,520 B
+/data/local/houmo/lib/libtcim_runtime_lite.so  6,364,056 B
+/data/local/houmo/lib/libtcim_dev_ctrl.so        791,984 B
+/data/local/houmo-sdk/lib/libhal_xh2a.so / .so.1.0  约181 KB
+/vendor/lib64/libhal_xh2a.so -> libhal_xh2a.so.1.0 247,464 B（系统 vendor 也有）
+未发现 /data/local/houmo/examples、houmo-examples 源码、qwen3.5 .hmm 模型。
+未发现系统 PATH 里的 hm_smi / hm_check / tcim 命令行工具（仅 get_devices）。
+默认 shell：TCIM_RUNTIME_PATH、HOUMO_EXAMPLES_PATH 为空；
+默认 LD_LIBRARY_PATH 不含 /data/local/houmo/lib 与 /data/local/houmo-sdk/lib。
+（不覆盖原 LD_LIBRARY_PATH 时 get_devices 报 libtcim_runtime_lite.so not found；
+  将上述本地库目录置于 LD_LIBRARY_PATH 后成功执行。）
+
+[成功执行 get_devices（只查询，不做推理）]
+命令示例：
+  LD_LIBRARY_PATH=/data/local/houmo/lib:/data/local/houmo-sdk/lib:/sys_prod/robot/install/lib:/sys_prod/robot/out/lib \
+    /data/local/houmo/bin/get_devices --version
+  -> TCIM Version: v2.5.0
+     - Git Commit: clean
+     - Build Time: 2026-05-26 12:13:52 May 26 2026
+  ... --backend ->
+     Yh1HalBackend
+     Xh2HalBackend
+     Xh1HdiBackend
+  ... --num xh2 ->
+     1
+→ 安装的 TCIM 运行时识别到 1 个 XH2 后端设备（Xh2HalBackend）。
+
+[板上其他 .hmm 模型（只读发现，非本次 Qwen3.5）]
+/data/local/workspace/models/GroundingDINO-tiny-360p/model.hmm
+/data/local/workspace/models/AeroVLA/models/aerovla_vision.hmm
+/data/local/workspace/models/AeroVLA/models/aerovla_prefill.hmm
+/data/local/workspace/models/AeroVLA/models/aerovla_decode.hmm
+未在 /data /home /root /mnt /sdcard /storage /sys_prod 搜索到 Qwen3.5 相关 .hmm 文件。
+
+[结论]
+- 外部后摩 XH2A 硬件确实在位且绑定驱动，已安装 TCIM runtime v2.5.0 能枚举到 1 张 XH2 卡。
+- 但目前只证明了“设备枚举成功”；尚未运行任何 XH2 模型推理，也缺官方示例工程和 Qwen3.5 .hmm/visual/embedding/tokenizer 权重。
+- EdgeInference 的 NPU 选做指的是这张后摩 XH2（M50 系列），不是 RK3588 内置 RKNPU；其当前 README 说缺少适配 OH 开发板的 XH2 SDK，所以只留思考题。
+- 进一步可行性取决于：匹配版本的 houmo-examples/运行时、OHOS/板端可运行的 demo，以及预编译 Qwen3.5 .hmm 模型。

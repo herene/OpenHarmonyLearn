@@ -1,0 +1,5 @@
+scheme,n,elapsed_s_median,elapsed_s_min,elapsed_s_max,prefill_ms_median,prefill_tps_median,input_tokens,runs,decode_ms_median,decode_tps_median,two_stage_ms_median,load_ms_median,residual_s_median
+long_baseline,3,12.498,12.175,12.596,7847.17,17.97,141,5,546.59,9.15,8398.44,2563.25,1.557
+long_candidate,3,6.793,6.628,6.929,1787.47,21.26,38,5,514.24,9.72,2301.71,2545.08,1.92
+short_baseline,3,16.29,16.058,16.392,2226.82,18.86,42,94,9710.59,9.68,11937.41,2576.42,1.691
+short_candidate,3,11.239,11.16,11.38,3646.77,18.1,66,33,3482.91,9.47,7142.65,2545.28,1.585

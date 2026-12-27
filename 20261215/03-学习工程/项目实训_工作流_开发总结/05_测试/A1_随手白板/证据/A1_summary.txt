@@ -1,0 +1,29 @@
+==== A1 测试结果（DOM 仿真 / 静态；非真实浏览器）====
+合计 26：PASS 26 / FAIL 0 / SKIP 0
+PASS  A1-TC01  AC-A1-01  两版均为单 HTML 文件，无 http(s) 外链、无外部 script/src、无外部 link/href、无 <img>  | 两文件均 0 外链；内联 script 数 1/1
+PASS  A1-TC02  AC-A1-01  核心版 DOM 具备画布 canvas#board（2D 上下文）与工具栏：3 个颜色按钮、撤销、清空、笔画数  | canvas=true swatches=["blue","green","orange"] undo=true clear=true count=true initErrors=0
+PASS  A1-TC03  AC-A1-01  两版初始化执行内联脚本无异常（无控制台 error、无未捕获异常）  | core errors=0, redo errors=0
+PASS  A1-TC04  AC-A1-02  mousedown → 2×mousemove → mouseup 生成 1 笔；该笔 points 长度=3（按下点+2 移动点）；笔画数=1  | strokes=1 points=3 color=blue count="笔画数：1"
+PASS  A1-TC05  AC-A1-02  鼠标按下→拖动画 3 笔：每笔一条独立路径（画布上 stroke 次数=3，每条 path 点数与笔一致）  | strokes=3 每笔点数=[3,2,4] 最后重绘 3 条 path 点数=[3,2,4]
+PASS  A1-TC06  AC-A1-02  mouseup 之后再 mousemove 不增加该笔线段（笔画数仍 1、点数不变）  | before==after:true; strokes=1; points=3; stroke 调用次数=3
+PASS  A1-TC07  AC-A1-02  边界：未经 mousedown 直接 mousemove 不画线（笔画数 0，无 stroke 调用）  | strokes=0; stroke调用仍=0
+PASS  A1-TC08  AC-A1-02  边界：mouseup 在 canvas 之外（window 上）触发也结束当前笔；之后 mousemove 不再追加  | 松开后点数=2（松开前 2，松开后移动不应再增）
+PASS  A1-TC09  AC-A1-02  边界：右键（button=2）mousedown 不开始笔画  | 右键后 strokes=0
+PASS  A1-TC10  AC-A1-03  3 个颜色选项（蓝/绿/橙），初始选中蓝色；点击绿色后选中态切换（.selected + aria-pressed）  | 初始=blue 点绿后=green 绿selected=true aria=true
+PASS  A1-TC11  AC-A1-03  选色后画的笔记录该颜色：蓝→绿→橙 三笔颜色分别为 blue/green/orange，且重绘用对应色  | 笔颜色=["blue","green","orange"] 重绘 strokeStyle=["#3b82f6","#22c55e","#f97316"]
+PASS  A1-TC12  AC-A1-03  切色不改已画笔颜色（已画蓝线在后续绿笔重绘后仍以蓝色描边）  | 最后重绘的 2 次 stroke 颜色=["#3b82f6","#22c55e"]
+PASS  A1-TC13  AC-A1-04  画 3 笔后点一次"撤销"→ 笔数 2（撤掉最后一整笔）；再点一次 → 1  | 撤 1 次后 笔数=2（笔画数：2）；撤 2 次后 笔数=1（笔画数：1）
+PASS  A1-TC14  AC-A1-04  撤销粒度是"整笔"不是"1 个点"：最后被撤的笔有 5 个采样点，撤销后该笔整条消失（笔数 2→1）、第一笔采样点完整  | 画 2 笔（点数 2+5）；撤销 1 次后笔数=1、剩余笔点数=2（若按"点"撤销会剩 7 点/或 2 笔共 7 点，这里整笔消失）
+PASS  A1-TC15  AC-A1-05  蓝线 A 与绿线 B 相交；撤销 B 后 A 的所有采样点仍在（数据层 + 重绘路径层）  | 撤销后笔数=1 颜色=blue 采样点=[{"x":100,"y":20},{"x":100,"y":60},{"x":100,"y":100},{"x":100,"y":140},{"x":100,"y":180}]；重绘最后一笔路径=[[100,20],[100,60],[100,100],[100,140],[100,180]]
+PASS  A1-TC16  AC-A1-05  绘制方式为整笔重绘：一次撤销触发全屏 clearRect + fillRect 后按 strokes 顺序重画全部笔；源码无 destination-out / 无局部 clearRect / 无局部擦除 API  | 撤销后 ops: clearRect全屏=true fillRect位置=4 重画笔数=1 颜色=#3b82f6; 源码 clearRect 调用次数=1; 无destination-out=true
+PASS  A1-TC17  AC-A1-04  撤销 3 次（全部）后：笔数 0、笔画数文本为 0、撤销按钮 disabled、画布被清屏重绘（无残留 stroke）  | 笔数=0 文本="笔画数：0" undo.disabled=true 最后一次重绘 stroke 数=0 errors=0
+PASS  A1-TC18  AC-A1-06  清空白板：画 2 笔后点清空 → 笔数 0、笔画数 0、画布整屏清屏填充白底；之后可继续画（笔数回到 1）  | 清空后笔数=0 文本="笔画数：0" 全屏clear=true 白底fill=true; 再画一笔后笔数=1
+PASS  A1-TC19  AC-A1-07  空画布上连续点撤销 3 次：不抛异常、无控制台 error、笔数仍 0、按钮 disabled、不产生新笔画  | 异常计数 0→0 笔数=0 disabled=true
+PASS  A1-TC20  AC-A1-06  清空后立即画、画一半时清空：状态一致（isDrawing 复位，笔画列表为空）  | 清空后笔数=0；清空后游离 mousemove 不重绘（stroke 5→5）；再画一笔笔数=1
+PASS  A1-TC21  AC-A1-08  重做版：画 3 笔 → 撤销 2 次（剩 1）→ 重做 1 次 → 笔数=2，还原的笔内容与原第 2 笔一致  | 撤销 2 次后=1 重做 1 次后=2 重做内容一致=true
+PASS  A1-TC22  AC-A1-08  重做版：撤销后新画一笔 → 重做栈清空、重做按钮 disabled；重做无效不报错  | 新画前重做栈=1 新画后=0 redo.disabled=true 重做前后笔数 2→2
+PASS  A1-TC23  AC-A1-01  重做版不退化为回归项：3 笔撤销/清空/三色/相交重绘在重做版同样成立  | 撤销后蓝线完整=true 橙色笔=true 清空=true
+PASS  A1-TC24  AC-A1-09  重做版：点击"导出 PNG" → canvas.toDataURL("image/png") 被调用一次，创建 <a download="白板.png" href="data:image/png..."> 并触发 click 下载  | toDataURL 调用=1 参数=["image/png",null]；<a> 下载记录={"href":"data:image/png;base64,VEVTVA==","download":"白板.png","id":"export-link","downloadAttr":true,"downloadProp":""}
+PASS  A1-TC25  AC-A1-09  边界：空画布导出 PNG 不报错（仍触发 toDataURL + 下载，无异常）  | toDataURL 调用=1 异常增量=0
+PASS  A1-TC26  AC-A1-01  核心版不含重做/导出按钮；重做版含 #btn-redo 与 #btn-export（PRD 第 2/6 节）  | 核心版无 redo/export=true；重做版有=true
+ SUMMARY: total=26 pass=26 fail=0 skip=0

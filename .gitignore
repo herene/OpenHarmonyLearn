@@ -1,0 +1,31 @@
+# 本地虚拟环境与 Python 缓存
+.venv/
+__pycache__/
+*.py[cod]
+
+# DevEco / HarmonyOS 工程缓存与依赖
+.hvigor/
+oh_modules/
+.idea/
+local.properties
+
+# 包管理器与编辑器临时文件
+node_modules/
+pip-metadata-*/
+pip-unpack-*/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地凭据与签名材料，不进入版本库
+.env
+.env.*
+*.p12
+*.pfx
+*.jks
+*.keystore
+signing-local/
+
+# 大型模型权重（由原工程 .gitignore 排除，GitHub 单文件限制）
+*.gguf

@@ -1,0 +1,8 @@
+{
+  "modelVersion": "5.0.1",
+  "name": "oh-hello-world",
+  "version": "1.0.0",
+  "description": "OpenHarmony ArkTS Hello World 示例",
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,17 @@
+{
+  "source": "F:\\work\\video_prase\\search_feed.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "frames": 597,
+  "duration_s": 19.9,
+  "sample_indices": [
+    0,
+    99,
+    199,
+    298,
+    398,
+    497,
+    595
+  ]
+}

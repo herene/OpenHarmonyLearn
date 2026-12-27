@@ -1,0 +1,566 @@
+diff --git a/Client/core/constants.py b/Client/core/constants.py
+index 496778a..2521155 100644
+--- a/Client/core/constants.py
++++ b/Client/core/constants.py
+@@ -22,7 +22,7 @@ from enum import IntEnum, auto
+ # ==================== 项目信息 ====================
+ AUTHOR = "luodh0157"
+ PROJECT_URL = "https://gitcode.com/luodh0157/OpenHarmony_Scrcpy"
+-VERSION = "v2.3.0 OH6.1 snapshot-v3 client-ui-v1"
++VERSION = "v2.3.0 OH6.1 snapshot-v3 client-ui-v1 port-v1"
+ 
+ # ==================== 网络配置 ====================
+ DEFAULT_PORT = 27183
+diff --git a/Client/core/device_manager.py b/Client/core/device_manager.py
+index 486df92..e7f2eb8 100644
+--- a/Client/core/device_manager.py
++++ b/Client/core/device_manager.py
+@@ -18,6 +18,7 @@ OpenHarmony_Scrcpy 设备管理器
+ """
+ 
+ import os
++import re
+ from dataclasses import dataclass
+ from typing import Optional, List
+ 
+@@ -45,6 +46,10 @@ class DeviceManager:
+         self.devices: List[DeviceInfo] = []
+         self.current_device: Optional[DeviceInfo] = None
+         self.port_forwarding = -1
++        configured_port = os.environ.get("OHSCRCPY_PORT")
++        self.requested_port = int(configured_port) if configured_port is not None else None
++        self._owned_forwards = set()
++        self.last_error = ""
+         self.log_title = "设备管理器"
+         
+     def discover_devices(self) -> List[DeviceInfo]:
+@@ -109,6 +114,23 @@ class DeviceManager:
+     
+     def reset_port_forwarding(self) -> None:
+         self.port_forwarding = -1
++
++    def _used_forward_ports(self):
++        # HDC's forward list is global to the laptop, including other boards.
++        result = self.hdc.execute(["fport", "ls"], False)
++        if not result["success"]:
++            detail = result.get("error") or result.get("stderr") or result.get("stdout", "未知错误")
++            self.last_error = f"查询端口转发失败: {detail}"
++            print_log(LogLevel.ERROR, self.log_title, self.last_error)
++            return None
++        # Match the local TCP endpoint of forward rules; reverse rules and remote
++        # ports do not occupy the laptop's listening port.
++        return {int(port) for port in re.findall(
++            r'\btcp:(\d+)\s+\S+\s+\[Forward\]', result["stdout"])}
++
++    def _port_busy(self, port):
++        self.last_error = f"笔记本端口 {port} 已被 HDC 转发占用，请为此实例换用其他 --port"
++        print_log(LogLevel.ERROR, self.log_title, self.last_error)
+     
+     def get_port_forwarding(self) -> int:
+         """获取空闲转发端口"""
+@@ -117,16 +139,23 @@ class DeviceManager:
+         
+         if self.port_forwarding > 0:
+             return self.port_forwarding
+-        
+-        result = self.hdc.execute(["fport", "ls"])
+-        if not result["success"]:
+-            print_log(LogLevel.ERROR, self.log_title, f"查询端口转发失败: {result.get('error', '未知错误')}")
++
++        self.last_error = ""
++        used_ports = self._used_forward_ports()
++        if used_ports is None:
+             return -1
+-        
+-        output_result = result["stdout"]
++
++        if self.requested_port is not None:
++            if self.requested_port in used_ports:
++                self._port_busy(self.requested_port)
++                return -1
++            self.port_forwarding = self.requested_port
++            print_log(LogLevel.INFO, self.log_title, f"使用指定实例端口: {self.port_forwarding}")
++            return self.port_forwarding
++
+         port = DEFAULT_PORT
+-        while port < 65535:
+-            if not str(port) in output_result:
++        while port <= 65535:
++            if port not in used_ports:
+                 self.port_forwarding = port
+                 print_log(LogLevel.INFO, self.log_title, f"获取到可用转发端口: {port}")
+                 return port
+@@ -140,12 +169,28 @@ class DeviceManager:
+         """设置端口转发"""
+         if not self.current_device:
+             return False
+-        
++
++        self.last_error = ""
++        rule = (local_port, remote_port)
++        if rule in self._owned_forwards:
++            return True
++        # Selection can precede Connect by several seconds. Recheck here so a
++        # second window cannot reuse a rule created after its initial selection.
++        used_ports = self._used_forward_ports()
++        if used_ports is None:
++            return False
++        if local_port in used_ports:
++            self._port_busy(local_port)
++            return False
++
+         result = self.hdc.execute(["fport", f"tcp:{local_port}", f"tcp:{remote_port}"])
+         if not result["success"]:
+-            print_log(LogLevel.ERROR, self.log_title, f"添加端口转发失败: {result.get('error', '未知错误')}")
++            detail = result.get("error") or result.get("stderr") or result.get("stdout", "未知错误")
++            self.last_error = f"端口 {local_port} 转发失败，请检查占用或换用其他 --port: {detail}"
++            print_log(LogLevel.ERROR, self.log_title, self.last_error)
+             return False
+-        
++
++        self._owned_forwards.add(rule)
+         print_log(LogLevel.INFO, self.log_title, f"添加端口转发成功: [{local_port}, {remote_port}]")
+         return True
+     
+@@ -153,12 +198,17 @@ class DeviceManager:
+         """移除端口转发"""
+         if not self.current_device:
+             return False
++
++        rule = (local_port, remote_port)
++        if rule not in self._owned_forwards:
++            return False
+         
+         result = self.hdc.execute(["fport", "rm", f"tcp:{local_port}", f"tcp:{remote_port}"])
+         if not result["success"]:
+             print_log(LogLevel.ERROR, self.log_title, f"移除端口转发失败: {result.get('error', '未知错误')}")
+             return False
+-        
++
++        self._owned_forwards.remove(rule)
+         print_log(LogLevel.INFO, self.log_title, f"移除端口转发转发成功: [{local_port}, {remote_port}]")
+         return True
+     
+@@ -192,4 +242,4 @@ class DeviceManager:
+         return server_manager.check_server_running()
+ 
+ 
+-__all__ = ["DeviceInfo", "DeviceManager"]
+\ No newline at end of file
++__all__ = ["DeviceInfo", "DeviceManager"]
+diff --git a/Client/core/hdc_executor.py b/Client/core/hdc_executor.py
+index 4c80ed4..5a558d1 100644
+--- a/Client/core/hdc_executor.py
++++ b/Client/core/hdc_executor.py
+@@ -133,7 +133,8 @@ class HDCCommandExecutor:
+                 stdout, stderr = process.communicate(timeout=timeout)
+                 print_log(LogLevel.DEBUG, self.log_title, f"执行结果: stdout: [{stdout.strip()}], stderr: [{stderr.strip()}]")
+                 return {
+-                    "success": process.returncode == 0,
++                    "success": process.returncode == 0 and not any(
++                        marker in stdout + stderr for marker in ("[Fail]", "[Error]")),
+                     "stdout": stdout.strip(),
+                     "stderr": stderr.strip(),
+                     "returncode": process.returncode
+@@ -280,4 +281,4 @@ class HDCCommandExecutor:
+         return result["success"] and "No such file or directory" not in result["stdout"]
+ 
+ 
+-__all__ = ["HDCCommandExecutor"]
+\ No newline at end of file
++__all__ = ["HDCCommandExecutor"]
+diff --git a/Client/core/logger.py b/Client/core/logger.py
+index 11c8e11..2704bf9 100644
+--- a/Client/core/logger.py
++++ b/Client/core/logger.py
+@@ -86,7 +86,7 @@ class Logger:
+         # 设置日志文件
+         if log_to_file:
+             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+-            log_file = f"client_{timestamp}.log"
++            log_file = f"client_{timestamp}_{os.getpid()}.log"
+             cls.set_log_file(log_file, log_dir)
+         
+         instance._initialized = True
+@@ -182,4 +182,4 @@ def get_log_file() -> Optional[str]:
+     return Logger.get_log_file()
+ 
+ 
+-__all__ = ["Logger", "init_logger", "print_log", "set_log_file", "get_log_file"]
+\ No newline at end of file
++__all__ = ["Logger", "init_logger", "print_log", "set_log_file", "get_log_file"]
+diff --git a/Client/gui/main_window.py b/Client/gui/main_window.py
+index 4dc8131..a71726a 100644
+--- a/Client/gui/main_window.py
++++ b/Client/gui/main_window.py
+@@ -503,6 +503,7 @@ class MainWindow:
+             port = self.device_manager.get_port_forwarding()
+             if port == -1:
+                 print_log(LogLevel.ERROR, self.log_title, f"获取可用转发端口失败")
++                self._update_device_status(self.device_manager.last_error or "获取可用转发端口失败")
+                 self.device_panel.set_connect_button_state("连接")
+                 return
+             
+@@ -516,6 +517,7 @@ class MainWindow:
+             print_log(LogLevel.INFO, self.log_title, f"设置端口转发...")
+             if not self.device_manager.setup_port_forwarding(port, port):
+                 print_log(LogLevel.ERROR, self.log_title, f"端口转发失败，请尝试重新连接...")
++                self._update_device_status(self.device_manager.last_error or "端口转发失败")
+                 self.device_panel.set_connect_button_state("连接")
+                 return
+ 
+diff --git a/Client/gui/server_deployer.py b/Client/gui/server_deployer.py
+index 8c28b81..c1f64e7 100644
+--- a/Client/gui/server_deployer.py
++++ b/Client/gui/server_deployer.py
+@@ -87,7 +87,8 @@ class ServerDeployer:
+         port = self.device_manager.get_port_forwarding()
+         if port == -1:
+             print_log(LogLevel.ERROR, self.log_title, f"获取可用转发端口失败！")
+-            ui_callback(lambda: self._report_finish(False, "获取可用转发端口失败！"))
++            error = self.device_manager.last_error or "获取可用转发端口失败！"
++            ui_callback(lambda: self._report_finish(False, error))
+             return
+         
+         update_running_status(f"[预安装] 正在安装服务端，请稍等...")
+diff --git a/README.md b/README.md
+index 71903cd..09dacea 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,4 @@
+-# OpenHarmony_Scrcpy：snapshot-v3 服务端 / client-ui-v1 客户端
++# OpenHarmony_Scrcpy：snapshot-v3 服务端 / client-ui-v1 port-v1 客户端
+ 
+ 本包用于连接在本地笔记本上的 RoboPi（RK3588、OpenHarmony 6.1 root 构建）。基于上游版本 `85890e693fb5b3e4b3ef50a16af688787ca85070`，工具侧新增了虚拟默认屏的截图输入路径，并修复客户端首帧确认和断流状态。OH 显示服务与媒体服务源码保持原样。
+ 
+@@ -6,6 +6,8 @@
+ 
+ 当前 `client-ui-v1` 完成第一阶段客户端优化：使用系统主题按钮、后台串行发送 HDC 输入、只保留最新的已解码帧，并复用视频画布和图片缓冲。主机回归检查通过，实际 Mac 按钮显示和板卡操作流畅度仍需复测，详细结果见 [客户端优化记录](客户端优化记录.md)。服务端继续使用已交付的 snapshot-v3，134,448 字节；本轮无需重新编译服务端。
+ 
++`port-v1` 新增启动参数 `--port`，可在同一台笔记本上为不同开发板的实例指定不同端口，详细行为和主机验证见 [多实例端口修改记录](多实例端口修改记录.md)。
++
+ ## 在笔记本试跑
+ 
+ 先关闭这块板的 xpbdp 投屏窗口，然后将本目录复制到笔记本。保留笔记本上已经能够识别该开发板的 HDC；若它没有在 PATH 中，用 `--hdc` 指定路径。
+@@ -47,9 +49,27 @@ brew install python@3.12 python-tk@3.12
+ 
+ 已经创建的默认虚拟屏会沿用原来的尺寸，直到开发板重启。如果目前仍是 1280×720，想改成竖屏，需要关闭客户端、手动重启这块板，再运行 720×1280 命令。
+ 
++## 同一笔记本连接两块开发板
++
++先用 `hdc list targets` 查询完整设备 ID，然后在两个终端分别启动。将 `A_DEVICE_ID`、`B_DEVICE_ID` 换成实际 ID；两个实例可以使用同一个项目目录和 Python 环境。
++
++```bash
++# 终端一：开发板 A
++.venv/bin/python launch.py --device A_DEVICE_ID --headless 720x1280 --port 27183
++```
++
++```bash
++# 终端二：开发板 B
++.venv/bin/python launch.py --device B_DEVICE_ID --headless 720x1280 --port 27184
++```
++
++每个窗口待服务端就绪后点击“连接”。`--port` 同时指定笔记本的 HDC 转发端口、该板的 server 监听端口和客户端连接端口，范围是 1–65535。断开重连继续使用原指定值。若端口已被其他转发或程序占用，会报告错误；换一个端口重启该实例即可，不会覆盖另一实例的转发。
++
++不传 `--port` 时，继续从 27183 起自动选择；同时启动多块板时请显式指定不同端口。可用 `hdc fport ls` 检查转发。各板的无屏辅助进程独立运行，通常使用设备端 18183；若本实例指定 `--port 18183`，辅助进程改用设备端 18184，避免与视频服务冲突。关闭某个窗口只移除该实例成功建立的转发。
++
+ ## 运行方式与改动
+ 
+-- 客户端版本为 `v2.3.0 OH6.1 snapshot-v3 client-ui-v1`。刷新、连接、控制和关于按钮使用 ttk 系统主题，文字颜色随平台主题决定；连接过程中禁用重复连接和设备切换。状态栏通过文字和状态指示连接结果。
++- 客户端版本为 `v2.3.0 OH6.1 snapshot-v3 client-ui-v1 port-v1`。刷新、连接、控制和关于按钮使用 ttk 系统主题，文字颜色随平台主题决定；连接过程中禁用重复连接和设备切换。状态栏通过文字和状态指示连接结果。
+ - 按键、点击和松手后的滑动命令进入同一个后台输入队列，避免 HDC 等待阻塞 Tk。每条命令在入队时记录设备 ID，断开、切换和关闭时取消尚未发出的命令。已经进入 HDC 执行的命令可能继续完成；后台执行失败会写入日志。此版本仍使用原有的松手后滑动方式。
+ - 解码后显示队列从 50 张缩为 1 张，替换旧 RGB 图像；压缩帧的参考依赖和关键帧处理保持原有逻辑。显示端使用单个定时器和单调时钟，只在新帧或窗口尺寸改变时绘制。画布图像、状态文字和两个交替更新的图片缓冲区被复用。窗口缩放采用双线性插值，降低缩放成本；F6 仍保存完整原始 RGB 帧。
+ - 状态栏分别显示“显示 FPS”和“解码 FPS”，每半秒更新文字；它们都不是端到端延迟。窗口尺寸改变时重新计算画面比例和点击坐标；断流和重连会清理旧画面与显示定时器。
+@@ -67,7 +87,7 @@ brew install python@3.12 python-tk@3.12
+ 
+ 先确认窗口有完整桌面、按钮在鼠标未悬停时也能读清，然后打开音频应用，测试点击、拖动进度条和返回；同时观察输入期间视频是否仍继续刷新。界面上的显示、解码 FPS 不代表端到端延迟。
+ 
+-电脑侧日志在 `Client/logs/`。设备侧服务端日志为 `/data/local/tmp/server_<PID>_<时间>.log`，辅助进程日志为 `/data/local/tmp/ohscrcpy_headless_holder.log`。保持窗口打开，在另一终端查询：
++电脑侧日志在 `Client/logs/client_<时间>_<PID>.log`，同一秒启动的实例也使用不同文件。设备侧服务端日志为 `/data/local/tmp/server_<PID>_<时间>.log`，辅助进程日志为 `/data/local/tmp/ohscrcpy_headless_holder.log`。保持窗口打开，在另一终端查询：
+ 
+ ```bash
+ hdc -t d6290343394136313113801d31cb9c00 shell pidof ohscrcpy_server
+@@ -91,4 +111,4 @@ hdc -t d6290343394136313113801d31cb9c00 shell cat /data/local/tmp/ohscrcpy_headl
+ 
+ `tests/nv12_copy_test.cpp` 另检查独立 BT.601 颜色标准值、UV 顺序、2×2 色度平均、行填充、RGB565、奇数边缘和缓冲容量。它生成的 NV12 数据经主机 H.264/H.265 编码，再由实际客户端解码，检查颜色和 768→720 补边裁除。运行方法与结果见包内 [修复与验证记录](修复与验证记录.md)；这些是主机测试，不是 RK3588 硬件验证。
+ 
+-更新包后先关闭旧窗口，解压当前完整包，并用已有现代 Python 环境启动；依赖没有增加。客户端启动版本应包含 `client-ui-v1`，服务端继续显示 `snapshot-v3`。设备端日志应出现 `NV12 coded size=768x1280; visible size=720x1280`、`Snapshot pixel layout` 和 `Screenshot capture started`。复测时先用 Fn+F6 确认 PNG 颜色正常，再确认按钮、窗口缩放、点击滑动和断开重连。
++更新包后先关闭旧窗口，解压当前完整包，并用已有现代 Python 环境启动；依赖没有增加。客户端启动版本应包含 `client-ui-v1 port-v1`，服务端继续显示 `snapshot-v3`。设备端日志应出现 `NV12 coded size=768x1280; visible size=720x1280`、`Snapshot pixel layout` 和 `Screenshot capture started`。复测时先用 Fn+F6 确认 PNG 颜色正常，再确认按钮、窗口缩放、点击滑动和断开重连。
+diff --git a/launch.py b/launch.py
+index 52b55c5..914045a 100644
+--- a/launch.py
++++ b/launch.py
+@@ -16,6 +16,13 @@ HOLDER_LOG = '/data/local/tmp/ohscrcpy_headless_holder.log'
+ SERVER_PATH = '/data/local/tmp/ohscrcpy_server'
+ 
+ 
++def port_number(value):
++    port = int(value)
++    if not 1 <= port <= 65535:
++        raise argparse.ArgumentTypeError('Port must be between 1 and 65535.')
++    return port
++
++
+ def run(args):
+     # Check laptop dependencies before deploying to the board.
+     import av, numpy, PIL, psutil, tkinter  # noqa: F401
+@@ -26,6 +33,8 @@ def run(args):
+     hdc = Hdc(hdc_path)
+     hdc.select_device(args.device)
+     print(f'Target: {hdc.device}', flush=True)
++    if args.port is not None:
++        print(f'Instance port: {args.port} (laptop forwarding and board server)', flush=True)
+     server = ROOT / 'Client/ohscrcpy_server'
+     if not server.is_file():
+         raise FileNotFoundError(server)
+@@ -43,7 +52,8 @@ def run(args):
+             hdc.run('file', 'send', ROOT / 'scrcpyoh_headless_holder', HOLDER_PATH)
+             hdc.run('shell', 'chmod', '755', HOLDER_PATH)
+             width, height = args.headless
+-            command = (f'{HOLDER_PATH} --headless {width}x{height} --port 18183 '
++            holder_port = 18184 if args.port == 18183 else 18183
++            command = (f'{HOLDER_PATH} --headless {width}x{height} --port {holder_port} '
+                        f'>{HOLDER_LOG} 2>&1 </dev/null & echo $!')
+             holder_pid = int(hdc.run('shell', command).stdout.strip())
+             deadline = time.monotonic() + 15
+@@ -64,6 +74,10 @@ def run(args):
+         env = os.environ.copy()
+         env['OHSCRCPY_HDC'] = hdc_path
+         env['OHSCRCPY_DEVICE'] = hdc.device
++        if args.port is not None:
++            env['OHSCRCPY_PORT'] = str(args.port)
++        else:
++            env.pop('OHSCRCPY_PORT', None)
+         print('In the window, click Connect after the server is ready. Unlock normally if prompted.', flush=True)
+         client_started = True
+         return subprocess.call([sys.executable, ROOT / 'Client/main.py'], cwd=ROOT / 'Client', env=env)
+@@ -79,13 +93,16 @@ def run(args):
+             print(f'Headless helper stopped; its log remains at {HOLDER_LOG}.', flush=True)
+ 
+ 
+-def main():
++def main(argv=None):
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--device', required=True, help='Exact HDC target ID')
+     parser.add_argument('--hdc', default=os.environ.get('HDC', 'hdc'))
++    parser.add_argument('--port', type=port_number, metavar='PORT',
++                        help='Use this exact laptop forwarding and board server port (1-65535); '
++                             'choose a different port for each instance. Default: auto-select from 27183')
+     parser.add_argument('--headless', type=headless_size, metavar='WIDTHxHEIGHT',
+                         help='Create or reattach the default virtual display; an existing size is reused')
+-    args = parser.parse_args()
++    args = parser.parse_args(argv)
+     try:
+         return run(args)
+     except (OSError, RuntimeError, ValueError, ImportError, subprocess.SubprocessError) as error:
+diff --git a/tests/test_instance_ports.py b/tests/test_instance_ports.py
+new file mode 100644
+index 0000000..9fcccbe
+--- /dev/null
++++ b/tests/test_instance_ports.py
+@@ -0,0 +1,205 @@
++"""Per-instance ports, forwarding ownership, and two real TCP video clients.
++
++HDC and board deployment are simulated; the video sockets and PyAV decoder are real.
++"""
++import contextlib
++import io
++import os
++import subprocess
++import sys
++from types import SimpleNamespace
++import unittest
++from unittest.mock import Mock, patch
++
++from test_stream_lifecycle import ROOT, server
++sys.path.insert(0, str(ROOT))
++import launch
++from core.device_manager import DeviceInfo, DeviceManager
++from core.hdc_executor import HDCCommandExecutor
++from core.server_manager import ServerManager
++from gui.connection_manager import ConnectionManager
++
++
++class ForwardingHdc:
++    def __init__(self, device, rules):
++        self.device_sn = device
++        self.rules = rules
++        self.extra_listing = ''
++        self.calls = []
++        self.started = []
++
++    def execute(self, args, need_sn=True):
++        self.calls.append((list(args), need_sn))
++        if args == ['fport', 'ls']:
++            output = ''.join(f'{device} tcp:{local} tcp:{remote} [Forward]\n'
++                             for local, (device, remote) in self.rules.items())
++            return {'success': True, 'stdout': output + self.extra_listing}
++        if args[:2] == ['fport', 'rm']:
++            local, remote = (int(value.split(':')[1]) for value in args[2:])
++            assert self.rules[local] == (self.device_sn, remote)
++            del self.rules[local]
++        elif args[0] == 'fport':
++            local, remote = (int(value.split(':')[1]) for value in args[1:])
++            assert local not in self.rules
++            self.rules[local] = (self.device_sn, remote)
++        else:
++            raise AssertionError(args)
++        return {'success': True, 'stdout': 'OK'}
++
++    def get_current_device(self):
++        return self.device_sn
++
++    def execute_async_in_process(self, args):
++        self.started.append(list(args))
++        return Mock()
++
++
++def device_manager(device, port, rules):
++    hdc = ForwardingHdc(device, rules)
++    with patch.dict(os.environ, {}, clear=False):
++        if port is None:
++            os.environ.pop('OHSCRCPY_PORT', None)
++        else:
++            os.environ['OHSCRCPY_PORT'] = str(port)
++        manager = DeviceManager(hdc)
++    manager.current_device = DeviceInfo(device)
++    return manager, hdc
++
++
++class InstancePortTests(unittest.TestCase):
++    def test_cli_validates_range_and_preserves_auto_default(self):
++        for port in (1, 27184, 65535):
++            with patch.object(launch, 'run', return_value=0) as run:
++                self.assertEqual(launch.main(['--device', 'board-A', '--port', str(port)]), 0)
++                self.assertEqual(run.call_args.args[0].port, port)
++        with patch.object(launch, 'run', return_value=0) as run:
++            launch.main(['--device', 'board-A'])
++            self.assertIsNone(run.call_args.args[0].port)
++        for invalid in ('0', '-1', '65536', 'abc'):
++            with patch.object(launch, 'run') as run, contextlib.redirect_stderr(io.StringIO()):
++                with self.assertRaises(SystemExit) as error:
++                    launch.main(['--device', 'board-A', '--port', invalid])
++                self.assertEqual(error.exception.code, 2)
++                run.assert_not_called()
++
++    def test_launcher_passes_port_to_child_and_avoids_headless_helper_collision(self):
++        calls, environments = [], []
++
++        class Board:
++            def __init__(self, executable):
++                pass
++
++            def select_device(self, device):
++                self.device = device
++
++            def run(self, *args, **kwargs):
++                calls.append((self.device, args))
++                output = ''
++                if args[:2] == ('shell', 'cat'):
++                    output = 'OHS1 listening on 127.0.0.1:18184\n'
++                elif len(args) == 2 and 'echo $!' in args[1]:
++                    output = '12345'
++                return subprocess.CompletedProcess(args, 0, output, '')
++
++        def child(*args, **kwargs):
++            environments.append(kwargs['env'])
++            return 0
++
++        with patch.object(launch, 'Hdc', Board), patch.object(launch.shutil, 'which', return_value='/mock/hdc'), \
++                patch.object(launch, 'recover_headless_desktop'), patch.object(launch.subprocess, 'call', side_effect=child), \
++                patch.dict(os.environ, {'OHSCRCPY_PORT': '29999'}):
++            launch.run(SimpleNamespace(device='board-A', port=18183, headless=(720, 1280), hdc='hdc'))
++            launch.run(SimpleNamespace(device='board-B', port=27184, headless=None, hdc='hdc'))
++            launch.run(SimpleNamespace(device='board-C', port=None, headless=None, hdc='hdc'))
++        self.assertEqual(environments[0]['OHSCRCPY_DEVICE'], 'board-A')
++        self.assertEqual(environments[0]['OHSCRCPY_PORT'], '18183')
++        self.assertEqual(environments[1]['OHSCRCPY_PORT'], '27184')
++        self.assertNotIn('OHSCRCPY_PORT', environments[2])
++        self.assertTrue(any('--port 18184 ' in str(args) for _, args in calls))
++        self.assertTrue(any(device == 'board-A' and args == ('shell', 'kill', '-TERM', 12345)
++                            for device, args in calls))
++
++    def test_explicit_ports_keep_values_across_reset_and_own_only_their_rules(self):
++        rules = {}
++        first, _ = device_manager('board-A', 27183, rules)
++        second, hdc = device_manager('board-B', 27184, rules)
++        self.assertEqual(first.get_port_forwarding(), 27183)
++        self.assertEqual(second.get_port_forwarding(), 27184)
++        self.assertTrue(first.setup_port_forwarding(27183, 27183))
++        self.assertTrue(second.setup_port_forwarding(27184, 27184))
++        self.assertFalse(second.remove_port_forwarding(27183, 27183))
++        self.assertNotIn((['fport', 'rm', 'tcp:27183', 'tcp:27183'], True), hdc.calls)
++        self.assertTrue(first.remove_port_forwarding(27183, 27183))
++        first.reset_port_forwarding()
++        self.assertEqual(first.get_port_forwarding(), 27183)
++        self.assertEqual(rules, {27184: ('board-B', 27184)})
++        self.assertTrue(second.remove_port_forwarding(27184, 27184))
++
++    def test_cached_duplicate_port_is_rejected_without_removing_first_rule(self):
++        rules = {}
++        first, _ = device_manager('board-A', 27183, rules)
++        second, hdc = device_manager('board-B', 27183, rules)
++        self.assertEqual(first.get_port_forwarding(), 27183)
++        self.assertEqual(second.get_port_forwarding(), 27183)
++        self.assertTrue(first.setup_port_forwarding(27183, 27183))
++        self.assertFalse(second.setup_port_forwarding(27183, 27183))
++        self.assertIn('--port', second.last_error)
++        self.assertFalse(second.remove_port_forwarding(27183, 27183))
++        self.assertEqual(rules, {27183: ('board-A', 27183)})
++        self.assertFalse(any(args[:2] == ['fport', 'rm'] for args, _ in hdc.calls))
++        second.reset_port_forwarding()
++        self.assertEqual(second.get_port_forwarding(), -1)
++
++    def test_default_selection_matches_local_forward_endpoints_only(self):
++        rules = {27183: ('board-A', 27183), 30000: ('board-C', 27184)}
++        manager, hdc = device_manager('board-B', None, rules)
++        hdc.extra_listing = 'board-C tcp:27184 tcp:29999 [Reverse]\n'
++        self.assertEqual(manager.get_port_forwarding(), 27184)
++        self.assertEqual(hdc.calls[0], (['fport', 'ls'], False))
++
++    def test_hdc_zero_exit_failure_is_not_a_successful_forward(self):
++        with patch.object(HDCCommandExecutor, '_find_hdc_path', return_value='/mock/hdc'):
++            executor = HDCCommandExecutor('board-B')
++        process = Mock(returncode=0)
++        process.communicate.side_effect = [('[Empty]', ''), ('[Fail] TCP Port listen failed at tcp:27184', '')]
++        with patch.dict(os.environ, {'OHSCRCPY_PORT': '27184'}):
++            manager = DeviceManager(executor)
++        manager.current_device = DeviceInfo('board-B')
++        with patch('core.hdc_executor.subprocess.Popen', return_value=process):
++            self.assertFalse(manager.setup_port_forwarding(27184, 27184))
++        self.assertIn('TCP Port listen failed', manager.last_error)
++        self.assertFalse(manager.remove_port_forwarding(27184, 27184))
++
++    def test_two_real_video_clients_use_separate_ports_and_disconnect_independently(self):
++        rules = {}
++        with server('video', 'h264') as (port_a, _), server('video', 'h265') as (port_b, _):
++            first, hdc_a = device_manager('board-A', port_a, rules)
++            second, hdc_b = device_manager('board-B', port_b, rules)
++            connections = []
++            try:
++                for device, hdc, port in ((first, hdc_a, port_a), (second, hdc_b, port_b)):
++                    self.assertEqual(device.get_port_forwarding(), port)
++                    board_server = ServerManager('default', hdc)
++                    with patch.object(board_server, 'prepare_server'), \
++                            patch.object(board_server, 'check_server_running', return_value=True):
++                        self.assertTrue(board_server.start_server(port))
++                    self.assertIn(['shell', '/data/local/tmp/ohscrcpy_server', '-p', str(port)], hdc.started)
++                    self.assertTrue(device.setup_port_forwarding(port, port))
++                    connection = ConnectionManager(device, hdc, lambda frame: None)
++                    connections.append(connection)
++                    self.assertTrue(connection.connect(port))
++                    self.assertGreater(connection.video_client.frame_count, 0)
++                connections[0].disconnect()
++                self.assertNotIn(port_a, rules)
++                self.assertEqual(rules[port_b], ('board-B', port_b))
++                self.assertTrue(connections[1].is_connected)
++                self.assertGreater(connections[1].video_client.frame_count, 0)
++                self.assertEqual(first.get_port_forwarding(), port_a)
++            finally:
++                for connection in connections:
++                    connection.disconnect()
++        self.assertEqual(rules, {})
++
++
++if __name__ == '__main__':
++    unittest.main()

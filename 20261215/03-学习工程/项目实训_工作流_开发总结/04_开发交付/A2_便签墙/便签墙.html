@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>便签墙 · 可搜索的个人便签</title>
+<style>
+  :root{
+    --bg:#f6f1e7; --panel:#fffdf8; --ink:#2b2a28; --muted:#8a8375; --line:#e3dccb;
+    --accent:#d97706; --accent-soft:#fff3d6; --danger:#b91c1c; --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+  }
+  header{
+    display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+    padding:16px 22px; background:var(--panel); border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:20;
+  }
+  h1{ font-size:21px; margin:0; letter-spacing:2px; }
+  .brand-emoji{ margin-right:6px; }
+  #btn-new{
+    margin-left:auto; background:var(--accent); color:#fff; border:none; border-radius:999px;
+    padding:9px 18px; font-size:14px; font-family:inherit; cursor:pointer; font-weight:700;
+    box-shadow:0 3px 10px rgba(217,119,6,.3);
+  }
+  #btn-new:hover{ background:#b45309; }
+  .search-wrap{ display:flex; align-items:center; gap:8px; }
+  #search-input{
+    width:min(46vw, 340px); padding:9px 14px; border:1px solid var(--line); border-radius:999px;
+    font-size:14px; font-family:inherit; background:#fff; color:var(--ink); outline:none;
+  }
+  #search-input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(217,119,6,.15); }
+  #storage-banner{
+    display:none; padding:8px 22px; background:#fef3c7; border-bottom:1px solid #f59e0b;
+    color:#92400e; font-size:13px;
+  }
+  #storage-banner.show{ display:block; }
+  .layout{
+    display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:20px;
+    padding:20px 22px 40px; align-items:start;
+  }
+  @media (max-width: 820px){ .layout{ grid-template-columns:1fr; } #search-input{ width:170px; } }
+  .notes-panel{ min-width:0; }
+  .panel-title{ font-size:14px; color:var(--muted); margin:0 0 10px; font-weight:700; letter-spacing:1px; }
+  #note-list{ display:flex; flex-wrap:wrap; gap:14px; }
+  .note-card{
+    position:relative; flex:0 0 auto; width:220px; min-height:150px; padding:14px 14px 42px;
+    background:var(--note-bg, #fff7c2); border-radius:var(--radius);
+    box-shadow:0 2px 0 rgba(0,0,0,.06), 0 8px 18px rgba(120,100,40,.12);
+    border:1px solid rgba(120,100,40,.14); transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .note-card:hover{ transform:translateY(-2px); box-shadow:0 4px 0 rgba(0,0,0,.06), 0 12px 24px rgba(120,100,40,.18); }
+  .note-card.highlight{ outline:3px solid var(--accent); outline-offset:2px; animation:pulse 1.2s ease 1; }
+  @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(217,119,6,.55); } 100%{ box-shadow:0 0 0 14px rgba(217,119,6,0); } }
+  .note-title{ font-size:16px; font-weight:700; margin:0 0 8px; word-break:break-word; }
+  .note-body{
+    font-size:13px; line-height:1.65; color:#4a463c; margin:0; white-space:pre-wrap;
+    word-break:break-word; max-height:84px; overflow:hidden; display:-webkit-box;
+    -webkit-line-clamp:4; -webkit-box-orient:vertical;
+  }
+  .note-actions{ position:absolute; left:14px; right:14px; bottom:10px; display:flex; gap:8px; }
+  .note-actions button{
+    border:1px solid rgba(120,100,40,.25); background:rgba(255,255,255,.65); color:#5c543f;
+    border-radius:8px; padding:4px 10px; font-size:12px; font-family:inherit; cursor:pointer;
+  }
+  .note-actions .btn-edit:hover{ background:#e0f2fe; border-color:#7dd3fc; color:#075985; }
+  .note-actions .btn-delete{ margin-left:auto; }
+  .note-actions .btn-delete:hover{ background:#fee2e2; border-color:#fca5a5; color:var(--danger); }
+  .empty{ color:var(--muted); font-size:14px; padding:26px 6px; }
+  .empty.hidden{ display:none; }
+  aside{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px;
+    position:sticky; top:78px;
+  }
+  aside h2{ font-size:14px; margin:0 0 10px; color:var(--muted); letter-spacing:1px; }
+  #recent-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .recent-item{
+    display:block; width:100%; text-align:left; background:var(--accent-soft);
+    border:1px solid #f3dfae; border-radius:10px; padding:8px 10px; font-family:inherit;
+    cursor:pointer; color:var(--ink); font-size:13px;
+  }
+  .recent-item:hover{ border-color:var(--accent); }
+  .recent-title{ font-weight:700; display:block; margin-bottom:3px; word-break:break-word; }
+  .recent-snippet{ color:#7a7363; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #recent-empty{ color:var(--muted); font-size:12px; padding:6px 2px; }
+  /* 表单弹层 */
+  #note-form-backdrop{
+    position:fixed; inset:0; background:rgba(43,42,40,.45); display:none;
+    align-items:center; justify-content:center; z-index:50; padding:16px;
+  }
+  #note-form-backdrop.show{ display:flex; }
+  .form-card{
+    width:min(480px, 100%); background:#fff; border-radius:16px; padding:20px 20px 16px;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);
+  }
+  .form-card h2{ margin:0 0 14px; font-size:18px; }
+  .form-field{ display:block; margin-bottom:12px; }
+  .form-field span{ display:block; font-size:13px; color:var(--muted); margin-bottom:5px; }
+  #note-form input[name="title"], #note-form textarea[name="body"]{
+    width:100%; border:1px solid var(--line); border-radius:10px; padding:9px 11px;
+    font-size:14px; font-family:inherit; color:var(--ink); background:#fff; outline:none; resize:vertical;
+  }
+  #note-form input[name="title"]:focus, #note-form textarea[name="body"]:focus{
+    border-color:var(--accent); box-shadow:0 0 0 3px rgba(217,119,6,.15);
+  }
+  #note-form textarea[name="body"]{ min-height:110px; line-height:1.6; }
+  #form-error{ min-height:18px; color:var(--danger); font-size:12px; margin:0 0 8px; }
+  .form-actions{ display:flex; gap:10px; justify-content:flex-end; }
+  .form-actions button{
+    border-radius:10px; padding:8px 18px; font-size:14px; font-family:inherit; cursor:pointer; border:1px solid var(--line);
+  }
+  #btn-cancel{ background:#fff; color:#5b5546; }
+  #btn-cancel:hover{ background:#f5f0e3; }
+  #btn-save{ background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700; }
+  #btn-save:hover{ background:#b45309; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="brand-emoji">🗒️</span>便签墙</h1>
+  <div class="search-wrap">
+    <input type="search" id="search-input" placeholder="搜索标题或正文…" autocomplete="off" aria-label="搜索便签">
+  </div>
+  <button type="button" id="btn-new">+ 新建便签</button>
+</header>
+<div id="storage-banner">当前浏览器禁止或无法使用 localStorage，本次修改不会保存（刷新后会丢失）。请尝试在 Chrome/Edge 或本地服务器下打开。</div>
+
+<div class="layout">
+  <section class="notes-panel">
+    <p class="panel-title">全部便签 <span id="note-count">0</span> 条</p>
+    <div id="note-list"></div>
+    <div class="empty hidden" id="empty-state">还没有便签，点右上角「+ 新建便签」写第一条吧。</div>
+    <div class="empty hidden" id="search-empty">没有找到匹配的便签，换个关键字试试，或清空搜索框恢复全部。</div>
+  </section>
+
+  <aside>
+    <h2>最近修改</h2>
+    <ul id="recent-list"></ul>
+    <div id="recent-empty">暂无记录</div>
+  </aside>
+</div>
+
+<!-- 新建 / 编辑 共用同一个表单 -->
+<div id="note-form-backdrop" role="dialog" aria-modal="true" aria-labelledby="form-title">
+  <div class="form-card">
+    <h2 id="form-title">新建便签</h2>
+    <form id="note-form" autocomplete="off">
+      <input type="hidden" name="id" value="">
+      <label class="form-field">
+        <span>标题</span>
+        <input type="text" name="title" placeholder="例如：灵感" maxlength="120">
+      </label>
+      <label class="form-field">
+        <span>正文</span>
+        <textarea name="body" placeholder="写点什么…" maxlength="2000"></textarea>
+      </label>
+      <div id="form-error"></div>
+      <div class="form-actions">
+        <button type="button" id="btn-cancel">取消</button>
+        <button type="submit" id="btn-save">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ===== 常量 =====
+  var STORAGE_KEY = 'noteWall.v1';   // 固定键名（PRD NFR-A2-02）
+  var RECENT_LIMIT = 3;
+  var NOTE_COLORS = ['#fff7c2', '#ffe4d1', '#dff3ff', '#e2f7d9', '#f1e2ff', '#ffe0ec'];
+
+  // ===== 内存状态（localStorage 不可用时作为退路） =====
+  var notes = [];          // [{id, title, body, createdAt, updatedAt, color}]
+  var editingId = null;    // 正在编辑的便签 id；null 表示新增
+  var query = '';          // 当前搜索关键字
+  var storageAvailable = true;
+  var idSeq = 0;
+
+  // ===== DOM =====
+  var noteListEl = document.getElementById('note-list');
+  var recentListEl = document.getElementById('recent-list');
+  var recentEmptyEl = document.getElementById('recent-empty');
+  var searchInput = document.getElementById('search-input');
+  var btnNew = document.getElementById('btn-new');
+  var formBackdrop = document.getElementById('note-form-backdrop');
+  var form = document.getElementById('note-form');
+  var formTitle = document.getElementById('form-title');
+  var formError = document.getElementById('form-error');
+  var btnCancel = document.getElementById('btn-cancel');
+  var banner = document.getElementById('storage-banner');
+  var noteCountEl = document.getElementById('note-count');
+  var emptyStateEl = document.getElementById('empty-state');
+  var searchEmptyEl = document.getElementById('search-empty');
+
+  // ===== 工具 =====
+  function genId(){
+    idSeq += 1;
+    var rnd = Math.floor(Math.random() * 0xffffffff).toString(36);
+    return 'n-' + Date.now().toString(36) + '-' + idSeq.toString(36) + '-' + rnd;
+  }
+  function makeTimestamp(){
+    var t = Date.now();
+    // 保证时间戳严格递增，便于「最近修改」稳定排序
+    if (typeof makeTimestamp._last === 'number' && t <= makeTimestamp._last) t = makeTimestamp._last + 1;
+    makeTimestamp._last = t;
+    return t;
+  }
+  function normalizeNote(raw){
+    if (!raw || typeof raw !== 'object') return null;
+    var id = (raw.id === undefined || raw.id === null || raw.id === '') ? genId() : String(raw.id);
+    var t = typeof raw.updatedAt === 'number' ? raw.updatedAt : (typeof raw.createdAt === 'number' ? raw.createdAt : Date.now());
+    return {
+      id: id,
+      title: typeof raw.title === 'string' ? raw.title : '',
+      body: typeof raw.body === 'string' ? raw.body : '',
+      createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : t,
+      updatedAt: t,
+      color: (typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color)) ? raw.color : NOTE_COLORS[Math.abs(hashStr(id)) % NOTE_COLORS.length]
+    };
+  }
+  function hashStr(s){
+    var h = 0;
+    for (var i = 0; i < s.length; i++){ h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+    return h;
+  }
+  function truncate(text, n){
+    var s = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    if (s.length <= n) return s;
+    return s.slice(0, n) + '…';
+  }
+  function escapeHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // ===== 持久化（带 try/catch 降级） =====
+  function loadNotes(){
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      var arr;
+      if (Array.isArray(parsed)) arr = parsed;
+      else if (parsed && Array.isArray(parsed.notes)) arr = parsed.notes;   // 兼容对象包装结构
+      else if (parsed && typeof parsed === 'object' && parsed.id) arr = [parsed];
+      else arr = [];
+      var out = [];
+      for (var i = 0; i < arr.length; i++){
+        var n = normalizeNote(arr[i]);
+        if (n) out.push(n);
+      }
+      return out;
+    } catch (e) {
+      return [];
+    }
+  }
+  function saveNotes(){
+    var ok = true;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+      storageAvailable = true;
+    } catch (e) {
+      ok = false;
+      storageAvailable = false;
+    }
+    banner.classList.toggle('show', !storageAvailable);
+    return ok;
+  }
+  function probeStorage(){
+    try {
+      var k = '__notewall_probe__';
+      window.localStorage.setItem(k, '1');
+      window.localStorage.removeItem(k);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // ===== 渲染 =====
+  function render(){
+    renderNoteList();
+    renderRecent();
+    noteCountEl.textContent = String(notes.length);
+  }
+
+  function renderNoteList(){
+    var kw = query.trim().toLowerCase();
+    var visible = [];
+    for (var i = 0; i < notes.length; i++){
+      var n = notes[i];
+      if (!kw || n.title.toLowerCase().indexOf(kw) !== -1 || n.body.toLowerCase().indexOf(kw) !== -1){
+        visible.push(n);
+      }
+    }
+
+    var html = '';
+    for (var j = 0; j < visible.length; j++){
+      var item = visible[j];
+      html += '<article class="note-card" data-id="' + escapeHtml(item.id) + '" style="--note-bg:' + escapeHtml(item.color) + '">'
+            +   '<h3 class="note-title">' + escapeHtml(item.title) + '</h3>'
+            +   '<p class="note-body">' + escapeHtml(item.body) + '</p>'
+            +   '<div class="note-actions">'
+            +     '<button type="button" class="btn-edit" data-id="' + escapeHtml(item.id) + '">编辑</button>'
+            +     '<button type="button" class="btn-delete" data-id="' + escapeHtml(item.id) + '">删除</button>'
+            +   '</div>'
+            + '</article>';
+    }
+    noteListEl.innerHTML = html;
+
+    emptyStateEl.classList.toggle('hidden', notes.length !== 0);
+    searchEmptyEl.classList.toggle('hidden', !(notes.length !== 0 && visible.length === 0));
+  }
+
+  function renderRecent(){
+    var sorted = notes.slice().sort(function(a, b){
+      var d = b.updatedAt - a.updatedAt;
+      if (d !== 0) return d;
+      return a.id < b.id ? 1 : (a.id > b.id ? -1 : 0);
+    });
+    var top = sorted.slice(0, RECENT_LIMIT);
+
+    var html = '';
+    for (var i = 0; i < top.length; i++){
+      var it = top[i];
+      html += '<li>'
+            +   '<button type="button" class="recent-item" data-id="' + escapeHtml(it.id) + '">'
+            +     '<span class="recent-title">' + escapeHtml(it.title || '（无标题）') + '</span>'
+            +     '<span class="recent-snippet">' + escapeHtml(truncate(it.body, 40) || '（空正文）') + '</span>'
+            +   '</button>'
+            + '</li>';
+    }
+    recentListEl.innerHTML = html;
+    recentEmptyEl.style.display = top.length === 0 ? '' : 'none';
+  }
+
+  // ===== 新增 / 编辑（共用 #note-form） =====
+  function openForm(noteId){
+    editingId = noteId || null;
+    var note = null;
+    if (editingId){
+      for (var i = 0; i < notes.length; i++){
+        if (notes[i].id === editingId){ note = notes[i]; break; }
+      }
+    }
+    form.reset();
+    formError.textContent = '';
+    form.elements['id'].value = editingId || '';
+    form.elements['title'].value = note ? note.title : '';
+    form.elements['body'].value = note ? note.body : '';
+    formTitle.textContent = note ? '编辑便签' : '新建便签';
+    formBackdrop.classList.add('show');
+    try { form.elements['title'].focus(); } catch (e) {}
+  }
+  function closeForm(){
+    formBackdrop.classList.remove('show');
+    editingId = null;
+    form.reset();
+    formError.textContent = '';
+  }
+
+  function saveForm(){
+    var titleInput = form.elements['title'];
+    var bodyInput = form.elements['body'];
+    var title = titleInput ? String(titleInput.value || '').trim() : '';
+    var body = bodyInput ? String(bodyInput.value || '').trim() : '';
+
+    // 边界处理：标题与正文均为空时给出提示、不保存；只缺一项时允许保存
+    if (!title && !body){
+      formError.textContent = '请至少填写标题或正文中的一项。';
+      return false;
+    }
+
+    var idInForm = form.elements['id'] ? String(form.elements['id'].value || '') : '';
+    var targetId = editingId || idInForm || null;
+    var now = makeTimestamp();
+
+    if (targetId){
+      // 编辑：严格按 id 定位，同名便签只改被选中的那一条
+      var found = false;
+      for (var i = 0; i < notes.length; i++){
+        if (notes[i].id === targetId){
+          notes[i].title = title;
+          notes[i].body = body;
+          notes[i].updatedAt = now;
+          found = true;
+          break;
+        }
+      }
+      if (!found){
+        // 目标已不存在：按新增处理，避免数据丢失
+        notes.push({ id: genId(), title: title, body: body, createdAt: now, updatedAt: now, color: NOTE_COLORS[notes.length % NOTE_COLORS.length] });
+      }
+    } else {
+      // 新增：生成唯一 id
+      notes.push({
+        id: genId(), title: title, body: body,
+        createdAt: now, updatedAt: now,
+        color: NOTE_COLORS[notes.length % NOTE_COLORS.length]
+      });
+    }
+
+    saveNotes();
+    closeForm();
+    render();
+    return true;
+  }
+
+  function deleteNote(id){
+    for (var i = 0; i < notes.length; i++){
+      if (notes[i].id === id){
+        notes.splice(i, 1);
+        break;
+      }
+    }
+    saveNotes();
+    render();
+  }
+
+  // ===== 点击「最近修改」：定位/打开对应便签 =====
+  function openNoteFromRecent(id){
+    var target = null;
+    for (var i = 0; i < notes.length; i++){
+      if (notes[i].id === id){ target = notes[i]; break; }
+    }
+    if (!target) return;
+    var card = noteListEl.querySelector('[data-id="' + cssEscape(id) + '"]');
+    if (card){
+      // 在列表中：滚动到可视并高亮
+      var highlight = function(){
+        card.classList.add('highlight');
+        setTimeout(function(){ card.classList.remove('highlight'); }, 1600);
+      };
+      if (typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      highlight();
+    } else {
+      // 被搜索过滤掉：清空搜索再定位
+      if (query){
+        query = '';
+        searchInput.value = '';
+        render();
+        var card2 = noteListEl.querySelector('[data-id="' + cssEscape(id) + '"]');
+        if (card2){
+          if (typeof card2.scrollIntoView === 'function') card2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card2.classList.add('highlight');
+          setTimeout(function(){ card2.classList.remove('highlight'); }, 1600);
+        }
+      }
+    }
+    openForm(id);   // 同时打开编辑原文（可取消）
+  }
+
+  function cssEscape(v){
+    if (window.CSS && typeof window.CSS.escape === 'function') return window.CSS.escape(v);
+    return String(v).replace(/["\\]/g, '\\$&');
+  }
+
+  // ===== 事件绑定 =====
+  btnNew.addEventListener('click', function(){ openForm(null); });
+  btnCancel.addEventListener('click', closeForm);
+  form.addEventListener('submit', function(ev){
+    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+    saveForm();
+  });
+  formBackdrop.addEventListener('click', function(ev){
+    if (ev && ev.target === formBackdrop) closeForm();
+  });
+
+  searchInput.addEventListener('input', function(){
+    query = String(searchInput.value || '');
+    renderNoteList();
+  });
+
+  noteListEl.addEventListener('click', function(ev){
+    var t = ev && ev.target;
+    if (!t || typeof t.closest !== 'function') return;
+    var delBtn = t.closest('.btn-delete');
+    if (delBtn){
+      deleteNote(delBtn.getAttribute('data-id'));
+      return;
+    }
+    var editBtn = t.closest('.btn-edit');
+    if (editBtn){
+      openForm(editBtn.getAttribute('data-id'));
+      return;
+    }
+  });
+
+  recentListEl.addEventListener('click', function(ev){
+    var t = ev && ev.target;
+    if (!t || typeof t.closest !== 'function') return;
+    var item = t.closest('.recent-item');
+    if (item) openNoteFromRecent(item.getAttribute('data-id'));
+  });
+
+  // ===== 测试钩子（可选） =====
+  window.__app = {
+    STORAGE_KEY: STORAGE_KEY,
+    getNotes: function(){ return notes; },
+    addNote: function(title, body){ var n = { id: genId(), title: String(title || ''), body: String(body || ''), createdAt: makeTimestamp(), updatedAt: null, color: NOTE_COLORS[notes.length % NOTE_COLORS.length] }; n.updatedAt = n.createdAt; notes.push(n); saveNotes(); render(); return n; },
+    editNote: function(id, title, body){ for (var i = 0; i < notes.length; i++){ if (notes[i].id === id){ notes[i].title = title; notes[i].body = body; notes[i].updatedAt = makeTimestamp(); saveNotes(); render(); return true; } } return false; },
+    deleteNote: deleteNote,
+    openForm: openForm,
+    closeForm: closeForm,
+    render: render,
+    reload: function(){ notes = loadNotes(); render(); }
+  };
+
+  // ===== 初始化：订阅 DOMContentLoaded，加载时从 noteWall.v1 读取并渲染 =====
+  function init(){
+    storageAvailable = probeStorage();
+    banner.classList.toggle('show', !storageAvailable);
+    notes = loadNotes();
+    render();
+  }
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

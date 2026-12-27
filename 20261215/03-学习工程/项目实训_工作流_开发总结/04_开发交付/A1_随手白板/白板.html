@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>随手白板 · 核心版</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8;
+    --paper:#ffffff; --accent:#38bdf8;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  header{
+    display:flex; flex-wrap:wrap; align-items:center; gap:16px;
+    padding:12px 20px; background:var(--panel); border-bottom:1px solid var(--line);
+  }
+  header h1{ font-size:20px; margin:0; letter-spacing:2px; }
+  .group{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .group .label{ color:var(--muted); font-size:13px; }
+  .swatch{
+    width:34px; height:34px; border-radius:50%; border:2px solid transparent;
+    cursor:pointer; padding:0; outline:none; position:relative;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .swatch:hover{ transform:scale(1.06); }
+  .swatch.selected{
+    border-color:#ffffff; box-shadow:0 0 0 3px rgba(56,189,248,.45);
+    transform:scale(1.08);
+  }
+  .swatch::after{
+    content:""; position:absolute; inset:-6px; border-radius:50%;
+    border:2px solid transparent;
+  }
+  .swatch.selected::after{ border-color:var(--accent); }
+  .swatch[data-color="blue"]{ background:#3b82f6; }
+  .swatch[data-color="green"]{ background:#22c55e; }
+  .swatch[data-color="orange"]{ background:#f97316; }
+  button.btn{
+    background:#334155; color:var(--text); border:1px solid #475569; border-radius:8px;
+    padding:8px 14px; font-size:14px; cursor:pointer; font-family:inherit;
+  }
+  button.btn:hover:not(:disabled){ background:#3f4d63; }
+  button.btn:disabled{ opacity:.45; cursor:not-allowed; }
+  button.btn.danger:hover:not(:disabled){ background:#7f1d1d; border-color:#b91c1c; }
+  button.btn.primary:hover:not(:disabled){ background:#1d4ed8; border-color:#2563eb; }
+  #stroke-count{ color:var(--muted); font-size:13px; margin-left:auto; }
+  main{ flex:1; display:flex; padding:18px; min-height:0; }
+  .board-wrap{ position:relative; flex:1; min-height:360px; border-radius:14px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35); background:var(--paper); }
+  #board{
+    display:block; width:100%; height:100%; background:var(--paper); touch-action:none; cursor:crosshair;
+  }
+  footer{ padding:8px 20px 16px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>随手白板</h1>
+  <div class="group" role="group" aria-label="画笔颜色">
+    <span class="label">颜色</span>
+    <button type="button" class="swatch selected" data-color="blue"  title="蓝色" aria-label="蓝色" aria-pressed="true"></button>
+    <button type="button" class="swatch" data-color="green" title="绿色" aria-label="绿色" aria-pressed="false"></button>
+    <button type="button" class="swatch" data-color="orange" title="橙色" aria-label="橙色" aria-pressed="false"></button>
+  </div>
+  <div class="group">
+    <button type="button" class="btn" id="btn-undo">撤销</button>
+    <button type="button" class="btn danger" id="btn-clear">清空白板</button>
+  </div>
+  <span id="stroke-count">笔画数：0</span>
+</header>
+<main>
+  <div class="board-wrap">
+    <canvas id="board" data-testid="whiteboard-canvas"></canvas>
+  </div>
+</main>
+<footer>按住鼠标拖动即可画线；松开结束一笔。每一笔整笔重绘，相交处先画的线保持完整。</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  // ===== 画笔颜色 =====
+  var COLORS = {
+    blue:   '#3b82f6',
+    green:  '#22c55e',
+    orange: '#f97316'
+  };
+  var LINE_WIDTH = 4;
+  var PAPER = '#ffffff';
+
+  // ===== 状态（一笔一组点） =====
+  var strokes = [];            // [{color, points:[{x,y}, ...]}] 坐标为 CSS 像素（画布逻辑坐标）
+  var currentStroke = null;    // 正在绘制的一笔
+  var currentColor = 'blue';
+  var isDrawing = false;
+
+  // ===== DOM =====
+  var canvas = document.getElementById('board');
+  var ctx = canvas.getContext('2d');
+  var undoBtn = document.getElementById('btn-undo');
+  var clearBtn = document.getElementById('btn-clear');
+  var countEl = document.getElementById('stroke-count');
+  var swatches = Array.prototype.slice.call(document.querySelectorAll('.swatch'));
+
+  // ===== 画布尺寸与高 DPI 适配 =====
+  var viewW = 800;
+  var viewH = 500;
+  var dpr = 1;
+
+  function resizeCanvas(){
+    var wrap = canvas.parentNode;
+    var rect = wrap.getBoundingClientRect();
+    viewW = Math.max(1, Math.round(rect.width) || 800);
+    viewH = Math.max(1, Math.round(rect.height) || 500);
+    dpr = (typeof window.devicePixelRatio === 'number' && window.devicePixelRatio > 0) ? window.devicePixelRatio : 1;
+    canvas.width  = Math.round(viewW * dpr);
+    canvas.height = Math.round(viewH * dpr);
+    canvas.style.width  = viewW + 'px';
+    canvas.style.height = viewH + 'px';
+    // 按 dpr 缩放上下文，之后所有绘制都使用 CSS 像素坐标
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redraw();
+  }
+
+  // ===== 渲染：清空后按 strokes 顺序整笔重绘（不做局部擦除） =====
+  function redraw(){
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);      // 先以设备像素清屏，确保整张画布被覆盖
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = PAPER;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);  // 再回到 CSS 像素坐标系绘图
+
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = LINE_WIDTH;
+
+    for (var i = 0; i < strokes.length; i++){
+      drawStroke(strokes[i]);
+    }
+    updateUI();
+  }
+
+  function drawStroke(stroke){
+    var pts = stroke.points;
+    if (!pts || pts.length === 0) return;
+    ctx.strokeStyle = COLORS[stroke.color] || stroke.color || '#3b82f6';
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.beginPath();
+    if (pts.length === 1){
+      // 只点了一下：画一个圆点，仍算一笔
+      ctx.arc(pts[0].x, pts[0].y, LINE_WIDTH / 2, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (var k = 1; k < pts.length; k++){
+      ctx.lineTo(pts[k].x, pts[k].y);
+    }
+    ctx.stroke();
+  }
+
+  function updateUI(){
+    countEl.textContent = '笔画数：' + strokes.length;
+    undoBtn.disabled = strokes.length === 0;
+  }
+
+  // ===== 坐标换算：事件坐标 -> 画布 CSS 像素（相对画布左上角，兼容滚动） =====
+  function getPos(ev){
+    var rect = canvas.getBoundingClientRect();
+    var cx = (typeof ev.clientX === 'number' && !isNaN(ev.clientX)) ? ev.clientX : 0;
+    var cy = (typeof ev.clientY === 'number' && !isNaN(ev.clientY)) ? ev.clientY : 0;
+    return { x: cx - rect.left, y: cy - rect.top };
+  }
+
+  // ===== 绘制事件 =====
+  function startStroke(ev){
+    ev = ev || {};
+    if (typeof ev.button === 'number' && ev.button !== 0) return; // 仅左键
+    isDrawing = true;
+    currentStroke = { color: currentColor, points: [getPos(ev)] };
+    strokes.push(currentStroke);
+    redraw();
+    if (typeof ev.preventDefault === 'function') ev.preventDefault();
+  }
+
+  function continueStroke(ev){
+    if (!isDrawing || !currentStroke) return;
+    ev = ev || {};
+    currentStroke.points.push(getPos(ev));
+    redraw();
+    if (typeof ev.preventDefault === 'function') ev.preventDefault();
+  }
+
+  function endStroke(ev){
+    if (!isDrawing) return;
+    isDrawing = false;
+    currentStroke = null;
+    redraw();
+  }
+
+  // 鼠标事件（测试与桌面端均可派发识别）
+  canvas.addEventListener('mousedown', startStroke);
+  canvas.addEventListener('mousemove', continueStroke);
+  window.addEventListener('mousemove', continueStroke);   // 鼠标移出画布仍连续
+  window.addEventListener('mouseup', endStroke);           // 在画布外松开也能结束当前笔
+  canvas.addEventListener('mouseleave', function(){ /* 仅移出画布不结束笔画，由 window mouseup 结束 */ });
+
+  // 指针事件兼容（触控/手写笔；与鼠标事件共用同一套逻辑，isDrawing 互斥不会重复成笔）
+  canvas.addEventListener('pointerdown', startStroke);
+  window.addEventListener('pointermove', continueStroke);
+  window.addEventListener('pointerup', endStroke);
+  window.addEventListener('pointercancel', endStroke);
+  canvas.addEventListener('dragstart', function(e){ if (e && typeof e.preventDefault === 'function') e.preventDefault(); });
+
+  // ===== 颜色选择 =====
+  function selectColor(color){
+    if (!COLORS[color]) return;
+    currentColor = color;
+    for (var i = 0; i < swatches.length; i++){
+      var on = swatches[i].getAttribute('data-color') === color;
+      swatches[i].classList.toggle('selected', on);
+      swatches[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  for (var s = 0; s < swatches.length; s++){
+    (function(btn){
+      btn.addEventListener('click', function(){ selectColor(btn.getAttribute('data-color')); });
+    })(swatches[s]);
+  }
+
+  // ===== 撤销：撤掉最后一整笔（整笔重绘，相交处先画的线完整保留） =====
+  function undo(){
+    if (strokes.length === 0){
+      // 空画布上继续点撤销：无异常、无副作用
+      redraw();
+      return false;
+    }
+    strokes.pop();
+    redraw();
+    return true;
+  }
+  undoBtn.addEventListener('click', undo);
+
+  // ===== 清空白板 =====
+  function clearAll(){
+    strokes = [];
+    currentStroke = null;
+    isDrawing = false;
+    redraw();
+  }
+  clearBtn.addEventListener('click', clearAll);
+
+  // ===== 测试钩子（可选） =====
+  window.__app = {
+    getStrokes: function(){ return strokes; },
+    getStrokeCount: function(){ return strokes.length; },
+    getCurrentColor: function(){ return currentColor; },
+    selectColor: selectColor,
+    undo: undo,
+    clear: clearAll,
+    redraw: redraw,
+    hasRedo: false
+  };
+
+  // ===== 初始化 =====
+  selectColor('blue');
+  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('load', resizeCanvas);
+  resizeCanvas();
+  redraw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "backend": {
+    "name": "rknn_yolo",
+    "available": true,
+    "description": "Vendor RKNN YOLOv5s on RK3588 NPU; COCO person only, NO fire/smoke class.",
+    "partial": true,
+    "frame_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "box_evaluation": {
+    "per_label": {
+      "fire": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "coord_n": 0,
+        "mean_xy_error_m": null,
+        "max_xy_error_m": null,
+        "median_xy_error_m": null
+      },
+      "person": {
+        "tp": 12,
+        "fp": 1,
+        "fn": 12,
+        "precision": 0.923,
+        "recall": 0.5,
+        "coord_n": 12,
+        "mean_xy_error_m": 0.0118,
+        "max_xy_error_m": 0.0127,
+        "median_xy_error_m": 0.012
+      },
+      "smoke": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "coord_n": 0,
+        "mean_xy_error_m": null,
+        "max_xy_error_m": null,
+        "median_xy_error_m": null
+      }
+    },
+    "coord_errors": {
+      "person": [
+        {
+          "frame": 0,
+          "error_xy_m": 0.0123,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 1,
+          "error_xy_m": 0.0123,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 2,
+          "error_xy_m": 0.0117,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 3,
+          "error_xy_m": 0.0122,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 4,
+          "error_xy_m": 0.011,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 5,
+          "error_xy_m": 0.0127,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 6,
+          "error_xy_m": 0.0116,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 7,
+          "error_xy_m": 0.0123,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 8,
+          "error_xy_m": 0.0116,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 9,
+          "error_xy_m": 0.0123,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 10,
+          "error_xy_m": 0.011,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 11,
+          "error_xy_m": 0.0111,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        }
+      ],
+      "fire": [],
+      "smoke": []
+    }
+  },
+  "latency": {
+    "samples_ms": [],
+    "mean_ms": null,
+    "p95_ms": null,
+    "max_ms": null,
+    "rknn_avg_ms_50loops_mean": 30.38
+  },
+  "detections_total": 13,
+  "ignored_raw_total": 0,
+  "suppressed_raw_total": 0,
+  "event_count": 2
+}

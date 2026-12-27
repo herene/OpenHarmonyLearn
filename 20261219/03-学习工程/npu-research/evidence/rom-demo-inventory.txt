@@ -1,0 +1,30 @@
+RoboPi 板端 NPU/XH2 demo 与模型清点（只读）
+时间：2026-12-23 15:07–15:15 Asia/Shanghai
+设备：51010144473658414bb200498127ac00
+
+[ROM/厂商原始自带：RK3588 内置 RKNPU 路线]
+/vendor/bin 的全部条目：
+  ethercat-init.sh, hdf_devhost, hostapd, ispserver, rknn_yolov5_demo, wpa_cli, wpa_supplicant
+→ 与 AI 推理直接相关的仅有 rknn_yolov5_demo。
+
+/vendor/etc/models：
+  bus.jpg（181374 B）, coco_80_labels_list.txt（621 B）, yolov5s-640-640.rknn（8357380 B）
+→ 只有 YOLOv5s 一套模型/示例图片/标签。
+
+/vendor/lib64: librknnrt_v2.4.1b0_ohos_arm64.so, libhalrknpu.z.so, libshimrknpu.z.so 等。
+/system/bin 中未发现其他 RKNN/NPU demo；搜索命中的 hcodec_demo、rawinput、uinput* 属音频/输入，不是 NPU demo。
+
+[后来安装的非 ROM 内容（不是厂商出厂 demo）]
+/data/local/houmo/bin/get_devices
+  - 只查询 TCIM 后端/设备数量；不是模型 demo。
+  - 依赖 /data/local/houmo/lib/libtcim_runtime_lite.so、libtcim_dev_ctrl.so、/data/local/houmo-sdk/lib/libhal_xh2a.so。
+/data/local/houmo 没有 examples、hm_smi、hm_check、llm_demo、llm 模型。
+/data/local/workspace/models：
+  AeroVLA/{samples/request.json, models/aerovla_*.hmm, golden/*.npy, assets/*.json/npy}（无独立 demo 可执行）
+  GroundingDINO-tiny-360p/{model.hmm, tokenizer/tokenizer.json}
+  → 看起来是另一个实验/项目放置的 HMM 模型与数据，不属于当前 EdgeInference/RKNN 厂商自带，也没有找到相应的独立 runnable demo；未运行、未修改。
+/data/local/tmp/llama_model：CPU llama.cpp 的 Qwen3-0.6B 实验包（非 NPU demo）。
+
+[外部官方 XH2 examples（未安装到板端）]
+houmo-examples 仓库有 models/llm/*、models/vlm/*、tools 等大量示例；本板未找到其源码或可执行 demo，
+只找到上面 /data/local/houmo 的运行时底包与 get_devices。

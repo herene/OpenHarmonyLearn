@@ -1,0 +1,59 @@
+{
+  "package": "ClawMate_OpenHarmony_20261219",
+  "date": "2026-12-19",
+  "default_delivery": {
+    "branch": "oh-migration",
+    "commit": "e652123b9ab7a388ee0689bdb87123287063922e",
+    "tag": "tasks1-2-ui-verified-20261219",
+    "parent": "db0ebb8a3b3aa6ff23c0f856e267c858a41f7129",
+    "source_snapshot": "source/oh-migration",
+    "sanitized_export": true
+  },
+  "verified_baseline": {
+    "branch": "oh-migration",
+    "commit": "db0ebb8a3b3aa6ff23c0f856e267c858a41f7129",
+    "tag": "tasks1-2-working-20261219-1520"
+  },
+  "ui_integration_branch": {
+    "branch": "feature/ui-redesign",
+    "commit": "e652123b9ab7a388ee0689bdb87123287063922e",
+    "merged_into": "oh-migration",
+    "merge_mode": "fast-forward"
+  },
+  "deepseek_experiment": {
+    "branch": "experiment/deepseek-model",
+    "commits": [
+      "548b7c89f1653e797b34b07ae3c69fbb947803f3",
+      "78fa4d3b9c628edcdb25c1bbd3a31ab3c9a64ea8"
+    ],
+    "fork_point": "db0ebb8a3b3aa6ff23c0f856e267c858a41f7129",
+    "merged": false,
+    "decision": "not switched; keep Qwen default",
+    "source_snapshot": "source/deepseek-experiment"
+  },
+  "upstream": {
+    "origin": "https://gitcode.com/Ashley-Bai/HarmonyOS_naive_version.git",
+    "main_commit": "1b4e3fc2b58efd713daa4d4333ddd48879cac824",
+    "pushed": false,
+    "remote_fork_created": false
+  },
+  "sanitized": {
+    "default_model_key": "xxxx",
+    "deepseek_local_key_file_deleted": true,
+    "dsh_launch_token": "xxxx",
+    "signing_keystore_password": "xxxx",
+    "signing_material_included": false,
+    "git_metadata_included": false,
+    "original_verified_artifacts_included": false
+  },
+  "release_hashes_sha256": {
+    "ClawMate-OpenHarmony-ui-merged-sanitized-signed.hap": "88ee8523d4dd7d32c9240a1c2119173fc9c191cc291d032be97c43bb8d60e5bc",
+    "ClawMate-OpenHarmony-ui-merged-sanitized-unsigned.hap": "570f8945caaff4d272ceccb542610161166bf5ec2ec287515a7e26fe4722f6ef",
+    "ClawMate-OpenHarmony-deepseek-experiment-sanitized-signed.hap": "00652477226b8cf1c2383c0673656b86e5aa6819f9c0a6ef9eb085cd3e5d9409",
+    "ClawMate-OpenHarmony-deepseek-experiment-sanitized-unsigned.hap": "65a030d575e92f6d5f0e6b40b8fe12391de045af35d3515b4ae4a82155afa4ed"
+  },
+  "original_verified_hashes_for_reference_only": {
+    "ui-verified-signed": "EDC7FBAC85F4A8E27FD01C5753989E0C765316752547EADDF41B5D4A5B492223",
+    "baseline-signed": "977732CB8C9BD87FA7EC9A9B2AB969F8017D5E2FA74094FB8659051CFB20FC31"
+  }
+}

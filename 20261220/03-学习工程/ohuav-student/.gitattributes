@@ -1,0 +1,10 @@
+# Unified diff 的空白上下文行属于补丁语法，不能按源文件删除。
+# 课程源码在 Linux/OpenHarmony 上编译执行，工作区统一 LF：
+# Windows 学员的 core.autocrlf 不再改变上传内容（CRLF 会改变构建哈希，
+# 并让板端 sh 脚本出现 bad interpreter）。
+* text=auto eol=lf
+# 保持课堂 SSH 密钥的原始字节，避免换行转换和文本差异输出。
+config/group.key binary
+# 第三方 rapidxml 的两个文件上游以 CRLF 提交，保持原字节以与来源提交一致。
+stage2/super/core/super_planner/include/cereal/external/rapidxml/license.txt -text
+stage2/super/core/super_planner/include/cereal/external/rapidxml/manual.html -text

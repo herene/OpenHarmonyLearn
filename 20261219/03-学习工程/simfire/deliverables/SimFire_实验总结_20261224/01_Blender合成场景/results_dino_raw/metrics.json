@@ -1,0 +1,273 @@
+{
+  "backend": {
+    "name": "dino_http",
+    "available": true,
+    "url": "http://127.0.0.1:18083",
+    "prompt": "fire. flames. smoke. person.",
+    "threshold": 0.3,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "description": "GroundingDINO-tiny-360p via HTTP /detect; provider reported by service (OHOS XH2A/tcim_lite).",
+    "frame_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "box_evaluation": {
+    "per_label": {
+      "fire": {
+        "tp": 12,
+        "fp": 12,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "coord_n": 12,
+        "mean_xy_error_m": 0.351,
+        "max_xy_error_m": 0.4926,
+        "median_xy_error_m": 0.3407
+      },
+      "person": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "coord_n": 24,
+        "mean_xy_error_m": 0.0108,
+        "max_xy_error_m": 0.0113,
+        "median_xy_error_m": 0.0107
+      },
+      "smoke": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "coord_n": 0,
+        "mean_xy_error_m": null,
+        "max_xy_error_m": null,
+        "median_xy_error_m": null
+      }
+    },
+    "coord_errors": {
+      "fire": [
+        {
+          "frame": 0,
+          "error_xy_m": 0.3279,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 1,
+          "error_xy_m": 0.3412,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 2,
+          "error_xy_m": 0.3544,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 3,
+          "error_xy_m": 0.3385,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 4,
+          "error_xy_m": 0.3683,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 5,
+          "error_xy_m": 0.2875,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 6,
+          "error_xy_m": 0.3546,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 7,
+          "error_xy_m": 0.3373,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 8,
+          "error_xy_m": 0.4926,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 9,
+          "error_xy_m": 0.3481,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 10,
+          "error_xy_m": 0.3221,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 11,
+          "error_xy_m": 0.3401,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        }
+      ],
+      "person": [
+        {
+          "frame": 0,
+          "error_xy_m": 0.0112,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 0,
+          "error_xy_m": 0.0104,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 1,
+          "error_xy_m": 0.0113,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 1,
+          "error_xy_m": 0.0107,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 2,
+          "error_xy_m": 0.0112,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 2,
+          "error_xy_m": 0.0107,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 3,
+          "error_xy_m": 0.0107,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 3,
+          "error_xy_m": 0.0106,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 4,
+          "error_xy_m": 0.0107,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 4,
+          "error_xy_m": 0.0107,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 5,
+          "error_xy_m": 0.011,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 5,
+          "error_xy_m": 0.0107,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 6,
+          "error_xy_m": 0.011,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 6,
+          "error_xy_m": 0.0106,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 7,
+          "error_xy_m": 0.0111,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 7,
+          "error_xy_m": 0.0102,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 8,
+          "error_xy_m": 0.0109,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 8,
+          "error_xy_m": 0.0104,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 9,
+          "error_xy_m": 0.0112,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 9,
+          "error_xy_m": 0.0106,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 10,
+          "error_xy_m": 0.0112,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 10,
+          "error_xy_m": 0.0107,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 11,
+          "error_xy_m": 0.0113,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 11,
+          "error_xy_m": 0.0105,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        }
+      ],
+      "smoke": []
+    }
+  },
+  "latency": {
+    "samples_ms": [
+      237.3,
+      208.0,
+      209.7,
+      208.7,
+      224.3,
+      220.4,
+      203.4,
+      215.0,
+      205.1,
+      197.8,
+      206.3,
+      206.9
+    ],
+    "mean_ms": 211.9,
+    "p95_ms": 230.2,
+    "max_ms": 237.3
+  },
+  "detections_total": 60,
+  "ignored_raw_total": 0,
+  "suppressed_raw_total": 0,
+  "event_count": 5
+}

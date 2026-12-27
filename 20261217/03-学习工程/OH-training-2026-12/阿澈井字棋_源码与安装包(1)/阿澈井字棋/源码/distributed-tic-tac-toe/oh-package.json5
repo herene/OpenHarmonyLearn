@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.0.1",
+  "description": "双人井字棋：基于 OpenHarmony Want 的分布式双人对弈应用。",
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@ohos/hypium": "1.0.19",
+    "@ohos/hamock": "1.0.0"
+  }
+}

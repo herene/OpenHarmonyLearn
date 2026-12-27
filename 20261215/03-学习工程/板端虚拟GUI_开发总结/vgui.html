@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>板端虚拟 GUI</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2530;
+    --border: #2a3644;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --accent: #4da3ff;
+    --ok: #3fb950;
+    --warn: #d29922;
+    --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    flex: 0 0 auto;
+  }
+  header h1 { margin: 0; font-size: 15px; font-weight: 600; }
+  .badge {
+    font-size: 12px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: #1f2a37;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .badge.ok { color: var(--ok); border-color: #1f6f33; }
+  .badge.bad { color: var(--bad); border-color: #7a2a26; }
+  .badge.warn { color: var(--warn); border-color: #6b5320; }
+  .spacer { flex: 1; }
+  button {
+    background: #212c3a;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  button:hover { border-color: var(--accent); }
+  button:active { transform: translateY(1px); }
+  button.on { background: #1f3b5c; border-color: var(--accent); color: #cfe6ff; }
+  button:disabled { opacity: .45; cursor: default; }
+  select, input[type=text] {
+    background: #212c3a;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-family: inherit;
+  }
+  main { flex: 1 1 auto; display: flex; min-height: 0; }
+  #stage {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: radial-gradient(1200px 600px at 50% 20%, #131c27 0%, #0d1117 70%);
+    overflow: hidden;
+  }
+  #wrap {
+    position: relative;
+    line-height: 0;
+    box-shadow: 0 0 0 1px var(--border), 0 18px 60px rgba(0, 0, 0, .55);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0b0f14;
+    user-select: none;
+    touch-action: none;
+  }
+  #screen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    -webkit-user-drag: none;
+    user-select: none;
+    pointer-events: none;
+  }
+  #screen.placeholder { visibility: hidden; }
+  #splash {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+    background: #0b0f14;
+  }
+  #splash i {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 3px solid #2a3644;
+    border-top-color: var(--accent);
+    animation: spin .8s linear infinite;
+  }
+  #splash.off { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%),
+      rgba(77, 163, 255, .55) 0, rgba(77, 163, 255, .0) 18%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+  }
+  #flash.on { opacity: 1; }
+  #pointer {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    border: 2px solid rgba(77, 163, 255, .95);
+    box-shadow: 0 0 10px rgba(77, 163, 255, .7), inset 0 0 8px rgba(77, 163, 255, .35);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .12s ease;
+    left: 0; top: 0;
+  }
+  #pointer.on { opacity: 1; }
+  #busy {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(13, 17, 23, .75);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    opacity: 0;
+    transition: opacity .15s ease;
+    pointer-events: none;
+  }
+  #busy.on { opacity: 1; }
+  aside {
+    flex: 0 0 250px;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 10px 12px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  aside h2 {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .group { display: flex; flex-direction: column; gap: 6px; }
+  .row { display: flex; gap: 6px; align-items: center; }
+  .row > * { flex: 1 1 auto; }
+  .row > .shrink { flex: 0 0 auto; }
+  .pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pad button { padding: 7px 0; }
+  .kv { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+  .kv b { color: var(--text); font-weight: 500; }
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    background: #1f2a37;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+    z-index: 50;
+    max-width: 80vw;
+  }
+  #toast.show { opacity: 1; }
+  .hint { color: var(--muted); font-size: 11px; line-height: 1.5; }
+  .log {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    max-height: 150px;
+    overflow: auto;
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>板端虚拟 GUI</h1>
+  <span class="badge" id="conn">连接中…</span>
+  <span class="badge" id="fps">-- fps</span>
+  <span class="badge" id="device">--</span>
+  <span class="spacer"></span>
+  <button id="btnPause" title="暂停取帧（仍可操作）">暂停画面</button>
+  <button id="btnRefresh" title="立即抓一帧">刷新</button>
+  <button id="btnReset" title="恢复适配窗口">适配窗口</button>
+</header>
+<main>
+  <div id="stage">
+    <div id="wrap">
+      <img id="screen" class="placeholder" alt="板端屏幕">
+      <div id="splash"><i></i><span>正在连接设备…</span></div>
+      <div id="flash"></div>
+      <div id="pointer"></div>
+      <div id="busy">处理中…</div>
+    </div>
+  </div>
+  <aside>
+    <div class="group">
+      <h2>按键</h2>
+      <div class="pad">
+        <button data-key="Back" title="返回">返回</button>
+        <button data-key="Home" title="主页">主页</button>
+        <button data-key="Power" title="电源/锁屏">电源</button>
+        <button id="btnClear" title="清空日志">清空</button>
+      </div>
+    </div>
+    <div class="group">
+      <h2>文本输入</h2>
+      <div class="row">
+        <input type="text" id="txtInput" placeholder="输入后回车，注入到当前焦点">
+      </div>
+      <div class="hint">先点击板子上的输入框，再输入文本。</div>
+    </div>
+    <div class="group">
+      <h2>手势</h2>
+      <div class="row">
+        <select id="selSpeed" class="shrink">
+          <option value="600">滑动速度 600</option>
+          <option value="1200" selected>滑动速度 1200</option>
+          <option value="2400">滑动速度 2400</option>
+          <option value="4000">滑动速度 4000</option>
+        </select>
+      </div>
+      <div class="pad">
+        <button data-swipe="up">上滑</button>
+        <button data-swipe="down">下滑</button>
+        <button data-swipe="left">左滑</button>
+        <button data-swipe="right">右滑</button>
+      </div>
+    </div>
+    <div class="group">
+      <h2>操作说明</h2>
+      <div class="hint">
+        单击 = 点击板端坐标<br>
+        长按 = 按住约 1 秒<br>
+        双击 = 快速点两下<br>
+        按住并拖动 = 滑动（按松手方向）
+      </div>
+    </div>
+    <div class="group">
+      <h2>状态</h2>
+      <div class="kv"><span>分辨率</span><b id="res">-</b></div>
+      <div class="kv"><span>抓帧耗时</span><b id="shotMs">-</b></div>
+      <div class="kv"><span>帧序号</span><b id="frameSeq">0</b></div>
+      <div class="kv"><span>最近操作</span><b id="lastEvent">-</b></div>
+    </div>
+    <div class="group">
+      <h2>日志</h2>
+      <div class="log" id="log"></div>
+    </div>
+  </aside>
+</main>
+<div id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var screen = $("screen");
+  var wrap = $("wrap");
+  var splash = $("splash");
+  var flash = $("flash");
+  var pointer = $("pointer");
+  var busy = $("busy");
+  var logEl = $("log");
+  var connEl = $("conn");
+  var toastEl = $("toast");
+
+  var deviceW = 800, deviceH = 1280;
+  var paused = false;
+  var lastSeq = 0;
+  var loaded = false;          // 是否已显示过至少一帧
+  var frameTimes = [];
+  var polling = false;         // 防止轮询重入
+  // 服务端地址：默认同源；若页面由静态服务器提供，可用 ?api= 指向 vgui_server
+  var API_BASE = "";
+  (function () {
+    var m = /[?&]api=([^&]+)/.exec(location.search);
+    if (m) API_BASE = decodeURIComponent(m[1]).replace(/\/$/, "");
+  })();
+
+  function log(msg) {
+    var line = new Date().toLocaleTimeString() + "  " + msg;
+    logEl.textContent = (line + "\n" + logEl.textContent).slice(0, 8000);
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
+  }
+  function setConn(text, cls) {
+    connEl.textContent = text;
+    connEl.className = "badge" + (cls ? " " + cls : "");
+  }
+
+  // ---------------- 视图适配 ----------------
+  function fit() {
+    var stage = $("stage");
+    var sw = stage.clientWidth - 24;
+    var sh = stage.clientHeight - 24;
+    var scale = Math.min(sw / deviceW, sh / deviceH);
+    if (!isFinite(scale) || scale <= 0) scale = 1;
+    wrap.style.width = Math.round(deviceW * scale) + "px";
+    wrap.style.height = Math.round(deviceH * scale) + "px";
+  }
+  window.addEventListener("resize", fit);
+
+  // ---------------- 帧：长轮询 ----------------
+  function applyFrame(blob, seq) {
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () {
+      var old = screen.getAttribute("data-url");
+      if (deviceW !== img.naturalWidth || deviceH !== img.naturalHeight) {
+        deviceW = img.naturalWidth;
+        deviceH = img.naturalHeight;
+        $("res").textContent = deviceW + " × " + deviceH;
+        fit();
+      }
+      screen.src = url;
+      screen.setAttribute("data-url", url);
+      screen.classList.remove("placeholder");
+      splash.classList.add("off");
+      loaded = true;
+      if (old && old.indexOf("blob:") === 0 && old !== url) URL.revokeObjectURL(old);
+      lastSeq = seq;
+      $("frameSeq").textContent = String(seq);
+      var now = performance.now();
+      frameTimes.push(now);
+      while (frameTimes.length > 10) frameTimes.shift();
+      if (frameTimes.length > 1) {
+        var span = (frameTimes[frameTimes.length - 1] - frameTimes[0]) / 1000;
+        if (span > 0) $("fps").textContent = ((frameTimes.length - 1) / span).toFixed(1) + " fps";
+      }
+      setConn("在线", "ok");
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      poll();
+    };
+    img.src = url;
+  }
+
+  function poll() {
+    if (polling) return;
+    polling = true;
+    fetch(API_BASE + "/api/frame?after=" + lastSeq, { cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 204) { polling = false; poll(); return; }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        var seq = parseInt(r.headers.get("X-Frame-Seq") || "0", 10);
+        return r.blob().then(function (blob) {
+          polling = false;
+          applyFrame(blob, seq || (lastSeq + 1));
+          poll();
+        });
+      })
+      .catch(function (e) {
+        polling = false;
+        setConn("离线", "bad");
+        log("取帧失败: " + e.message);
+        setTimeout(poll, 1500);
+      });
+  }
+
+  // 暂停时仍保持当前画面；恢复后从当前 seq 继续
+  $("btnPause").addEventListener("click", function () {
+    paused = !paused;
+    this.classList.toggle("on", paused);
+    this.textContent = paused ? "继续画面" : "暂停画面";
+    if (!paused) poll();
+  });
+  $("btnRefresh").addEventListener("click", function () { poll(); });
+  $("btnReset").addEventListener("click", function () { fit(); });
+  $("btnClear").addEventListener("click", function () { logEl.textContent = ""; });
+
+  // ---------------- 坐标换算 ----------------
+  function toDevice(clientX, clientY) {
+    var rect = screen.getBoundingClientRect();
+    var x = (clientX - rect.left) / rect.width * deviceW;
+    var y = (clientY - rect.top) / rect.height * deviceH;
+    return {
+      x: Math.max(0, Math.min(deviceW - 1, Math.round(x))),
+      y: Math.max(0, Math.min(deviceH - 1, Math.round(y)))
+    };
+  }
+  function markPointer(clientX, clientY, on) {
+    var rect = wrap.getBoundingClientRect();
+    pointer.style.left = (clientX - rect.left) + "px";
+    pointer.style.top = (clientY - rect.top) + "px";
+    pointer.classList.toggle("on", on !== false);
+  }
+  function flashAt(clientX, clientY) {
+    var rect = wrap.getBoundingClientRect();
+    flash.style.setProperty("--fx", ((clientX - rect.left) / rect.width * 100) + "%");
+    flash.style.setProperty("--fy", ((clientY - rect.top) / rect.height * 100) + "%");
+    flash.classList.add("on");
+    setTimeout(function () { flash.classList.remove("on"); }, 90);
+  }
+
+  // ---------------- 动作 ----------------
+  function action(payload, label) {
+    $("lastEvent").textContent = label;
+    busy.classList.add("on");
+    return fetch(API_BASE + "/api/action", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      busy.classList.remove("on");
+      if (!res.ok) {
+        log("操作失败: " + label + " -> " + (res.error || res.detail || "?"));
+        toast("操作失败: " + label);
+      }
+      poll();
+      return res;
+    }).catch(function (e) {
+      busy.classList.remove("on");
+      log("请求失败: " + e.message);
+    });
+  }
+
+  // ---------------- 鼠标手势 ----------------
+  var down = null;
+  var clickTimer = null;
+  var lastClick = 0;
+
+  wrap.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    wrap.setPointerCapture(e.pointerId);
+    var p = toDevice(e.clientX, e.clientY);
+    down = { x: p.x, y: p.y, t: performance.now(), moved: false, timer: null };
+    markPointer(e.clientX, e.clientY);
+    flashAt(e.clientX, e.clientY);
+    down.timer = setTimeout(function () {
+      if (!down || down.moved) return;
+      if (performance.now() - down.t >= 550) {
+        down.moved = true;   // 已按长按处理
+        action({ action: "long", x: down.x, y: down.y },
+               "长按 " + down.x + "," + down.y);
+      }
+    }, 600);
+  });
+
+  wrap.addEventListener("pointermove", function (e) {
+    if (!down) return;
+    var p = toDevice(e.clientX, e.clientY);
+    if (Math.abs(p.x - down.x) > 6 || Math.abs(p.y - down.y) > 6) {
+      down.moved = true;
+      clearTimeout(down.timer);
+      markPointer(e.clientX, e.clientY);
+    }
+  });
+
+  wrap.addEventListener("pointerup", function (e) {
+    if (!down) return;
+    clearTimeout(down.timer);
+    var p = toDevice(e.clientX, e.clientY);
+    var dx = p.x - down.x, dy = p.y - down.y;
+    var moved = down.moved && (Math.abs(dx) > 6 || Math.abs(dy) > 6);
+    if (moved) {
+      var v = parseInt($("selSpeed").value, 10);
+      action({ action: "swipe", x1: down.x, y1: down.y, x2: p.x, y2: p.y, velocity: v },
+             "滑动 " + down.x + "," + down.y + " → " + p.x + "," + p.y);
+    } else if (!down.moved) {
+      var now = performance.now();
+      if (now - lastClick < 320) {
+        clearTimeout(clickTimer);
+        clickTimer = null;
+        lastClick = 0;
+        action({ action: "double", x: down.x, y: down.y },
+               "双击 " + down.x + "," + down.y);
+      } else {
+        lastClick = now;
+        var qx = down.x, qy = down.y;
+        clickTimer = setTimeout(function () {
+          clickTimer = null;
+          action({ action: "tap", x: qx, y: qy }, "点击 " + qx + "," + qy);
+        }, 260);
+      }
+    }
+    markPointer(e.clientX, e.clientY, false);
+    down = null;
+  });
+
+  wrap.addEventListener("pointercancel", function () {
+    if (down) clearTimeout(down.timer);
+    down = null;
+    markPointer(0, 0, false);
+  });
+
+  wrap.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+  // ---------------- 按键 / 手势按钮 ----------------
+  document.querySelectorAll("[data-key]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      action({ action: "key", key: btn.getAttribute("data-key") }, "按键 " + btn.textContent);
+    });
+  });
+
+  document.querySelectorAll("[data-swipe]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var dir = btn.getAttribute("data-swipe");
+      var v = parseInt($("selSpeed").value, 10);
+      var cx = Math.round(deviceW / 2), cy = Math.round(deviceH / 2);
+      var m = 0.32;
+      var x1 = cx, y1 = cy, x2 = cx, y2 = cy;
+      if (dir === "up") { y1 = Math.round(deviceH * (0.5 + m)); y2 = Math.round(deviceH * (0.5 - m)); }
+      if (dir === "down") { y1 = Math.round(deviceH * (0.5 - m)); y2 = Math.round(deviceH * (0.5 + m)); }
+      if (dir === "left") { x1 = Math.round(deviceW * (0.5 + m * 1.6)); x2 = Math.round(deviceW * (0.5 - m * 1.6)); y1 = Math.round(deviceH * 0.55); y2 = y1; }
+      if (dir === "right") { x1 = Math.round(deviceW * (0.5 - m * 1.6)); x2 = Math.round(deviceW * (0.5 + m * 1.6)); y1 = Math.round(deviceH * 0.55); y2 = y1; }
+      action({ action: "swipe", x1: x1, y1: y1, x2: x2, y2: y2, velocity: v },
+             "手势 " + btn.textContent);
+    });
+  });
+
+  // ---------------- 文本输入 ----------------
+  $("txtInput").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    var text = $("txtInput").value;
+    if (!text) return;
+    action({ action: "text", text: text }, "输入 " + text.slice(0, 12));
+    $("txtInput").value = "";
+  });
+
+  // ---------------- 启动 ----------------
+  fit();
+  fetch(API_BASE + "/api/status", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (st) {
+      $("device").textContent = st.serial ? "设备 " + st.serial.slice(0, 8) + "…" : "无设备";
+      $("shotMs").textContent = st.shot_ms ? st.shot_ms + " ms" : "-";
+    })
+    .catch(function () { setConn("离线", "bad"); });
+  poll();
+})();
+</script>
+</body>
+</html>

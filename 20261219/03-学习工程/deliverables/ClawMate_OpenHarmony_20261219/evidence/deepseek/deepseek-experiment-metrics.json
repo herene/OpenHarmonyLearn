@@ -1,0 +1,87 @@
+{
+  "Qwen": {
+    "app_success": true,
+    "actual_persisted": true,
+    "first_response_ms": 1329,
+    "responses_ms": [
+      1329,
+      1404,
+      844,
+      1960,
+      1820,
+      1200,
+      1159,
+      1268
+    ],
+    "response_count": 8,
+    "model_response_sum_ms": 10984,
+    "first_action_ms": 13010,
+    "total_ms": 43253,
+    "timeout_retries": 0,
+    "format_errors": 2,
+    "step_count": 4
+  },
+  "DeepSeek_trial1": {
+    "app_success": false,
+    "actual_persisted": true,
+    "first_response_ms": 444,
+    "responses_ms": [
+      444,
+      1295,
+      520,
+      2585,
+      710,
+      723,
+      509
+    ],
+    "response_count": 7,
+    "model_response_sum_ms": 6786,
+    "first_action_ms": 11638,
+    "total_ms": 46290,
+    "timeout_retries": 0,
+    "format_errors": 0,
+    "step_count": 5
+  },
+  "DeepSeek_trial2": {
+    "app_success": false,
+    "actual_persisted": false,
+    "first_response_ms": 391,
+    "responses_ms": [
+      391,
+      705,
+      813,
+      1021,
+      706,
+      587,
+      597,
+      983
+    ],
+    "response_count": 8,
+    "model_response_sum_ms": 5803,
+    "first_action_ms": 10686,
+    "total_ms": 49599,
+    "timeout_retries": 0,
+    "format_errors": 0,
+    "step_count": 6
+  },
+  "DeepSeek_trial3": {
+    "app_success": true,
+    "actual_persisted": true,
+    "first_response_ms": 521,
+    "responses_ms": [
+      521,
+      1283,
+      631,
+      892,
+      1060,
+      876
+    ],
+    "response_count": 6,
+    "model_response_sum_ms": 5263,
+    "first_action_ms": 11494,
+    "total_ms": 37630,
+    "timeout_retries": 0,
+    "format_errors": 0,
+    "step_count": 4
+  }
+}

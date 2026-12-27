@@ -1,0 +1,268 @@
+{
+  "backend": {
+    "name": "oracle_ground_truth",
+    "is_ground_truth": true,
+    "description": "Uses synthetic scene GT boxes; validates geometry/output only, NOT a model.",
+    "frame_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "box_evaluation": {
+    "per_label": {
+      "fire": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "coord_n": 12,
+        "mean_xy_error_m": 0.213,
+        "max_xy_error_m": 0.233,
+        "median_xy_error_m": 0.2123
+      },
+      "person": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "coord_n": 24,
+        "mean_xy_error_m": 0.0123,
+        "max_xy_error_m": 0.0127,
+        "median_xy_error_m": 0.0123
+      },
+      "smoke": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "coord_n": 0,
+        "mean_xy_error_m": null,
+        "max_xy_error_m": null,
+        "median_xy_error_m": null
+      }
+    },
+    "coord_errors": {
+      "fire": [
+        {
+          "frame": 0,
+          "error_xy_m": 0.213,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 1,
+          "error_xy_m": 0.2144,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 2,
+          "error_xy_m": 0.2171,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 3,
+          "error_xy_m": 0.2075,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 4,
+          "error_xy_m": 0.21,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 5,
+          "error_xy_m": 0.233,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 6,
+          "error_xy_m": 0.2137,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 7,
+          "error_xy_m": 0.2118,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 8,
+          "error_xy_m": 0.2059,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 9,
+          "error_xy_m": 0.2071,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 10,
+          "error_xy_m": 0.2099,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        },
+        {
+          "frame": 11,
+          "error_xy_m": 0.2129,
+          "source": "pointcloud_ground_surface_inside_bbox"
+        }
+      ],
+      "person": [
+        {
+          "frame": 0,
+          "error_xy_m": 0.0127,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 0,
+          "error_xy_m": 0.0116,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 1,
+          "error_xy_m": 0.0125,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 1,
+          "error_xy_m": 0.0121,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 2,
+          "error_xy_m": 0.0124,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 2,
+          "error_xy_m": 0.0122,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 3,
+          "error_xy_m": 0.0126,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 3,
+          "error_xy_m": 0.0121,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 4,
+          "error_xy_m": 0.0124,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 4,
+          "error_xy_m": 0.0121,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 5,
+          "error_xy_m": 0.0125,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 5,
+          "error_xy_m": 0.012,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 6,
+          "error_xy_m": 0.0124,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 6,
+          "error_xy_m": 0.012,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 7,
+          "error_xy_m": 0.0127,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 7,
+          "error_xy_m": 0.012,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 8,
+          "error_xy_m": 0.0125,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 8,
+          "error_xy_m": 0.0117,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 9,
+          "error_xy_m": 0.0125,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 9,
+          "error_xy_m": 0.0121,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 10,
+          "error_xy_m": 0.0124,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 10,
+          "error_xy_m": 0.0121,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 11,
+          "error_xy_m": 0.0126,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        },
+        {
+          "frame": 11,
+          "error_xy_m": 0.0122,
+          "source": "pointcloud_bbox_depth_cluster_centroid"
+        }
+      ],
+      "smoke": []
+    }
+  },
+  "latency": {
+    "samples_ms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_ms": 0.0,
+    "p95_ms": 0.0,
+    "max_ms": 0.0
+  },
+  "detections_total": 48,
+  "ignored_raw_total": 12,
+  "suppressed_raw_total": 0,
+  "event_count": 4
+}

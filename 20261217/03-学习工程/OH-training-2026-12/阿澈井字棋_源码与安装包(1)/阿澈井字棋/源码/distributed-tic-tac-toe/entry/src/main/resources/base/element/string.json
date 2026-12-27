@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "阿澈井字棋"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "两台设备，一局默契。"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "阿澈井字棋"
+    },
+    {
+      "name": "permission_reason",
+      "value": "用于发现附近设备，并与同伴邀请和同步棋局。"
+    }
+  ]
+}

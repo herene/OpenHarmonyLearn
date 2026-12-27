@@ -1,0 +1,45 @@
+{
+  "client_version": "v2.3.0 OH6.1 snapshot-v3 client-ui-v1 port-v1",
+  "server_version": "v2.3 OH6.1 snapshot-v3",
+  "server_bytes": 134448,
+  "server_source_and_native_binaries_unchanged": true,
+  "scope": "Tool Python implementation only; no OH system source, native rebuild or device deployment",
+  "tests_passed": 15,
+  "test_runtime_seconds": 6.633,
+  "port_tests": 7,
+  "two_clients": "Real TCP H.264 and H.265 decoding; simulated HDC and board startup; independent disconnect passed",
+  "gui_check": {
+    "scope": "Linux Tk 8.6 GUI and localhost HEVC; event-blocked fake HDC, no board or Mac Aqua",
+    "button_texts": [
+      "关于",
+      "刷新",
+      "断开",
+      "电源",
+      "主页",
+      "返回",
+      "解锁",
+      "音量+",
+      "音量-"
+    ],
+    "tk_ticks_while_hdc_blocked": 19,
+    "idle_redraws": 0,
+    "resized_canvas": [
+      681,
+      598
+    ],
+    "display_size": [
+      336,
+      598
+    ],
+    "mapped_center": [
+      359,
+      640
+    ],
+    "stable_canvas_item": true,
+    "reconnect": "passed",
+    "cancelled_render_timer": true
+  },
+  "patch_apply_check": "Cumulative against upstream 85890e693fb5b3e4b3ef50a16af688787ca85070; delta against client-ui-v1 archive",
+  "python_syntax": "Python 3.9 grammar passed for 35 files",
+  "board_and_mac_validation": "Two-board HDC and Mac simultaneous streaming pending user retest"
+}

@@ -1,0 +1,69 @@
+ClawMate / RoboPi NPU 调研只读探测记录
+采集时间：2026-12-23 14:24–14:29 Asia/Shanghai
+目标：USB HDC 设备 51010144473658414bb200498127ac00（只操作此设备；未动局域网其他 HDC target）
+工具：C:\Users\63558\AppData\Local\OpenHarmony\Sdk\23\toolchains\hdc.exe
+范围：只读 param/cat/ls/find/df；另运行厂商自带 RKNN demo（只读模型/图片，不写系统）。
+
+[设备]
+param const.product.model = SysLong RoboPi
+param const.product.cpu.abilist = arm64-v8a
+param const.ohos.fullname = OpenHarmony-6.1.0.35
+param const.product.devicetype = default
+uname -a = Linux localhost 6.6.101 #1 SMP PREEMPT_RT Fri Dec 11 16:53:35 CST 2026 aarch64 Toybox
+/proc/device-tree/model = Syslong RK3588 RoboPi V1 Board
+/proc/device-tree/compatible = rockchip,Syslong-RoboPi-VS1.0.0
+CPU = 8 cores (4× ARM part 0xd0b = Cortex-A76, 4× ARM part 0xd05 = Cortex-A55)
+
+[内存/存储]
+MemTotal = 8,023,468 kB (~7.65 GiB)
+MemAvailable（采集时） = 6,648,448 kB (~6.34 GiB)
+/proc/modules 未列出 rknpu 模块（驱动可能内建；不能据此判断无驱动）
+df /data（实际挂载） = 104G total, 17G used, 87G avail
+df / 与 /vendor = / 1.9G total/564M avail；/vendor 240M total/110M avail（只读 vendor 分区需谨慎）
+
+[NPU 硬件/驱动/用户库]
+/sys/bus/platform/devices/fdab0000.npu -> driver RKNPU
+/sys/bus/platform/devices/fdab9000.iommu（相邻 IOMMU）
+/sys/bus/platform/devices/rknpu_dev.8.0.auto
+cat /sys/kernel/debug/rknpu/version = RKNPU driver: v0.9.5
+cat /sys/kernel/debug/rknpu/freq = 1000000000
+/sys/kernel/debug/rknpu/load 存在，输出三核：NPU load: Core0: x%, Core1: x%, Core2: x%,
+/vendor/lib64/librknnrt.so -> librknnrt_v2.4.1b0_ohos_arm64.so（7,821,912 bytes）
+/system/lib64/libhalrknpu.z.so（133,784 bytes）, libshimrknpu.z.so（112,120 bytes）
+/vendor/bin/rknn_yolov5_demo
+/vendor/etc/models/yolov5s-640-640.rknn（8,357,380 bytes）
+/vendor/etc/models/bus.jpg, coco_80_labels_list.txt
+/dri, /mali0 等 GPU 节点存在，与 NPU 路线分开。
+
+[OpenHarmony 运行时差异]
+/lib/ld-musl-aarch64.so.1（musl libc）
+libc.so / libc++_shared.so 位于 /lib64、/system/lib64、/vendor/lib64（不是 glibc 的 ld-linux-aarch64.so.1）
+/sys_prod/robot/out/bin/python3 存在（RoboFrame 环境）；无系统标准 python3/python 在 PATH
+find /vendor /system /data/local/tmp (maxdepth 5) 搜 *rkllm* / llm_demo / *qwen3-vl*：无结果
+/vendor /system libs 仅有 librknnrt/rknn 相关，无 librkllmrt.so
+→ 现有系统只带 RKNN CV/常规模型运行时，未带 RKLLM LLM 运行时或 .rkllm 模型。
+
+[现有板端 CPU 小模型（仅只读观察，未运行/未改）]
+/data/local/tmp/llama_model/
+  Qwen3-0.6B-Q8_0.gguf      610M
+  llama-completion           15M
+  bench.sh                   2.2K（ -ngl 0，threads=2，上下文512，n=96 等样例；证明 llama.cpp CPU 路线）
+  smoke.sh                   380B
+这是另一个板端本地推理基线；ClawMate 主工程默认模型仍是远程 OpenAI 兼容接口（教师 Qwen35-35B），不是板端 NPU/CPU 推理。
+
+[实际运行厂商 RKNN demo（证明 NPU 可用）]
+命令（厂商自带输入，只读）：
+  /vendor/bin/rknn_yolov5_demo /vendor/etc/models/yolov5s-640-640.rknn /vendor/etc/models/bus.jpg
+输出摘要：
+  sdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5
+  rknn_init / rknn_inputs_set / rknn_run / rknn_outputs_get
+  Run success, cost ~21.3 ms
+  loop count = 50, average run 29.512 ms
+  检测结果：person×4、bus×1（置信度与官方样例一致）
+后台并行读取 /sys/kernel/debug/rknpu/load 看到 Core0: 46%, Core1: 0%, Core2: 0%（采集前段为0%，后段升至46%），
+说明确实有 NPU 硬件负载，而不是仅 CPU 回退。完整原始输出见 rknn-yolov5-smoke-with-npu-load.txt。
+
+[结论相关]
+- RK3588 SoC 规格（公开资料）：三核 NPU，6 TOPS，支持 INT4/INT8/INT16/FP16/BF16/TF32。板卡规格 8GB LPDDR4 + 64GB eMMC，官方支持 OpenHarmony 与 Linux。
+- 当前系统 NPU 驱动 v0.9.5；RKLLM 常见部署文档要求 v0.9.8（部分模型最低 0.9.6）。当前系统缺 librkllmrt/llm_demo/.rkllm 与多模态 demo 依赖。
+- 因此：硬件/NPU 驱动栈可跑 RKNN；但“开箱在当前 OH 系统直接跑 RKLLM 大模型”缺关键软件层与最低驱动版本。

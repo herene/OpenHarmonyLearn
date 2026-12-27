@@ -1,0 +1,38 @@
+{
+  "intrinsics": {
+    "fx": 560.0,
+    "fy": 560.0,
+    "cx": 320.0,
+    "cy": 180.0,
+    "width": 640,
+    "height": 360
+  },
+  "pose": {
+    "location": [
+      0.0,
+      -5.599999904632568,
+      1.7999999523162842
+    ],
+    "R_world_from_camera": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.09950388222932816,
+        -0.9950371980667114
+      ],
+      [
+        0.0,
+        0.9950371980667114,
+        0.09950388222932816
+      ]
+    ],
+    "lens_mm": 31.5,
+    "sensor_width": 36.0
+  },
+  "all_frames_same_pose": true,
+  "convention": "Blender camera local +X right, +Y up, -Z forward; R_world_from_camera columns are camera axes in world."
+}

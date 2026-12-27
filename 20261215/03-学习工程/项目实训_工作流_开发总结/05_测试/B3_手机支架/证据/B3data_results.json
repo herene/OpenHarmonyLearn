@@ -1,0 +1,122 @@
+{
+  "taskId": "B3data",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "id": "B3-TC24",
+      "ac": "AC-B3-01",
+      "name": "HTML 源码：单文件、无 http(s) 外链、无外部 script/link/img、无 CDN/three.js、无 fetch/XHR/动态 import",
+      "status": "passed",
+      "detail": "大小 38257 字符；0 http(s) 外链、0 外部 script/link/img、0 CDN/three.js、0 fetch/XHR"
+    },
+    {
+      "id": "B3-TC25",
+      "ac": "AC-B3-02",
+      "name": "页面源码参数常量 W:82/D:96/TILT:17/FRONT_H:14/SLOT:20；手写 WebGL（GLSL 着色器）而无 three.js",
+      "status": "passed",
+      "detail": "源码关键标记={\"PARAMS.W\": true, \"PARAMS.D\": true, \"PARAMS.TILT\": true, \"PARAMS.FRONT_H\": true, \"PARAMS.SLOT\": true, \"getContext(webgl)\": true, \"GLSL aPos/gl_Position\": true, \"no three.js\": true}"
+    },
+    {
+      "id": "B3-TC26",
+      "ac": "AC-B3-02",
+      "name": "make_stand.py 的 PARAMS 与页面一致（82/96/17/14/20），derive 给出 guard=31、槽 [−10,10]、挡边 [−41,−10]/[10,41]",
+      "status": "passed",
+      "detail": "make_stand.PARAMS W=82.0 D=96.0 TILT=17.0 FRONT_H=14.0 SLOT=20.0；derive.guard=31.0、slot_x=[-10.0, 10.0]、left_guard=[-41.0, -10.0]、right_guard=[10.0, 41.0]"
+    },
+    {
+      "id": "B3-TC27",
+      "ac": "AC-B3-03",
+      "name": "make_stand.build_boxes 默认：前挡边分左右两段 x=[−41,−10] 与 [10,41]（槽宽 20 居中、开口），高 14，z∈[0,8]",
+      "status": "passed",
+      "detail": "parts={\"base\": [-41.0, 41.0, 0.0, 6.0, 0.0, 96.0], \"front_left\": [-41.0, -10.0, 0.0, 14.0, 0.0, 8.0], \"front_right\": [10.0, 41.0, 0.0, 14.0, 0.0, 8.0], \"back\": {\"kind\": \"tilted\", \"tiltDeg\": 17.0, \"x\": [-41.0, 41.0], \"v\": [0.0, 100.0], \"w\": [0.0, 8.0]}}"
+    },
+    {
+      "id": "B3-TC28",
+      "ac": "AC-B3-02",
+      "name": "make_stand.build_triangles：48 个三角形，顶点范围 x∈[−41,41]、y∈[0,~104]、z∈[0,~99.65]（量级与 82/96/17/14/20 一致）",
+      "status": "passed",
+      "detail": "三角形数=48；顶点范围 min=[-41.0, 0.0, 0.0] max=[41.0, 103.97, 99.65]"
+    },
+    {
+      "id": "B3-TC29",
+      "ac": "AC-B3-09",
+      "name": "make_stand.PRESETS[\"22_24\"]：TILT=22、SLOT=24，guard=29、槽 x∈[−12,12]，左右挡边 [−41,−12]/[12,41]",
+      "status": "passed",
+      "detail": "PRESETS.22_24：TILT=22.0 SLOT=24.0 → guard=29.0、槽 x∈[-12.0, 12.0]；left_guard=[-41.0, -12.0] right_guard=[12.0, 41.0]"
+    },
+    {
+      "id": "B3-TC30",
+      "ac": "AC-B3-10",
+      "name": "交付的 手机支架.stl 为合法二进制 STL：三角形数>0、长度=84+50N、顶点范围 x∈[−41,41]、y∈[0,~104]、z∈[0,~99.65]，头部注明 not watertight",
+      "status": "passed",
+      "detail": "STL 头部=\"B3 phone stand | W=82 D=96 tilt=17 front=14 slot=20 mm | blo\"；三角形数=48；文件长度=2484（=84+50×48=2484）；顶点范围 min=[-41.0, 0.0, 0.0] max=[41.0, 103.97, 99.65]"
+    },
+    {
+      "id": "B3-TC31",
+      "ac": "AC-B3-10",
+      "name": "STL 三角形法线已归一化且与顶点顺序 (b−a)×(c−a) 同向（逆时针朝外）",
+      "status": "passed",
+      "detail": "48 个三角形中法线与右手法线 (b−a)×(c−a) 不一致/未归一化的个数=0"
+    },
+    {
+      "id": "B3-TC32",
+      "ac": "AC-B3-10",
+      "name": "临时目录运行 make_stand.py --stl --out-dir → 只生成 STL、不生成 PNG；重生成 STL 与交付文件一致",
+      "status": "passed",
+      "detail": "rc=0；生成 手机支架.stl=True；未生成 PNG=True；stdout='已生成 STL：F:\\\\work\\\\OpenHarmony\\\\20261215\\\\项目实训_工作流\\\\05_测试\\\\B3_手机支架\\\\证据\\\\_tmp_stl\\\\手机支架.stl（48 个三角形，2484 字节）\\n  顶点范围：min=[-41.   0.   0.] max=[ 41.   103.97  99.65]'；重生成 STL 与交付文件一致=True（三角形 48 vs 48）"
+    },
+    {
+      "id": "B3-TC33",
+      "ac": "AC-B3-10",
+      "name": "make_stand.py --help 说明 --stl/--render/--preset/--tilt/--slot/--print-params/--out-dir 与 22_24 预设",
+      "status": "passed",
+      "detail": "make_stand.py --help rc=0；缺失参数说明=[]"
+    },
+    {
+      "id": "B3-TC34",
+      "ac": "AC-B3-03",
+      "name": "make_stand.py --print-params 打印\"单侧挡边 = (82 - 20)/2 = 31.0 mm\"、槽 x=[−10,10]、三角形 48、顶点范围",
+      "status": "passed",
+      "detail": "--print-params 输出首 4 行=[\"PARAMS = {'W': 82.0, 'D': 96.0, 'TILT': 17.0, 'FRONT_H': 14.0, 'SLOT': 20.0}\", '单侧挡边 = (W - SLOT)/2 = (82 - 20)/2 = 31.0 mm', '线槽 x 范围 = [-10.0, 10.0]（中心 x = 0）', '左挡边 x 范围 = [-41.0, -10.0]；右挡边 x 范围 = [10.0, 41.0]']"
+    },
+    {
+      "id": "B3-TC35",
+      "ac": "AC-B3-11",
+      "name": "支架渲染图.png 存在、尺寸 ≥600×400、非纯色/非空白（像素标准差 >8、唯一颜色 >500、均值 10–245）",
+      "status": "passed",
+      "detail": "尺寸=1200×900（要求 ≥600×400）；像素标准差=32.8（要求 >8）；均值=48.0；唯一颜色数=3321"
+    },
+    {
+      "id": "B3-TC36",
+      "ac": "AC-B3-11",
+      "name": "渲染图内容判定：存在明显亮于背景的主体像素（5%–75%）与地面网格明暗变化（不是纯色/渐变图）",
+      "status": "passed",
+      "detail": "背景亮度中位数=41.3；较亮（疑似支架主体+高光）像素占比=8.1%；左下地面区域亮度标准差=4.7（>3 说明有网格/明暗变化）"
+    },
+    {
+      "id": "B3-TC37",
+      "ac": "AC-B3-11",
+      "name": "临时目录运行 make_stand.py --render → 只生成 PNG（不生成 STL）；重渲染结果与交付 PNG 像素一致（脚本可复跑）",
+      "status": "passed",
+      "detail": "rc=0 用时 3.6s；生成 支架渲染图.png=True；未生成 STL=True；stdout='已生成渲染图：F:\\\\work\\\\OpenHarmony\\\\20261215\\\\项目实训_工作流\\\\05_测试\\\\B3_手机支架\\\\证据\\\\_tmp_render\\\\支架渲染图.png（1200×900，三角形 48，均值 46.5，标准差 29.4）'；重渲染图与交付 PNG 像素平均差=0.0000（<0.5 即一致）"
+    },
+    {
+      "id": "B3-TC38",
+      "ac": "AC-B3-02",
+      "name": "README 含\"未进行实体打印或承重测试\"声明、22°/24mm 与单侧 29 说明、STL/渲染生成命令、STL 非水密说明、\"未在真实浏览器验证\"声明",
+      "status": "passed",
+      "detail": "声明\"未进行实体打印或承重测试\"=True；22°/24mm 与单侧 29=True；STL/渲染命令=True；STL 水密性说明=True；未在真实浏览器验证声明=True"
+    },
+    {
+      "id": "B3-TC39",
+      "ac": "AC-B3-02",
+      "name": "页面 PARAMS 与 make_stand.PARAMS 辅助参数一致（BASE_T/FRONT_T/BACK_T/BACK_H），两处几何均为 48 三角形",
+      "status": "passed",
+      "detail": "页面常量 BASE_T=6/FRONT_T=8/BACK_T=8/BACK_H=100 存在=True；make_stand 同名参数一致=True；两处均为 48 三角形=True"
+    }
+  ],
+  "generatedAt": "2026-12-15T16:09:58"
+}

@@ -1,0 +1,5 @@
+task,input_tokens,prefill_ms,prefill_tps,runs,decode_ms,decode_tps,compute_ms,decode_min,decode_max
+extract-short,38.0,1802.17,21.09,5.0,492.18,10.16,2274.72,10.1,10.58
+extract-long,141.0,6248.14,22.57,95.0,10429.69,9.11,16677.83,9.02,10.04
+translate,32.0,1484.24,21.56,18.0,1728.85,10.41,3204.42,10.41,11.12
+generate,42.0,1967.75,21.34,94.0,9353.77,10.05,11299.62,9.96,10.07

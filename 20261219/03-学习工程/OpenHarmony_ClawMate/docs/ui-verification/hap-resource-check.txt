@@ -1,0 +1,25 @@
+hap_path=F:\work\OpenHarmony\20261219\OpenHarmony_ClawMate-ui\entry\build\default\outputs\default\entry-default-signed.hap
+hap_size=1027167
+hap_sha256=edc7fbac85f4a8e27fd01c5753989e0c765316752547eaddf41b5d4a5b492223
+resources/base/media/Icon.png bytes=196624 sha256=d3cd91cfae19e402f990613fc0e9591df26b3ea3109710a5dde2966723f9e60c
+resources/base/media/startIcon.png bytes=20561 sha256=b426e2259cd1948e46c6b030a8df5ffe6bac18f6dedfdb42f95ddc16f31d638e
+resources/base/media/ic_file.png bytes=2088 sha256=d3aa9b3f891cf97556ab41cbbfabfa0019a4ba7cbea47e3c975dd04d7690e0b0
+resources/base/media/ic_image.png bytes=4217 sha256=6d2251e541ea1681a58d5ffa0d068b6c5d547983feafcbbd456d6f76952cfcc6
+resources/base/media/ic_log.png bytes=4136 sha256=b0544972e00b80be0d6412d6e18e0507de51c64e34707a6f6a279414913f9afa
+resources/base/media/ic_log_white.png bytes=3968 sha256=19ac147c3f52fccf3ea37cb6300818b1fec9188b57f88b97b8abfd4886cf42f9
+resources/base/media/ic_tab_chat_off.png bytes=4870 sha256=8a128867aff7516e976c0048d080ba4652b6df33771cacddb8e68a77887247a1
+resources/base/media/ic_tab_chat_on.png bytes=4420 sha256=bfe3e6db44ae595d402f96bc7e3012c715ee35c6e8610c701753f0bdf48fcb77
+resources/base/media/ic_tab_note_off.png bytes=2858 sha256=48e59bdf3a985b7044c2fe36edbd80bd09dcd3d25f91ffaa69b425ea400c78a7
+resources/base/media/ic_tab_note_on.png bytes=2606 sha256=62696252733864baf14756a422d0723b4d467cbd41be3636e9ee33884f3658d0
+resources/base/media/ic_tab_set_off.png bytes=2192 sha256=e2220be89f80c3f05b5a0ea98cc09648c71b8bff3202ab35414acb3ad25e34f0
+resources/base/media/ic_tab_set_on.png bytes=2194 sha256=9f68300d0587e431b17ef8fd5ad69c0fbebef25e316b65c83f95b1d0ad792801
+abc_entry=ets/modules.abc bytes=418264
+abc_string_present[把资料交给 ClawMate]=True
+abc_string_present[试试这样说]=True
+abc_string_present[此模型支持图片]=True
+abc_string_present[有任务正在后台运行]=True
+abc_string_present[运行日志]=True
+abc_string_present[智能设备助手]=True
+abc_string_present[连接模型服务、本机设备与电脑端 DSH]=True
+abc_string_present[本地笔记]=True
+abc_string_present[收起日志]=True

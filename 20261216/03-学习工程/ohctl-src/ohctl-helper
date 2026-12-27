@@ -1,0 +1,437 @@
+#!/usr/bin/env python3
+"""Restricted privileged backend for ohctl (student classroom lab).
+
+Installed root-owned as /usr/local/sbin/ohctl-helper and invoked through a
+specific NOPASSWD sudoers rule.  It only accepts a small JSON action protocol
+on stdin and refuses to touch bridges that were not created for the invoking
+student by ohctl itself.
+"""
+
+from __future__ import annotations
+
+import fcntl
+import ipaddress
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+RUNTIME = Path("/run/ohctl")
+OWNER_DIR = RUNTIME / "bridges"
+IP = "/usr/sbin/ip"
+DNSMASQ = "/usr/sbin/dnsmasq"
+BRIDGE_RE = re.compile(r"^br-[A-Za-z0-9][A-Za-z0-9_.-]{0,11}$")
+IFNAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,14}$")
+MAC_RE = re.compile(r"^[0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){5}$")
+STUDENT_RE = re.compile(r"^stu0([1-8])$")
+
+
+class Fail(Exception):
+    pass
+
+
+def out_json(payload: dict) -> None:
+    print(json.dumps(payload, ensure_ascii=False), flush=True)
+
+
+def die(message: str) -> None:
+    raise Fail(message)
+
+
+def run(args: list[str], *, check: bool = True) -> subprocess.CompletedProcess:
+    proc = subprocess.run(args, capture_output=True, text=True)
+    if check and proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or "").strip()
+        die(f"命令失败：{' '.join(args)}\n{detail}")
+    return proc
+
+
+def bridge_path(bridge: str) -> Path:
+    return Path("/sys/class/net") / bridge
+
+
+def link_path(name: str) -> Path:
+    return Path("/sys/class/net") / name
+
+
+def is_bridge(name: str) -> bool:
+    return (bridge_path(name) / "bridge").is_dir()
+
+
+def bridge_members(bridge: str) -> list[str]:
+    root = bridge_path(bridge) / "brif"
+    if not root.is_dir():
+        return []
+    return sorted(entry.name for entry in root.iterdir())
+
+
+def bridge_addresses(bridge: str) -> list[str]:
+    data = json.loads(run([IP, "-j", "-4", "addr", "show", "dev", bridge]).stdout or "[]")
+    result = []
+    for iface in data:
+        for addr in iface.get("addr_info", []):
+            if addr.get("family") == "inet":
+                result.append(f"{addr.get('local')}/{addr.get('prefixlen')}")
+    return result
+
+
+def link_owner(name: str) -> str | None:
+    if not link_path(name).exists():
+        return None
+    proc = run([IP, "-d", "-o", "link", "show", "dev", name], check=False)
+    if proc.returncode != 0:
+        return None
+    match = re.search(r"\buser\s+(\S+)", proc.stdout or "")
+    return match.group(1) if match else None
+
+
+def link_master(name: str) -> str | None:
+    master = link_path(name) / "master"
+    if not master.exists():
+        return None
+    return master.resolve().name
+
+
+def owner_file(bridge: str) -> Path:
+    return OWNER_DIR / f"{bridge}.json"
+
+
+def read_owner(bridge: str) -> dict | None:
+    path = owner_file(bridge)
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def write_owner(bridge: str, owner: str, cidr: str) -> None:
+    OWNER_DIR.mkdir(parents=True, exist_ok=True, mode=0o755)
+    os.chmod(OWNER_DIR, 0o755)
+    path = owner_file(bridge)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"bridge": bridge, "owner": owner, "cidr": cidr,
+                               "helper": 1}, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+    os.chmod(path, 0o644)
+
+
+def pidfile(bridge: str) -> Path:
+    return Path("/run", f"{bridge}-dnsmasq.pid")
+
+
+def leasefile(bridge: str) -> Path:
+    return Path("/run", f"{bridge}.leases")
+
+
+def hostsfile(bridge: str) -> Path:
+    return RUNTIME / f"{bridge}.hosts"
+
+
+def pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def dnsmasq_pid(bridge: str) -> int | None:
+    try:
+        pid = int(pidfile(bridge).read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return None
+    return pid if pid_alive(pid) else None
+
+
+def dnsmasq_command(bridge: str, cidr: str) -> list[str]:
+    network = ipaddress.IPv4Network(cidr, strict=False)
+    first = ipaddress.IPv4Address(str(network.network_address)) + 10
+    last = ipaddress.IPv4Address(str(network.network_address)) + 99
+    return [
+        DNSMASQ,
+        "--conf-file=/dev/null",
+        "--port=0",
+        "--bind-interfaces",
+        f"--interface={bridge}",
+        f"--pid-file={pidfile(bridge)}",
+        f"--dhcp-leasefile={leasefile(bridge)}",
+        f"--dhcp-range={first},{last},12h",
+        f"--dhcp-hostsfile={hostsfile(bridge)}",
+    ]
+
+
+def require_root_and_caller() -> str:
+    if os.geteuid() != 0:
+        die("helper 必须以 root 运行")
+    caller = os.environ.get("SUDO_USER") or ""
+    if not STUDENT_RE.match(caller):
+        die("helper 只能由课堂学生账号通过 sudo 调用")
+    return caller
+
+
+def require_bridge(bridge: str, caller: str, cidr: str | None = None) -> dict:
+    if not BRIDGE_RE.match(bridge):
+        die(f"非法网桥名：{bridge}")
+    info = read_owner(bridge)
+    if not info:
+        die(f"网桥 {bridge} 不由 ohctl 管理")
+    if info.get("owner") != caller:
+        die(f"网桥 {bridge} 属于账号 {info.get('owner')}，不允许操作")
+    if not is_bridge(bridge):
+        die(f"网桥不存在：{bridge}")
+    if cidr is not None and info.get("cidr") != cidr:
+        die(f"网桥 {bridge} 的网段与记录不一致")
+    return info
+
+
+def net_create(bridge: str, cidr: str, caller: str) -> dict:
+    if not BRIDGE_RE.match(bridge):
+        die(f"非法网桥名：{bridge}")
+    iface = ipaddress.IPv4Interface(cidr)
+    if iface.network.prefixlen != 24:
+        die("当前只支持 /24 网段")
+    if iface.ip != iface.network.network_address + 1:
+        die("网桥地址必须是网段的第一个主机地址，例如 10.x.y.1/24")
+
+    info = read_owner(bridge)
+    if is_bridge(bridge):
+        if not info:
+            die(f"网桥 {bridge} 已存在但不是 ohctl 创建的，拒绝接管")
+        if info.get("owner") != caller:
+            die(f"网桥 {bridge} 属于账号 {info.get('owner')}")
+        if info.get("cidr") != str(iface):
+            die(f"网桥 {bridge} 已存在，网段为 {info.get('cidr')}，与请求的 {iface} 不一致")
+        if str(iface) not in bridge_addresses(bridge):
+            die(f"网桥 {bridge} 的地址配置与记录不一致")
+        return {"bridge": bridge, "cidr": info["cidr"], "reused": True}
+
+    if info:
+        die(f"网桥 {bridge} 存在旧的 ohctl 记录但设备不存在，请先清理")
+
+    network = iface.network
+    addresses = json.loads(run([IP, "-j", "-4", "addr"]).stdout or "[]")
+    for iface_data in addresses:
+        for addr in iface_data.get("addr_info", []):
+            if addr.get("family") != "inet":
+                continue
+            local = ipaddress.ip_interface(f"{addr.get('local')}/{addr.get('prefixlen')}")
+            if local.network.overlaps(network):
+                die(f"网段 {network} 与现有网卡 {iface_data.get('ifname')} 的 {local.network} 重叠")
+
+    created = False
+    try:
+        run([IP, "link", "add", "name", bridge, "type", "bridge"])
+        created = True
+        run([IP, "addr", "add", str(iface), "dev", bridge])
+        run([IP, "link", "set", "dev", bridge, "up"])
+        write_owner(bridge, caller, str(iface))
+    except Exception:
+        if created:
+            run([IP, "link", "del", "dev", bridge], check=False)
+        raise
+    return {"bridge": bridge, "cidr": str(iface), "reused": False, "owner": caller}
+
+
+def net_delete(bridge: str, caller: str) -> dict:
+    require_bridge(bridge, caller)
+    members = bridge_members(bridge)
+    if members:
+        die(f"网桥仍有挂载端口，先停止虚拟机并删除 TAP：{', '.join(members)}")
+    if dnsmasq_pid(bridge) is not None:
+        die("DHCP 仍在运行，先执行 dhcp stop")
+    run([IP, "link", "del", "dev", bridge])
+    for path in (owner_file(bridge), hostsfile(bridge), leasefile(bridge), pidfile(bridge)):
+        try:
+            path.unlink()
+        except FileNotFoundError:
+            pass
+    return {"bridge": bridge, "deleted": True}
+
+
+def dhcp_start(bridge: str, cidr: str, caller: str) -> dict:
+    require_bridge(bridge, caller, cidr)
+    pid = dnsmasq_pid(bridge)
+    if pid is not None:
+        return {"bridge": bridge, "pid": pid, "reused": True}
+    hosts = hostsfile(bridge)
+    RUNTIME.mkdir(parents=True, exist_ok=True, mode=0o755)
+    hosts.touch(exist_ok=True)
+    os.chmod(hosts, 0o644)
+    cmd = dnsmasq_command(bridge, cidr)
+    run(cmd)
+    for _ in range(30):
+        pid = dnsmasq_pid(bridge)
+        if pid is not None:
+            return {"bridge": bridge, "pid": pid, "reused": False}
+        time.sleep(0.1)
+    die("dnsmasq 启动后没有生成存活 PID")
+
+
+def dhcp_stop(bridge: str, caller: str) -> dict:
+    require_bridge(bridge, caller)
+    members = bridge_members(bridge)
+    if members:
+        die(f"网桥仍有挂载端口，先停止虚拟机并删除 TAP：{', '.join(members)}")
+    pid = dnsmasq_pid(bridge)
+    if pid is None:
+        return {"bridge": bridge, "stopped": True, "already_stopped": True}
+    try:
+        os.kill(pid, signal.SIGTERM)
+    except ProcessLookupError:
+        pass
+    for _ in range(50):
+        if not pid_alive(pid):
+            break
+        time.sleep(0.1)
+    else:
+        os.kill(pid, signal.SIGKILL)
+    try:
+        pidfile(bridge).unlink()
+    except FileNotFoundError:
+        pass
+    return {"bridge": bridge, "stopped": True}
+
+
+def dhcp_reserve(bridge: str, mac: str, ip: str, caller: str) -> dict:
+    info = require_bridge(bridge, caller)
+    if not MAC_RE.match(mac):
+        die(f"非法 MAC：{mac}")
+    mac = mac.lower()
+    address = ipaddress.IPv4Address(ip)
+    network = ipaddress.IPv4Network(info["cidr"], strict=False)
+    if address not in network or address == network.network_address or address == network.broadcast_address:
+        die(f"{ip} 不在网桥网段 {network} 内")
+    if dnsmasq_pid(bridge) is None:
+        die("DHCP 尚未运行，先执行 dhcp start")
+    path = hostsfile(bridge)
+    lines: list[str] = []
+    entries: list[tuple[str, str]] = []
+    if path.is_file():
+        for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = raw.strip()
+            if not line:
+                continue
+            fields = [part.strip() for part in line.split(",")]
+            if len(fields) < 2:
+                die(f"DHCP host 文件格式异常：{line}")
+            entries.append((fields[0].lower(), fields[1]))
+            lines.append(line)
+    for existing_mac, existing_ip in entries:
+        if existing_mac == mac:
+            if existing_ip == ip:
+                return {"bridge": bridge, "mac": mac, "ip": ip, "reused": True}
+            die(f"MAC {mac} 已有其他预留：{existing_ip}")
+        if existing_ip == ip:
+            die(f"IP {ip} 已预留给 {existing_mac}")
+    lines.append(f"{mac},{ip}")
+    RUNTIME.mkdir(parents=True, exist_ok=True, mode=0o755)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+    os.chmod(path, 0o644)
+    pid = dnsmasq_pid(bridge)
+    if pid is not None:
+        os.kill(pid, signal.SIGHUP)
+    return {"bridge": bridge, "mac": mac, "ip": ip, "reused": False}
+
+
+def tap_create(bridge: str, tap: str, caller: str) -> dict:
+    require_bridge(bridge, caller)
+    if not IFNAME_RE.match(tap):
+        die(f"非法 TAP 名：{tap}")
+    if link_path(tap).exists():
+        owner = link_owner(tap)
+        if owner != caller:
+            die(f"TAP {tap} 已存在且属于 {owner or '其他账号'}")
+        return {"bridge": bridge, "tap": tap, "reused": True}
+    run([IP, "tuntap", "add", "dev", tap, "mode", "tap", "user", caller])
+    return {"bridge": bridge, "tap": tap, "reused": False}
+
+
+def tap_attach(bridge: str, tap: str, caller: str) -> dict:
+    require_bridge(bridge, caller)
+    if not IFNAME_RE.match(tap):
+        die(f"非法 TAP 名：{tap}")
+    if not link_path(tap).exists():
+        die(f"TAP 不存在：{tap}")
+    owner = link_owner(tap)
+    if owner != caller:
+        die(f"TAP {tap} 不属于 {caller}")
+    master = link_master(tap)
+    if master not in (None, bridge):
+        die(f"TAP {tap} 已挂在其他网桥 {master}")
+    run([IP, "link", "set", "dev", tap, "master", bridge])
+    run([IP, "link", "set", "dev", tap, "up"])
+    return {"bridge": bridge, "tap": tap, "reused": master == bridge}
+
+
+def tap_delete(bridge: str, tap: str, caller: str) -> dict:
+    require_bridge(bridge, caller)
+    if not IFNAME_RE.match(tap):
+        die(f"非法 TAP 名：{tap}")
+    if not link_path(tap).exists():
+        return {"bridge": bridge, "tap": tap, "deleted": True, "already_missing": True}
+    owner = link_owner(tap)
+    if owner != caller:
+        die(f"TAP {tap} 不属于 {caller}")
+    master = link_master(tap)
+    if master not in (None, bridge):
+        die(f"TAP {tap} 挂在其他网桥 {master}")
+    run([IP, "link", "del", "dev", tap])
+    return {"bridge": bridge, "tap": tap, "deleted": True}
+
+
+ACTIONS = {
+    "net_create": lambda d, caller: net_create(d["bridge"], d["cidr"], caller),
+    "net_delete": lambda d, caller: net_delete(d["bridge"], caller),
+    "dhcp_start": lambda d, caller: dhcp_start(d["bridge"], d["cidr"], caller),
+    "dhcp_stop": lambda d, caller: dhcp_stop(d["bridge"], caller),
+    "dhcp_reserve": lambda d, caller: dhcp_reserve(d["bridge"], d["mac"], d["ip"], caller),
+    "tap_create": lambda d, caller: tap_create(d["bridge"], d["tap"], caller),
+    "tap_attach": lambda d, caller: tap_attach(d["bridge"], d["tap"], caller),
+    "tap_delete": lambda d, caller: tap_delete(d["bridge"], d["tap"], caller),
+}
+
+
+def main() -> int:
+    try:
+        caller = require_root_and_caller()
+        RUNTIME.mkdir(parents=True, exist_ok=True, mode=0o755)
+        os.chmod(RUNTIME, 0o755)
+        OWNER_DIR.mkdir(parents=True, exist_ok=True, mode=0o755)
+        os.chmod(OWNER_DIR, 0o755)
+        fd = os.open(RUNTIME / "ohctl.lock", os.O_CREAT | os.O_RDWR, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            payload = json.loads(sys.stdin.read() or "{}")
+            action = payload.get("action")
+            if action not in ACTIONS:
+                die(f"不支持的操作：{action}")
+            data = ACTIONS[action](payload, caller)
+            out_json({"ok": True, "data": data})
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
+        return 0
+    except Fail as exc:
+        out_json({"ok": False, "error": str(exc)})
+        return 1
+    except (json.JSONDecodeError, KeyError, OSError, subprocess.SubprocessError) as exc:
+        out_json({"ok": False, "error": f"{type(exc).__name__}: {exc}"})
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

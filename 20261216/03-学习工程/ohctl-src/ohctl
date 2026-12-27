@@ -1,0 +1,1122 @@
+#!/usr/bin/env python3
+"""ohctl: small, idempotent CLI for the classroom OpenHarmony VM lab.
+
+The user-facing command runs as the student account.  Network operations that
+need root are delegated to a small, installed helper through sudo; the helper
+is intentionally not this script.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import datetime as _dt
+import fcntl
+import ipaddress
+import json
+import os
+import pwd
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+
+REPO = Path(__file__).resolve().parent
+STATE_DIR = Path(os.environ.get("OHCTL_STATE_DIR", REPO / ".cache" / "ohctl")).expanduser()
+STATE_FILE = STATE_DIR / "state.json"
+STATE_LOCK = STATE_DIR / "state.lock"
+QEMU_STATE_DIR = Path(os.environ.get("QEMU_STATE_DIR", REPO / ".cache" / "qemu")).expanduser()
+IMAGE_DIR = Path(os.environ.get("OHOS_IMG", REPO / "images")).expanduser()
+RUNTIME_DIR = Path("/run/ohctl")
+BRIDGE_OWNER_DIR = RUNTIME_DIR / "bridges"
+HELPER = Path("/usr/local/sbin/ohctl-helper")
+
+BRIDGE_RE = re.compile(r"^br-[A-Za-z0-9][A-Za-z0-9_.-]{0,11}$")
+IFNAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,14}$")
+VMNAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$")
+MAC_RE = re.compile(r"^[0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){5}$")
+STUDENT_RE = re.compile(r"^stu0([1-8])$")
+
+DISK_NAMES = ("updater", "system", "vendor", "sys_prod", "chip_prod", "userdata")
+VNC_BASE = 5900
+SERIAL_BASE = 7000
+
+
+class OhctlError(Exception):
+    pass
+
+
+def now_iso() -> str:
+    return _dt.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def user_name() -> str:
+    return pwd.getpwuid(os.getuid()).pw_name
+
+
+def student_number(user: str) -> int:
+    match = STUDENT_RE.match(user)
+    if not match:
+        raise OhctlError("ohctl 只能由课堂学生账号（stu01..stu08）运行")
+    return int(match.group(1))
+
+
+def check_not_root() -> None:
+    if os.geteuid() == 0:
+        raise OhctlError("请用普通学生账号运行 ohctl；不要用 sudo 启动它")
+
+
+def validate_bridge(name: str) -> str:
+    if not BRIDGE_RE.match(name):
+        raise OhctlError(f"无效网桥名：{name!r}（需以 br- 开头，总长不超过 15）")
+    return name
+
+
+def validate_ifname(name: str) -> str:
+    if not IFNAME_RE.match(name):
+        raise OhctlError(f"无效网卡名：{name!r}（总长不超过 15）")
+    return name
+
+
+def validate_vmname(name: str) -> str:
+    if not VMNAME_RE.match(name):
+        raise OhctlError(f"无效 VM 名：{name!r}")
+    return name
+
+
+def validate_mac(mac: str) -> str:
+    if not MAC_RE.match(mac):
+        raise OhctlError(f"无效 MAC：{mac!r}")
+    return mac.lower()
+
+
+def validate_cidr(value: str) -> ipaddress.IPv4Interface:
+    try:
+        iface = ipaddress.IPv4Interface(value)
+    except ValueError as exc:
+        raise OhctlError(f"无效 CIDR：{value!r}（{exc}）") from exc
+    if iface.network.prefixlen != 24:
+        raise OhctlError("课堂 ohctl 当前只支持 /24 网段")
+    if iface.ip != iface.network.network_address + 1:
+        raise OhctlError("网桥地址需使用网段第一个主机地址，例如 10.x.y.1/24")
+    if iface.ip in (iface.network.network_address, iface.network.broadcast_address):
+        raise OhctlError("CIDR 地址不是可用的主机地址")
+    return iface
+
+
+def validate_ipv4_in_network(value: str, bridge_cidr: str) -> str:
+    try:
+        ip = ipaddress.IPv4Address(value)
+    except ValueError as exc:
+        raise OhctlError(f"无效 IPv4：{value!r}") from exc
+    network = ipaddress.IPv4Network(bridge_cidr, strict=False)
+    if ip not in network:
+        raise OhctlError(f"{ip} 不在网桥网段 {network} 内")
+    if ip == network.network_address or ip == network.broadcast_address:
+        raise OhctlError(f"{ip} 是网络或广播地址")
+    return str(ip)
+
+
+def run_command(args: list[str], *, check: bool = True, timeout: float | None = None,
+                text: bool = True) -> subprocess.CompletedProcess:
+    try:
+        proc = subprocess.run(args, capture_output=True, text=text, timeout=timeout)
+    except FileNotFoundError as exc:
+        raise OhctlError(f"找不到命令：{args[0]}") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise OhctlError(f"命令超时：{' '.join(args)}") from exc
+    if check and proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or "").strip()
+        raise OhctlError(f"命令失败：{' '.join(args)}\n{detail}")
+    return proc
+
+
+def ip_bin() -> str:
+    return shutil.which("ip") or "/usr/sbin/ip"
+
+
+def ip_json(*args: str):
+    proc = run_command([ip_bin(), "-j", *args])
+    try:
+        return json.loads(proc.stdout or "[]")
+    except json.JSONDecodeError as exc:
+        raise OhctlError(f"解析 ip -j 输出失败：{exc}") from exc
+
+
+def link_exists(name: str) -> bool:
+    return Path("/sys/class/net", name).exists()
+
+
+def is_bridge(name: str) -> bool:
+    return Path("/sys/class/net", name, "bridge").is_dir()
+
+
+def bridge_members(bridge: str) -> list[str]:
+    root = Path("/sys/class/net", bridge, "brif")
+    if not root.is_dir():
+        return []
+    return sorted(entry.name for entry in root.iterdir())
+
+
+def link_owner(name: str) -> str | None:
+    if not link_exists(name):
+        return None
+    proc = run_command([ip_bin(), "-d", "-o", "link", "show", "dev", name], check=False)
+    if proc.returncode != 0:
+        return None
+    match = re.search(r"\buser\s+(\S+)", proc.stdout or "")
+    return match.group(1) if match else None
+
+
+def link_master(name: str) -> str | None:
+    master = Path("/sys/class/net", name, "master")
+    if not master.exists():
+        return None
+    try:
+        return master.resolve().name
+    except OSError:
+        return None
+
+
+def bridge_addresses(bridge: str) -> list[str]:
+    if not is_bridge(bridge):
+        return []
+    result: list[str] = []
+    for item in ip_json("-4", "addr", "show", "dev", bridge):
+        for addr in item.get("addr_info", []):
+            if addr.get("family") == "inet":
+                result.append(f"{addr.get('local')}/{addr.get('prefixlen')}")
+    return result
+
+
+def owner_file(bridge: str) -> Path:
+    return BRIDGE_OWNER_DIR / f"{bridge}.json"
+
+
+def read_bridge_owner(bridge: str) -> dict | None:
+    path = owner_file(bridge)
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def bridge_cidr(bridge: str) -> str | None:
+    info = read_bridge_owner(bridge)
+    if info and info.get("cidr"):
+        return str(info["cidr"])
+    addresses = bridge_addresses(bridge)
+    return addresses[0] if addresses else None
+
+
+def dhcp_pidfile(bridge: str) -> Path:
+    return Path("/run", f"{bridge}-dnsmasq.pid")
+
+
+def dhcp_leasefile(bridge: str) -> Path:
+    return Path("/run", f"{bridge}.leases")
+
+
+def dhcp_hostsfile(bridge: str) -> Path:
+    return RUNTIME_DIR / f"{bridge}.hosts"
+
+
+def pid_alive(pid: int | None) -> bool:
+    if not pid:
+        return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def dhcp_pid(bridge: str) -> int | None:
+    path = dhcp_pidfile(bridge)
+    try:
+        pid = int(path.read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return None
+    return pid if pid_alive(pid) else None
+
+
+def read_leases(bridge: str) -> list[dict]:
+    leases: list[dict] = []
+    path = dhcp_leasefile(bridge)
+    if not path.is_file():
+        return leases
+    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        parts = raw.split()
+        if len(parts) < 3:
+            continue
+        leases.append({"expires": parts[0], "mac": parts[1].lower(), "ip": parts[2],
+                       "hostname": parts[3] if len(parts) > 3 else ""})
+    return leases
+
+
+def lease_ip(bridge: str, mac: str) -> str | None:
+    for lease in read_leases(bridge):
+        if lease["mac"] == mac.lower():
+            return lease["ip"]
+    return None
+
+
+def read_reservations(bridge: str) -> dict[str, str]:
+    result: dict[str, str] = {}
+    path = dhcp_hostsfile(bridge)
+    if not path.is_file():
+        return result
+    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        fields = [part.strip() for part in line.split(",")]
+        if len(fields) < 2:
+            continue
+        result[fields[0].lower()] = fields[1]
+    return result
+
+
+def reserved_ip(bridge: str, mac: str) -> str | None:
+    return read_reservations(bridge).get(mac.lower())
+
+
+def default_state() -> dict:
+    return {"version": 1, "vms": []}
+
+
+def load_state() -> dict:
+    if not STATE_FILE.is_file():
+        return default_state()
+    try:
+        state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise OhctlError(f"无法读取状态文件 {STATE_FILE}：{exc}") from exc
+    if not isinstance(state, dict) or not isinstance(state.get("vms"), list):
+        raise OhctlError(f"状态文件格式异常：{STATE_FILE}")
+    return state
+
+
+def save_state(state: dict) -> None:
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".state-", suffix=".json", dir=STATE_DIR)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(state, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(tmp_name, 0o600)
+        os.replace(tmp_name, STATE_FILE)
+    finally:
+        with contextlib.suppress(FileNotFoundError):
+            os.unlink(tmp_name)
+
+
+@contextlib.contextmanager
+def state_lock():
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    fd = os.open(STATE_LOCK, os.O_CREAT | os.O_RDWR, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
+
+
+def vm_record(state: dict, name: str, bridge: str | None = None) -> dict | None:
+    for vm in state["vms"]:
+        if vm.get("name") == name and (bridge is None or vm.get("bridge") == bridge):
+            return vm
+    return None
+
+
+def vm_mac(vm: dict) -> str:
+    if vm.get("mac"):
+        return vm["mac"]
+    raise OhctlError("VM 记录中没有 MAC")
+
+
+def process_is_vm(pid: int | None, vm: dict) -> bool:
+    if not pid_alive(pid):
+        return False
+    if not pid:
+        return False
+    cmdline = Path("/proc", str(pid), "cmdline")
+    if cmdline.is_file():
+        try:
+            raw = cmdline.read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
+        except OSError:
+            raw = ""
+        if raw and f"ohctl-{vm.get('name')}" not in raw:
+            return False
+    return True
+
+
+def vm_running_pid(vm: dict) -> int | None:
+    pid = vm.get("pid")
+    if isinstance(pid, int) and process_is_vm(pid, vm):
+        return pid
+    return None
+
+
+def vm_view(vm: dict) -> dict:
+    bridge = vm.get("bridge", "")
+    mac = vm.get("mac", "")
+    pid = vm_running_pid(vm)
+    reserved = reserved_ip(bridge, mac) if bridge and mac else None
+    lease = lease_ip(bridge, mac) if bridge and mac else None
+    return {
+        "name": vm.get("name"),
+        "id": vm.get("id"),
+        "bridge": bridge,
+        "mac": mac,
+        "tap": vm.get("tap"),
+        "ip": lease or reserved,
+        "reserved_ip": reserved,
+        "lease_ip": lease,
+        "running": pid is not None,
+        "pid": pid,
+        "vnc_port": VNC_BASE + int(vm.get("id", 0)) if vm.get("id") else None,
+        "serial_port": SERIAL_BASE + int(vm.get("id", 0)) if vm.get("id") else None,
+    }
+
+
+def helper_path() -> Path:
+    required = HELPER
+    if not required.is_file():
+        raise OhctlError(
+            "未安装受限特权 helper。请先执行：sudo bash scripts/install-ohctl-helper.sh"
+        )
+    stat = required.stat()
+    if stat.st_uid != 0 or (stat.st_mode & 0o022):
+        raise OhctlError(f"{required} 权限不安全：必须为 root 所有且不可被普通用户写入")
+    return required
+
+
+def helper_call(action: str, **params) -> dict:
+    helper = helper_path()
+    payload = {"version": 1, "action": action, **params}
+    sudo = shutil.which("sudo")
+    if not sudo:
+        raise OhctlError("找不到 sudo")
+    try:
+        proc = subprocess.run(
+            [sudo, "-n", str(helper)],
+            input=json.dumps(payload, ensure_ascii=False) + "\n",
+            capture_output=True, text=True, timeout=120,
+        )
+    except FileNotFoundError as exc:
+        raise OhctlError("找不到 sudo") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise OhctlError(f"helper 操作超时：{action}") from exc
+    output = (proc.stdout or "").strip()
+    try:
+        response = json.loads(output)
+    except json.JSONDecodeError as exc:
+        detail = (proc.stderr or output or "没有输出").strip()
+        if "password is required" in detail:
+            detail = "ohctl-helper 没有被授权免密 sudo，请重新运行 scripts/install-ohctl-helper.sh"
+        raise OhctlError(f"helper 返回无法解析的结果：{detail}") from exc
+    if proc.returncode != 0 or not response.get("ok"):
+        raise OhctlError(response.get("error") or (proc.stderr or "helper 操作失败"))
+    return response.get("data") or {}
+
+
+def emit(data: dict, text_lines: list[str] | None = None, json_mode: bool = False) -> None:
+    if json_mode:
+        print(json.dumps({"ok": True, "data": data}, ensure_ascii=False, indent=2))
+    elif text_lines is not None:
+        print("\n".join(text_lines))
+    else:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+def dry(data: dict, json_mode: bool, lines: list[str]) -> None:
+    data = {"dry_run": True, **data}
+    emit(data, lines, json_mode)
+
+
+def command_plan(cmd: list[str]) -> str:
+    return " ".join(cmd)
+
+
+def dhcp_start_command(bridge: str, cidr: str) -> list[str]:
+    network = ipaddress.IPv4Network(cidr, strict=False)
+    network_id = ipaddress.IPv4Address(str(network.network_address))
+    first = network_id + 10
+    last = network_id + 99
+    return [
+        shutil.which("dnsmasq") or "/usr/sbin/dnsmasq",
+        "--conf-file=/dev/null",
+        "--port=0",
+        "--bind-interfaces",
+        f"--interface={bridge}",
+        f"--pid-file={dhcp_pidfile(bridge)}",
+        f"--dhcp-leasefile={dhcp_leasefile(bridge)}",
+        f"--dhcp-range={first},{last},12h",
+        f"--dhcp-hostsfile={dhcp_hostsfile(bridge)}",
+    ]
+
+
+def image_sources() -> dict[str, tuple[Path, str]]:
+    if not IMAGE_DIR.is_dir():
+        raise OhctlError(f"镜像目录不存在：{IMAGE_DIR}")
+    result: dict[str, tuple[Path, str]] = {}
+    for disk in DISK_NAMES:
+        if disk == "system" and (IMAGE_DIR / "system-media.qcow2").is_file():
+            result[disk] = (IMAGE_DIR / "system-media.qcow2", "qcow2")
+        elif disk == "userdata" and (IMAGE_DIR / "my.img").is_file():
+            result[disk] = (IMAGE_DIR / "my.img", "raw")
+        elif (IMAGE_DIR / f"{disk}.qcow2").is_file():
+            result[disk] = (IMAGE_DIR / f"{disk}.qcow2", "qcow2")
+        elif (IMAGE_DIR / f"{disk}.img").is_file():
+            result[disk] = (IMAGE_DIR / f"{disk}.img", "raw")
+        else:
+            raise OhctlError(f"镜像目录缺少 {disk}.img 或 {disk}.qcow2：{IMAGE_DIR}")
+    return result
+
+
+def instance_dir(vm: dict) -> Path:
+    return QEMU_STATE_DIR / f"instance-{vm['id']}"
+
+
+def prepare_instance(vm: dict) -> None:
+    dest = instance_dir(vm)
+    if dest.exists():
+        marker = dest / ".ohctl-vm.json"
+        if not marker.is_file():
+            raise OhctlError(f"实例目录已存在但不是 ohctl 创建的：{dest}")
+        try:
+            existing = json.loads(marker.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise OhctlError(f"无法读取实例标记：{marker}") from exc
+        if existing.get("id") != vm["id"] or existing.get("name") != vm["name"] or existing.get("bridge") != vm["bridge"]:
+            raise OhctlError(f"实例目录属于另一个 VM：{dest}")
+        return
+
+    sources = image_sources()
+    QEMU_STATE_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
+    staging = Path(tempfile.mkdtemp(prefix=f".instance-{vm['id']}.ohctl-", dir=QEMU_STATE_DIR))
+    try:
+        for filename in ("bzImage", "ramdisk.img"):
+            source = IMAGE_DIR / filename
+            if not source.is_file():
+                raise OhctlError(f"缺少镜像：{source}")
+            shutil.copyfile(source, staging / filename)
+        marker = IMAGE_DIR / "eduoh-absolute-pointer-v1"
+        if marker.is_file():
+            shutil.copyfile(marker, staging / marker.name)
+        qemu_img = shutil.which("qemu-img")
+        if not qemu_img:
+            raise OhctlError("找不到 qemu-img")
+        for disk in DISK_NAMES:
+            source, source_format = sources[disk]
+            run_command([qemu_img, "convert", "-f", source_format, "-O", "qcow2", str(source), str(staging / f"{disk}.qcow2")])
+        (staging / ".ohctl-vm.json").write_text(
+            json.dumps({"name": vm["name"], "id": vm["id"], "bridge": vm["bridge"], "mac": vm["mac"]}, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        os.chmod(staging, 0o700)
+        staging.rename(dest)
+    except Exception:
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+
+
+def qemu_command(vm: dict) -> list[str]:
+    inst = instance_dir(vm)
+    qemu = shutil.which("qemu-system-x86_64")
+    if not qemu:
+        raise OhctlError("找不到 qemu-system-x86_64")
+    user = user_name()
+    serial = f"8823456{student_number(user)}{int(vm['id']):03d}"
+    console_log = QEMU_STATE_DIR / f"instance-{vm['id']}.console.log"
+
+    pointer_marker = inst / "eduoh-absolute-pointer-v1"
+    pointer_args: list[str] = []
+    if pointer_marker.is_file():
+        pointer_args = ["-device", "virtio-tablet-pci,id=pointer0"]
+
+    drive_args: list[str] = []
+    for index, disk in enumerate(DISK_NAMES):
+        disk_path = str(inst / f"{disk}.qcow2")
+        drive_args += ["-drive", f"file={disk_path},if=virtio,media=disk,format=qcow2,index={index}"]
+
+    cmd = [
+        qemu,
+        "-name", f"ohctl-{vm['name']}",
+        "-machine", "pc",
+        "-smp", str(os.environ.get("QEMU_CPUS", "8")),
+        "-m", str(os.environ.get("QEMU_MEMORY", "16384M")),
+        "-cpu", "host",
+        "-boot", "c",
+        "-enable-kvm",
+        "-nographic",
+        "-vga", "none",
+        "-chardev",
+        f"socket,id=console,host=127.0.0.1,port={SERIAL_BASE + int(vm['id'])},server=on,wait=off,telnet=on,"
+        f"logfile={console_log},logappend=on",
+        "-serial", "chardev:console",
+        "-monitor", "none",
+        "-device", "es1370,audiodev=audio0",
+        "-audiodev", "none,id=audio0",
+        "-display", "none",
+        "-vnc", f"127.0.0.1:{int(vm['id'])}",
+        "-device", "virtio-gpu-pci,xres=360,yres=720",
+        "-rtc", "base=utc,clock=host",
+        "-initrd", str(inst / "ramdisk.img"),
+        "-kernel", str(inst / "bzImage"),
+        "-device", "usb-ehci,id=ehci",
+        "-netdev", f"tap,id=net0,ifname={vm['tap']},script=no,downscript=no",
+        "-device", f"virtio-net-pci,netdev=net0,mac={vm['mac']}",
+        *drive_args,
+        *pointer_args,
+        "-append",
+        "ip=dhcp loglevel=7 console=ttyS0,115200 init=init root=/dev/ram0 rw "
+        "ohos.boot.hardware=virt default_boot_device=10007000.virtio_mmio "
+        f"ohos.boot.sn={serial} "
+        "ohos.required_mount.system=/dev/block/vdb@/usr@ext4@ro,barrier=1@wait,required "
+        "ohos.required_mount.vendor=/dev/block/vdc@/vendor@ext4@ro,barrier=1@wait,required",
+    ]
+    return cmd
+
+
+def ping_once(ip: str) -> bool:
+    try:
+        proc = subprocess.run(["ping", "-c", "1", "-W", "1", ip], capture_output=True, text=True, timeout=4)
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return False
+    return proc.returncode == 0
+
+
+def net_summary(include_all: bool = False) -> list[dict]:
+    bridges: list[dict] = []
+    names = {entry.name for entry in Path("/sys/class/net").iterdir() if (entry / "bridge").is_dir()}
+    if include_all:
+        selected = sorted(name for name in names if name.startswith("br-") or read_bridge_owner(name))
+    else:
+        selected = sorted(name for name in names if (read_bridge_owner(name) or {}).get("owner") == user_name())
+    for name in selected:
+        info = read_bridge_owner(name)
+        bridges.append({
+            "bridge": name,
+            "cidr": bridge_cidr(name),
+            "owner": info.get("owner") if info else None,
+            "owned_by_me": bool(info and info.get("owner") == user_name()),
+            "addresses": bridge_addresses(name),
+            "taps": [{"name": tap, "owner": link_owner(tap)} for tap in bridge_members(name)],
+            "dhcp_running": dhcp_pid(name) is not None,
+            "leases": len(read_leases(name)),
+        })
+    return bridges
+
+
+def bridge_status(bridge: str) -> dict:
+    if not is_bridge(bridge):
+        return {"bridge": bridge, "exists": False}
+    info = read_bridge_owner(bridge) or {}
+    pid = dhcp_pid(bridge)
+    return {
+        "bridge": bridge,
+        "exists": True,
+        "owner": info.get("owner"),
+        "owned_by_me": info.get("owner") == user_name(),
+        "cidr": bridge_cidr(bridge),
+        "addresses": bridge_addresses(bridge),
+        "taps": [{"name": tap, "owner": link_owner(tap)} for tap in bridge_members(bridge)],
+        "dhcp": {"running": pid is not None, "pid": pid},
+        "reservations": [{"mac": mac, "ip": ip} for mac, ip in sorted(read_reservations(bridge).items())],
+        "leases": read_leases(bridge),
+        "vms": [vm_view(vm) for vm in load_state()["vms"] if vm.get("bridge") == bridge],
+    }
+
+
+def bridge_owned_for_write(bridge: str) -> dict:
+    validate_bridge(bridge)
+    if not is_bridge(bridge):
+        raise OhctlError(f"网桥不存在：{bridge}（先执行 net create）")
+    info = read_bridge_owner(bridge)
+    if not info:
+        raise OhctlError(f"网桥不是 ohctl 管理的：{bridge}")
+    if info.get("owner") != user_name():
+        raise OhctlError(f"网桥 {bridge} 属于 {info.get('owner')}，不能操作")
+    return info
+
+
+def ensure_no_vm_on_bridge(bridge: str, running_only: bool = True) -> None:
+    for vm in load_state()["vms"]:
+        if vm.get("bridge") != bridge:
+            continue
+        if running_only and vm_running_pid(vm):
+            raise OhctlError(f"网桥 {bridge} 上仍有运行中的 VM：{vm.get('name')}")
+        if not running_only:
+            raise OhctlError(f"网桥 {bridge} 上仍登记有 VM：{vm.get('name')}")
+
+
+def make_vm(args, state: dict) -> dict:
+    validate_vmname(args.vm)
+    validate_bridge(args.bridge)
+    bridge_owned_for_write(args.bridge)
+    if not (1 <= args.id <= 254):
+        raise OhctlError("--id 必须在 1..254 之间")
+    existing_name = vm_record(state, args.vm)
+    existing_id = next((vm for vm in state["vms"] if int(vm.get("id", -1)) == args.id), None)
+    mac = f"52:54:00:ed:{student_number(user_name()):02x}:{args.id:02x}"
+    if existing_name:
+        if existing_name.get("id") == args.id and existing_name.get("bridge") == args.bridge:
+            return existing_name
+        raise OhctlError(f"VM 名已被使用：{args.vm}")
+    if existing_id:
+        raise OhctlError(f"实例 ID 已被使用：{args.id}（{existing_id.get('name')}）")
+    if any(vm.get("mac") == mac for vm in state["vms"]):
+        raise OhctlError(f"MAC 已登记：{mac}")
+    target_dir = QEMU_STATE_DIR / f"instance-{args.id}"
+    if target_dir.exists():
+        raise OhctlError(f"实例目录已存在但不是 ohctl 登记的 VM：{target_dir}")
+    vm = {
+        "name": args.vm,
+        "id": args.id,
+        "bridge": args.bridge,
+        "mac": mac,
+        "tap": None,
+        "pid": None,
+        "created_at": now_iso(),
+    }
+    state["vms"].append(vm)
+    return vm
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="ohctl",
+        description="管理本组 OpenHarmony 实验网桥、DHCP、TAP 和虚拟机。",
+        epilog="所有子命令均支持在任意位置加 --json 或 --dry-run；缺少桥名/网段/实例号时应先向用户确认。",
+    )
+    parser.add_argument("--json", action="store_true", help="输出 JSON")
+    parser.add_argument("--dry-run", action="store_true", help="只预览操作，不修改")
+    sub = parser.add_subparsers(dest="group", required=True)
+
+    net = sub.add_parser("net", help="网桥管理")
+    net_sub = net.add_subparsers(dest="action", required=True)
+    net_sub.add_parser("list", help="列出网桥").add_argument("--all", action="store_true")
+    p = net_sub.add_parser("create", help="创建网桥")
+    p.add_argument("--bridge", required=True)
+    p.add_argument("--cidr", required=True)
+    p = net_sub.add_parser("inspect", help="查看网桥")
+    p.add_argument("--bridge", required=True)
+    p = net_sub.add_parser("delete", help="删除网桥")
+    p.add_argument("--bridge", required=True)
+
+    dhcp = sub.add_parser("dhcp", help="DHCP 管理")
+    dhcp_sub = dhcp.add_subparsers(dest="action", required=True)
+    p = dhcp_sub.add_parser("start", help="启动 DHCP")
+    p.add_argument("--bridge", required=True)
+    p = dhcp_sub.add_parser("stop", help="停止 DHCP")
+    p.add_argument("--bridge", required=True)
+    p = dhcp_sub.add_parser("reserve", help="预留固定地址")
+    p.add_argument("--bridge", required=True)
+    p.add_argument("--mac", required=True)
+    p.add_argument("--ip", required=True)
+    p = dhcp_sub.add_parser("leases", help="查看租约")
+    p.add_argument("--bridge", required=True)
+
+    tap = sub.add_parser("tap", help="TAP 管理")
+    tap_sub = tap.add_subparsers(dest="action", required=True)
+    for action in ("create", "attach", "delete"):
+        p = tap_sub.add_parser(action, help=f"{action} TAP")
+        p.add_argument("tap")
+        p.add_argument("--bridge", required=True)
+    p = tap_sub.add_parser("list", help="列出 TAP")
+    p.add_argument("--bridge", required=True)
+
+    vm = sub.add_parser("vm", help="虚拟机管理")
+    vm_sub = vm.add_subparsers(dest="action", required=True)
+    p = vm_sub.add_parser("create", help="登记虚拟机")
+    p.add_argument("vm")
+    p.add_argument("--bridge", required=True)
+    p.add_argument("--id", type=int, required=True)
+    p = vm_sub.add_parser("list", help="列出虚拟机")
+    p.add_argument("--bridge")
+    p = vm_sub.add_parser("start", help="启动虚拟机")
+    p.add_argument("vm")
+    p.add_argument("--tap", required=True)
+    p.add_argument("--bridge", required=True)
+    p = vm_sub.add_parser("stop", help="停止虚拟机")
+    p.add_argument("vm")
+    p.add_argument("--bridge")
+    p = vm_sub.add_parser("wait", help="等待 DHCP 和连通性")
+    p.add_argument("vm")
+    p.add_argument("--bridge", required=True)
+    p.add_argument("--timeout", type=int, default=240)
+    p = vm_sub.add_parser("check", help="检查 VM 的 TAP、租约与连通性")
+    p.add_argument("vm")
+    p.add_argument("--bridge", required=True)
+    return parser
+
+
+def emit_net_list(args, json_mode: bool) -> None:
+    bridges = net_summary(include_all=args.all)
+    lines = ["[ohctl] 本组没有 ohctl 管理的网桥" if not bridges else "[ohctl] 网桥："]
+    for item in bridges:
+        owner = item["owner"] or "未登记"
+        lines.append(
+            f"  {item['bridge']}  cidr={item['cidr']}  owner={owner}  "
+            f"dhcp={'up' if item['dhcp_running'] else 'down'}  taps={len(item['taps'])}"
+        )
+    emit({"bridges": bridges}, lines, json_mode)
+
+
+def emit_net_inspect(args, json_mode: bool) -> None:
+    validate_bridge(args.bridge)
+    data = bridge_status(args.bridge)
+    if not data.get("exists"):
+        raise OhctlError(f"网桥不存在：{args.bridge}")
+    lines = [
+        f"网桥 {data['bridge']}  cidr={data['cidr']}  owner={data.get('owner')}  "
+        f"dhcp={'up' if data['dhcp']['running'] else 'down'}",
+        f"TAP：{', '.join(tap['name'] for tap in data['taps']) or '无'}",
+        f"预留：{len(data['reservations'])} 条，租约：{len(data['leases'])} 条，VM：{len(data['vms'])} 台",
+    ]
+    emit(data, lines, json_mode)
+
+
+def cmd_net(args, json_mode: bool, dry_run: bool) -> None:
+    if args.action == "list":
+        emit_net_list(args, json_mode)
+        return
+    if args.action == "inspect":
+        emit_net_inspect(args, json_mode)
+        return
+    bridge = validate_bridge(args.bridge)
+    owned = read_bridge_owner(bridge) or {}
+    if args.action == "create":
+        cidr = validate_cidr(args.cidr).with_prefixlen
+        if is_bridge(bridge):
+            if not owned:
+                raise OhctlError(f"网桥 {bridge} 已存在但不由 ohctl 管理，拒绝操作")
+            if owned.get("owner") != user_name():
+                raise OhctlError(f"网桥 {bridge} 属于 {owned.get('owner')}，拒绝操作")
+            if owned.get("cidr") != cidr:
+                raise OhctlError(f"网桥 {bridge} 已存在，网段为 {owned.get('cidr')}，与 {cidr} 不一致")
+            if cidr not in bridge_addresses(bridge):
+                raise OhctlError(f"网桥 {bridge} 的地址配置与记录不一致")
+            emit({"bridge": bridge, "cidr": cidr, "reused": True}, [f"网桥已存在且配置一致，复用：{bridge}"], json_mode)
+            return
+        if owned:
+            raise OhctlError(f"网桥记录存在但设备已不存在：{bridge}；请先清理旧状态")
+        commands = [f"ip link add name {bridge} type bridge", f"ip addr add {cidr} dev {bridge}", f"ip link set dev {bridge} up"]
+        if dry_run:
+            dry({"bridge": bridge, "cidr": cidr, "commands": commands}, json_mode, [f"[dry-run] 创建网桥 {bridge} ({cidr})"] + [f"  {c}" for c in commands])
+            return
+        data = helper_call("net_create", bridge=bridge, cidr=cidr)
+        emit(data, [f"网桥已创建：{bridge} ({data.get('cidr')})"], json_mode)
+        return
+    if args.action == "delete":
+        bridge_owned_for_write(bridge)
+        if dry_run:
+            dry({"bridge": bridge, "commands": [f"ip link del dev {bridge}"]}, json_mode, [f"[dry-run] 删除网桥 {bridge}"])
+            return
+        data = helper_call("net_delete", bridge=bridge)
+        emit(data, [f"网桥已删除：{bridge}"], json_mode)
+        return
+
+
+def cmd_dhcp(args, json_mode: bool, dry_run: bool) -> None:
+    bridge = validate_bridge(args.bridge)
+    info = bridge_owned_for_write(bridge)
+    if args.action == "start":
+        if dhcp_pid(bridge):
+            emit({"bridge": bridge, "reused": True, "pid": dhcp_pid(bridge)}, [f"DHCP 已在运行：{bridge}"], json_mode)
+            return
+        cmd = dhcp_start_command(bridge, info["cidr"])
+        if dry_run:
+            dry({"bridge": bridge, "commands": [command_plan(cmd)]}, json_mode, ["[dry-run] 启动 DHCP"] + [f"  {command_plan(cmd)}"])
+            return
+        data = helper_call("dhcp_start", bridge=bridge, cidr=info["cidr"])
+        emit(data, [f"DHCP 已启动：{bridge}"], json_mode)
+        return
+    if args.action == "stop":
+        if not dhcp_pid(bridge):
+            emit({"bridge": bridge, "already_stopped": True}, [f"DHCP 未运行：{bridge}"], json_mode)
+            return
+        if dry_run:
+            dry({"bridge": bridge}, json_mode, [f"[dry-run] 停止 DHCP：{bridge}"])
+            return
+        data = helper_call("dhcp_stop", bridge=bridge)
+        emit(data, [f"DHCP 已停止：{bridge}"], json_mode)
+        return
+    if args.action == "reserve":
+        mac = validate_mac(args.mac)
+        ip = validate_ipv4_in_network(args.ip, info["cidr"])
+        existing = reserved_ip(bridge, mac)
+        if existing == ip:
+            emit({"bridge": bridge, "mac": mac, "ip": ip, "reused": True}, [f"地址预留已存在：{mac} -> {ip}"], json_mode)
+            return
+        if existing and existing != ip:
+            raise OhctlError(f"MAC {mac} 已预留其他地址：{existing}")
+        for other_mac, other_ip in read_reservations(bridge).items():
+            if other_ip == ip and other_mac != mac:
+                raise OhctlError(f"IP {ip} 已预留给 {other_mac}")
+        if dry_run:
+            dry({"bridge": bridge, "mac": mac, "ip": ip}, json_mode, [f"[dry-run] 预留 {mac} -> {ip}（写入 {dhcp_hostsfile(bridge)} 并通知 dnsmasq）"])
+            return
+        data = helper_call("dhcp_reserve", bridge=bridge, mac=mac, ip=ip)
+        emit(data, [f"地址已预留：{mac} -> {ip}"], json_mode)
+        return
+    if args.action == "leases":
+        leases = read_leases(bridge)
+        lines = [f"租约（{bridge}）：{len(leases)} 条"] + [f"  {item['mac']} {item['ip']}" for item in leases]
+        emit({"bridge": bridge, "leases": leases}, lines, json_mode)
+        return
+
+
+def cmd_tap(args, json_mode: bool, dry_run: bool) -> None:
+    bridge = validate_bridge(args.bridge)
+    bridge_owned_for_write(bridge)
+    if args.action == "list":
+        taps = [{"name": name, "owner": link_owner(name)} for name in bridge_members(bridge)]
+        lines = [f"TAP（{bridge}）：{len(taps)} 个"] + [f"  {item['name']} owner={item['owner']}" for item in taps]
+        emit({"bridge": bridge, "taps": taps}, lines, json_mode)
+        return
+    tap = validate_ifname(args.tap)
+    if args.action == "create":
+        if link_exists(tap):
+            if link_owner(tap) == user_name():
+                emit({"tap": tap, "bridge": bridge, "reused": True}, [f"TAP 已存在：{tap}"], json_mode)
+                return
+            raise OhctlError(f"TAP 已存在但属于其他账号：{tap}")
+        commands = [f"ip tuntap add dev {tap} mode tap user {user_name()} persist"]
+        if dry_run:
+            dry({"tap": tap, "bridge": bridge, "commands": commands}, json_mode, ["[dry-run] 创建 TAP"] + [f"  {c}" for c in commands])
+            return
+        data = helper_call("tap_create", bridge=bridge, tap=tap)
+        emit(data, [f"TAP 已创建：{tap}"], json_mode)
+        return
+    if not link_exists(tap):
+        raise OhctlError(f"TAP 不存在：{tap}")
+    if link_owner(tap) != user_name():
+        raise OhctlError(f"TAP {tap} 不属于 {user_name()}")
+    if args.action == "attach":
+        if link_master(tap) == bridge:
+            emit({"tap": tap, "bridge": bridge, "reused": True}, [f"TAP 已挂载：{tap} -> {bridge}"], json_mode)
+            return
+        if link_master(tap) is not None:
+            raise OhctlError(f"TAP {tap} 已挂在其他网桥：{link_master(tap)}")
+        commands = [f"ip link set dev {tap} master {bridge}", f"ip link set dev {tap} up"]
+        if dry_run:
+            dry({"tap": tap, "bridge": bridge, "commands": commands}, json_mode, ["[dry-run] 挂载 TAP"] + [f"  {c}" for c in commands])
+            return
+        data = helper_call("tap_attach", bridge=bridge, tap=tap)
+        emit(data, [f"TAP 已挂载：{tap} -> {bridge}"], json_mode)
+        return
+    if args.action == "delete":
+        if link_master(tap) not in (bridge, None):
+            raise OhctlError(f"TAP {tap} 当前挂在其他网桥：{link_master(tap)}")
+        if dry_run:
+            dry({"tap": tap, "bridge": bridge}, json_mode, [f"[dry-run] 删除 TAP：{tap}"])
+            return
+        data = helper_call("tap_delete", bridge=bridge, tap=tap)
+        emit(data, [f"TAP 已删除：{tap}"], json_mode)
+        return
+
+
+def cmd_vm(args, json_mode: bool, dry_run: bool) -> None:
+    if args.action == "list":
+        state = load_state()
+        selected = [vm_view(vm) for vm in state["vms"] if not args.bridge or vm.get("bridge") == args.bridge]
+        lines = [f"VM：{len(selected)} 台"] + [
+            f"  {vm['name']} id={vm['id']} bridge={vm['bridge']} mac={vm['mac']} ip={vm['ip']} "
+            f"vnc={vm['vnc_port']} state={'running' if vm['running'] else 'stopped'}"
+            for vm in selected
+        ]
+        emit({"vms": selected}, lines, json_mode)
+        return
+    if args.action == "create":
+        with state_lock():
+            state = load_state()
+            vm = make_vm(args, state)
+            if dry_run:
+                data = {"vm": vm["name"], "id": vm["id"], "bridge": vm["bridge"], "mac": vm["mac"],
+                        "vnc_port": VNC_BASE + vm["id"], "serial_port": SERIAL_BASE + vm["id"]}
+                dry(data, json_mode, [f"[dry-run] 将登记 VM {vm['name']}，MAC={vm['mac']}"])
+                return
+            save_state(state)
+        emit({"vm": vm["name"], "id": vm["id"], "bridge": vm["bridge"], "mac": vm["mac"],
+              "vnc_port": VNC_BASE + vm["id"], "serial_port": SERIAL_BASE + vm["id"]},
+             [f"VM 已登记：{vm['name']} id={vm['id']} mac={vm['mac']}"], json_mode)
+        return
+    if args.action == "start":
+        vm_name = args.vm
+        bridge = validate_bridge(args.bridge)
+        tap = validate_ifname(args.tap)
+        with state_lock():
+            state = load_state()
+            vm = vm_record(state, vm_name, bridge)
+            if not vm:
+                raise OhctlError(f"未找到 VM：{vm_name}（先执行 vm create）")
+            pid = vm_running_pid(vm)
+            if pid:
+                emit({"vm": vm_name, "pid": pid, "reused": True}, [f"VM 已在运行：{vm_name} pid={pid}"], json_mode)
+                return
+            if not link_exists(tap):
+                raise OhctlError(f"TAP 不存在：{tap}")
+            if link_owner(tap) != user_name():
+                raise OhctlError(f"TAP {tap} 不属于 {user_name()}")
+            if link_master(tap) != bridge:
+                raise OhctlError(f"TAP {tap} 没有挂到网桥 {bridge}")
+            if dhcp_pid(bridge) is None:
+                raise OhctlError(f"网桥 {bridge} 的 DHCP 未运行；先执行 dhcp start")
+            ip = reserved_ip(bridge, vm["mac"])
+            if not ip:
+                raise OhctlError(f"VM {vm_name} 的 MAC {vm['mac']} 尚未预留 IP；先执行 dhcp reserve")
+            vm["tap"] = tap
+            vm["reserved_ip"] = ip
+            inst = instance_dir(vm)
+            disk_exists = (inst / ".ohctl-vm.json").is_file()
+            qemu = qemu_command(vm)
+            if dry_run:
+                lines = [f"[dry-run] 启动 VM {vm_name}：{vm['mac']} -> {ip}"]
+                if not disk_exists:
+                    lines.append(f"  将准备实例目录：{inst}")
+                lines.append("  " + command_plan(qemu))
+                dry({"vm": vm_name, "tap": tap, "mac": vm["mac"], "ip": ip, "vnc_port": 5900 + vm["id"],
+                     "serial_port": 7000 + vm["id"], "instance_dir": str(inst), "commands": [command_plan(qemu)]},
+                    json_mode, lines)
+                return
+            prepare_instance(vm)
+            log_path = QEMU_STATE_DIR / f"instance-{vm['id']}.launch.log"
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            with log_path.open("ab") as log:
+                os.chmod(log_path, 0o600)
+                proc = subprocess.Popen(qemu, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                                        start_new_session=True, cwd=str(REPO))
+            time.sleep(0.5)
+            if proc.poll() is not None:
+                detail = ""
+                with contextlib.suppress(OSError):
+                    detail = log_path.read_text(encoding="utf-8", errors="replace")[-2000:]
+                raise OhctlError(f"QEMU 启动失败（退出码 {proc.returncode}）：{detail}")
+            vm["pid"] = proc.pid
+            vm["tap"] = tap
+            vm["started_at"] = now_iso()
+            save_state(state)
+        emit({"vm": vm_name, "pid": proc.pid, "tap": tap, "mac": vm["mac"], "ip": ip,
+              "vnc_port": VNC_BASE + vm["id"], "serial_port": SERIAL_BASE + vm["id"]},
+             [f"VM 已启动：{vm_name} pid={proc.pid} VNC={VNC_BASE + vm['id']} serial={SERIAL_BASE + vm['id']}"], json_mode)
+        return
+    if args.action == "wait":
+        vm_name = args.vm
+        bridge = validate_bridge(args.bridge)
+        state = load_state()
+        vm = vm_record(state, vm_name, bridge)
+        if not vm:
+            raise OhctlError(f"未找到 VM：{vm_name}")
+        ip = reserved_ip(bridge, vm["mac"])
+        if not ip:
+            raise OhctlError(f"VM {vm_name} 尚未预留 IP；先执行 dhcp reserve")
+        deadline = time.monotonic() + max(1, args.timeout)
+        reached_ip = None
+        while time.monotonic() < deadline:
+            reached_ip = lease_ip(bridge, vm["mac"])
+            if reached_ip and ping_once(reached_ip):
+                data = {"vm": vm_name, "ip": reached_ip, "ping": True}
+                emit(data, [f"VM 已就绪：{vm_name} ip={reached_ip} ping=OK"], json_mode)
+                return
+            time.sleep(1)
+        if reached_ip:
+            raise OhctlError(f"等待超时：{vm_name} 已获得租约 {reached_ip}，但 ping 不通")
+        raise OhctlError(f"等待超时：{vm_name} 未获得 DHCP 租约（{args.timeout}s）")
+    if args.action == "check":
+        bridge = validate_bridge(args.bridge)
+        state = load_state()
+        vm = vm_record(state, args.vm, bridge)
+        if not vm:
+            raise OhctlError(f"未找到 VM：{args.vm}")
+        view = vm_view(vm)
+        tap_name = vm.get("tap")
+        ip = view.get("ip")
+        checks = {
+            "bridge_exists": is_bridge(bridge),
+            "tap_exists": bool(tap_name and link_exists(tap_name)),
+            "tap_owned": bool(tap_name and link_owner(tap_name) == user_name()),
+            "tap_attached": bool(tap_name and link_master(tap_name) == bridge),
+            "reserved_ip": bool(reserved_ip(bridge, vm.get("mac", ""))),
+            "lease_present": bool(lease_ip(bridge, vm.get("mac", ""))),
+            "running": bool(view.get("running")),
+            "ping": bool(ip and ping_once(ip)),
+        }
+        passed = all(checks.values())
+        text = [f"VM {vm['name']}：{'通过' if passed else '未通过'}"]
+        text += [f"  {name}={'OK' if value else 'FAIL'}" for name, value in checks.items()]
+        emit({"vm": vm["name"], "checks": checks, "passed": passed, "status": view}, text, json_mode)
+        return
+    if args.action == "stop":
+        with state_lock():
+            state = load_state()
+            vm = vm_record(state, args.vm, args.bridge)
+            if not vm:
+                raise OhctlError(f"未找到 VM：{args.vm}")
+            pid = vm_running_pid(vm)
+            if not pid:
+                emit({"vm": vm["name"], "already_stopped": True}, [f"VM 未运行：{vm['name']}"], json_mode)
+                return
+            if dry_run:
+                dry({"vm": vm["name"], "pid": pid}, json_mode, [f"[dry-run] 停止 VM {vm['name']} pid={pid}"])
+                return
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline and pid_alive(pid):
+                time.sleep(0.2)
+            if pid_alive(pid):
+                os.kill(pid, signal.SIGKILL)
+            vm["pid"] = None
+            save_state(state)
+        emit({"vm": vm["name"], "stopped": True}, [f"VM 已停止：{vm['name']}"], json_mode)
+        return
+
+
+def main(argv: list[str]) -> int:
+    raw = list(argv)
+    json_mode = "--json" in raw
+    dry_run = "--dry-run" in raw
+    raw = [item for item in raw if item not in ("--json", "--dry-run")]
+    parser = build_parser()
+    args = parser.parse_args(raw)
+    check_not_root()
+    try:
+        if args.group == "net":
+            cmd_net(args, json_mode, dry_run)
+        elif args.group == "dhcp":
+            cmd_dhcp(args, json_mode, dry_run)
+        elif args.group == "tap":
+            cmd_tap(args, json_mode, dry_run)
+        elif args.group == "vm":
+            cmd_vm(args, json_mode, dry_run)
+        else:
+            parser.error("未知命令")
+    except OhctlError as exc:
+        if json_mode:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False, indent=2))
+        else:
+            print(f"错误：{exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

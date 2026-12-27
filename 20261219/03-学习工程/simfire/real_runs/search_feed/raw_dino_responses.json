@@ -1,0 +1,7548 @@
+{
+ "prompt": "person.",
+ "threshold": 0.2,
+ "frames": [
+  {
+   "frame": 0,
+   "time_s": 0.0,
+   "detections": [
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2393,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.22,
+      358.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 219.1,
+   "http_roundtrip_ms": 254.8,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.23934932053089142,
+      "label": "",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.21875,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 219.09941700050695,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 0.7729170001766761,
+     "image_decode_ms": 8.646750000480097,
+     "image_color_and_geometry_ms": 0.999832999696082,
+     "image_resize_ms": 0.01954099934664555,
+     "image_normalize_pad_ms": 47.487416999501875,
+     "text_tokenize_ms": 0.16275000052701216,
+     "text_masks_ms": 0.4337089994805865,
+     "input_cast_ms": 8.469124999464839,
+     "prepare_total_ms": 58.95166699974652,
+     "native_set_input_ms": 3.9535420000902377,
+     "native_run_sync_ms": 141.45483399988734,
+     "native_get_output_ms": 1.2865420003436157,
+     "output_cast_ms": 2.019790999838733,
+     "box_score_label_ms": 10.923792000539834,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.428917000055662
+    }
+   },
+   "k": 0,
+   "source_frame": 0
+  },
+  {
+   "frame": 1,
+   "time_s": 0.2,
+   "detections": [
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2301,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.06,
+      358.95
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 198.3,
+   "http_roundtrip_ms": 284.4,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.23005375266075134,
+      "label": "",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.0625,
+       358.9453125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 198.30533399999695,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 0.728584000171395,
+     "image_decode_ms": 4.818041999897105,
+     "image_color_and_geometry_ms": 0.9776659999261028,
+     "image_resize_ms": 0.00933399951463798,
+     "image_normalize_pad_ms": 25.452875000155473,
+     "text_tokenize_ms": 0.16275000052701216,
+     "text_masks_ms": 0.450333000117098,
+     "input_cast_ms": 9.218125000188593,
+     "prepare_total_ms": 37.656499999684456,
+     "native_set_input_ms": 4.109292000066489,
+     "native_run_sync_ms": 141.49099999940518,
+     "native_get_output_ms": 1.3734579997617402,
+     "output_cast_ms": 2.194499999859545,
+     "box_score_label_ms": 10.998167000252579,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.646790999700897
+    }
+   },
+   "k": 1,
+   "source_frame": 6
+  },
+  {
+   "frame": 2,
+   "time_s": 0.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2621,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.06,
+      358.95
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 200.0,
+   "http_roundtrip_ms": 295.0,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2620856761932373,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.0625,
+       358.9453125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 199.9914580001132,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.5134590003071935,
+     "image_decode_ms": 5.873000000065076,
+     "image_color_and_geometry_ms": 0.9076670003196341,
+     "image_resize_ms": 0.011083000572398305,
+     "image_normalize_pad_ms": 25.206124999385793,
+     "text_tokenize_ms": 0.16333399980794638,
+     "text_masks_ms": 0.4395420000946615,
+     "input_cast_ms": 8.53037500019127,
+     "prepare_total_ms": 36.700415999803226,
+     "native_set_input_ms": 4.830582999602484,
+     "native_run_sync_ms": 142.75508399987302,
+     "native_get_output_ms": 1.4002919997437857,
+     "output_cast_ms": 2.0717089992103865,
+     "box_score_label_ms": 11.72791600038181,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.275624999754655
+    }
+   },
+   "k": 2,
+   "source_frame": 12
+  },
+  {
+   "frame": 3,
+   "time_s": 0.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2914,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.53,
+      358.95
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 271.9,
+   "http_roundtrip_ms": 314.9,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2913839817047119,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.53125,
+       358.9453125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 271.89020900004834,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.5986250000423752,
+     "image_decode_ms": 8.367624999664258,
+     "image_color_and_geometry_ms": 0.916707999749633,
+     "image_resize_ms": 0.019834000340779312,
+     "image_normalize_pad_ms": 51.32429199966282,
+     "text_tokenize_ms": 0.2111670000886079,
+     "text_masks_ms": 0.45354200028668856,
+     "input_cast_ms": 9.04633299978741,
+     "prepare_total_ms": 63.60812500042812,
+     "native_set_input_ms": 9.07900000038353,
+     "native_run_sync_ms": 141.4443339999707,
+     "native_get_output_ms": 13.231750000159082,
+     "output_cast_ms": 4.505375000007916,
+     "box_score_label_ms": 38.99175000060495,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 44.47479200007365
+    }
+   },
+   "k": 3,
+   "source_frame": 18
+  },
+  {
+   "frame": 4,
+   "time_s": 0.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3074,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.22,
+      358.95
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 218.2,
+   "http_roundtrip_ms": 269.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3073580265045166,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.21875,
+       358.9453125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 218.1710419999945,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.0180419996904675,
+     "image_decode_ms": 8.829332999994222,
+     "image_color_and_geometry_ms": 1.5525419994446565,
+     "image_resize_ms": 0.025084000299102627,
+     "image_normalize_pad_ms": 32.30033299951174,
+     "text_tokenize_ms": 0.21583400030067423,
+     "text_masks_ms": 0.457042000562069,
+     "input_cast_ms": 8.795499999905587,
+     "prepare_total_ms": 44.721833000039624,
+     "native_set_input_ms": 15.642082999875129,
+     "native_run_sync_ms": 142.00724999955128,
+     "native_get_output_ms": 2.2408750000977307,
+     "output_cast_ms": 2.11983400004101,
+     "box_score_label_ms": 10.914458000115701,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.516416000129539
+    }
+   },
+   "k": 4,
+   "source_frame": 24
+  },
+  {
+   "frame": 5,
+   "time_s": 1.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.296,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.06,
+      358.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 200.7,
+   "http_roundtrip_ms": 277.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.296043336391449,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.0625,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 200.7034170001134,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 0.7457920000888407,
+     "image_decode_ms": 4.806957999790029,
+     "image_color_and_geometry_ms": 1.0380419998909929,
+     "image_resize_ms": 0.011375000212865416,
+     "image_normalize_pad_ms": 25.162666000142053,
+     "text_tokenize_ms": 0.16216600033658324,
+     "text_masks_ms": 0.4328340000938624,
+     "input_cast_ms": 8.584625000366941,
+     "prepare_total_ms": 37.28899999987334,
+     "native_set_input_ms": 7.060667000587273,
+     "native_run_sync_ms": 141.45716599978186,
+     "native_get_output_ms": 1.3285420000102022,
+     "output_cast_ms": 2.0375829999466077,
+     "box_score_label_ms": 11.068165999859048,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.528084000427043
+    }
+   },
+   "k": 5,
+   "source_frame": 30
+  },
+  {
+   "frame": 6,
+   "time_s": 1.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3543,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.06,
+      358.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 239.1,
+   "http_roundtrip_ms": 319.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.35432136058807373,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.0625,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 239.0739169995868,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 0.7102079998730915,
+     "image_decode_ms": 4.629916999874695,
+     "image_color_and_geometry_ms": 0.8738329997868277,
+     "image_resize_ms": 0.020416999177541584,
+     "image_normalize_pad_ms": 66.84212500022113,
+     "text_tokenize_ms": 0.16245799997705035,
+     "text_masks_ms": 0.44829200032836525,
+     "input_cast_ms": 8.61729100051889,
+     "prepare_total_ms": 78.34808399911708,
+     "native_set_input_ms": 4.296250000152213,
+     "native_run_sync_ms": 141.26000000032946,
+     "native_get_output_ms": 1.4513329997498658,
+     "output_cast_ms": 2.139959000487579,
+     "box_score_label_ms": 11.136416000226745,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.691707999896607
+    }
+   },
+   "k": 6,
+   "source_frame": 36
+  },
+  {
+   "frame": 7,
+   "time_s": 1.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3335,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.06,
+      358.95
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2029,
+     "bbox_xyxy": [
+      330.27,
+      261.73,
+      348.48,
+      278.62
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 206.7,
+   "http_roundtrip_ms": 274.0,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.33350321650505066,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.0625,
+       358.9453125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.20291663706302643,
+      "label": "",
+      "box_xyxy": [
+       330.2685546875,
+       261.7327880859375,
+       348.4814453125,
+       278.6187744140625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 206.71787499941274,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 0.7729169992671814,
+     "image_decode_ms": 4.674834000070405,
+     "image_color_and_geometry_ms": 0.8283340002890327,
+     "image_resize_ms": 0.019250000150350388,
+     "image_normalize_pad_ms": 34.68062499996449,
+     "text_tokenize_ms": 0.1598329999978887,
+     "text_masks_ms": 0.44304200037004193,
+     "input_cast_ms": 8.5332919998109,
+     "prepare_total_ms": 46.23733300013555,
+     "native_set_input_ms": 4.115124999771069,
+     "native_run_sync_ms": 141.30550000027142,
+     "native_get_output_ms": 1.3197920006859931,
+     "output_cast_ms": 2.0370000002003508,
+     "box_score_label_ms": 11.162959000103001,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.712708000639395
+    }
+   },
+   "k": 7,
+   "source_frame": 42
+  },
+  {
+   "frame": 8,
+   "time_s": 1.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3105,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.06,
+      358.95
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 230.7,
+   "http_roundtrip_ms": 327.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.31048527359962463,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.0625,
+       358.9453125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 230.65583299921855,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 0.8499169998685829,
+     "image_decode_ms": 4.907874999844353,
+     "image_color_and_geometry_ms": 0.9158330003629089,
+     "image_resize_ms": 0.021292000383255072,
+     "image_normalize_pad_ms": 58.75800000012532,
+     "text_tokenize_ms": 0.1589579997016699,
+     "text_masks_ms": 0.4436250001162989,
+     "input_cast_ms": 8.604749999904016,
+     "prepare_total_ms": 70.28874999923573,
+     "native_set_input_ms": 4.309958000703773,
+     "native_run_sync_ms": 141.472917000101,
+     "native_get_output_ms": 1.217707999785489,
+     "output_cast_ms": 2.029125000262866,
+     "box_score_label_ms": 10.862541000278725,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.34083300025668
+    }
+   },
+   "k": 8,
+   "source_frame": 48
+  },
+  {
+   "frame": 9,
+   "time_s": 1.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3175,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.06,
+      358.95
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.213,
+     "bbox_xyxy": [
+      327.63,
+      259.36,
+      347.37,
+      278.18
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 203.4,
+   "http_roundtrip_ms": 241.5,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3175320625305176,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.0625,
+       358.9453125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2130495309829712,
+      "label": "",
+      "box_xyxy": [
+       327.6318359375,
+       259.3597412109375,
+       347.3681640625,
+       278.1793212890625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 203.43954199961445,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 0.8677089999764576,
+     "image_decode_ms": 5.052249999607739,
+     "image_color_and_geometry_ms": 1.0610839999571908,
+     "image_resize_ms": 0.010208000276179519,
+     "image_normalize_pad_ms": 25.151584000013827,
+     "text_tokenize_ms": 0.16304199925798457,
+     "text_masks_ms": 0.443916999756766,
+     "input_cast_ms": 9.096499999941443,
+     "prepare_total_ms": 37.42637499999546,
+     "native_set_input_ms": 3.8715830005457974,
+     "native_run_sync_ms": 141.44637499975943,
+     "native_get_output_ms": 1.4373329995578388,
+     "output_cast_ms": 7.070875000863452,
+     "box_score_label_ms": 11.691749999954482,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 19.231042000683374
+    }
+   },
+   "k": 9,
+   "source_frame": 54
+  },
+  {
+   "frame": 10,
+   "time_s": 2.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3551,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.22,
+      358.95
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 198.2,
+   "http_roundtrip_ms": 262.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3551037311553955,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.21875,
+       358.9453125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 198.16679199993814,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 0.8586670001022867,
+     "image_decode_ms": 4.912542000056419,
+     "image_color_and_geometry_ms": 0.7799169998179423,
+     "image_resize_ms": 0.009625000529922545,
+     "image_normalize_pad_ms": 25.711000000228523,
+     "text_tokenize_ms": 0.1650830008657067,
+     "text_masks_ms": 0.44916699971508933,
+     "input_cast_ms": 8.564791000026162,
+     "prepare_total_ms": 37.124499999663385,
+     "native_set_input_ms": 4.49487500009127,
+     "native_run_sync_ms": 141.30550000027142,
+     "native_get_output_ms": 1.3565420003942563,
+     "output_cast_ms": 2.127124999788066,
+     "box_score_label_ms": 11.30062500033091,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.858541999979934
+    }
+   },
+   "k": 10,
+   "source_frame": 60
+  },
+  {
+   "frame": 11,
+   "time_s": 2.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2826,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.22,
+      359.12
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2015,
+     "bbox_xyxy": [
+      326.26,
+      259.44,
+      343.74,
+      274.58
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 202.5,
+   "http_roundtrip_ms": 240.8,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2825919985771179,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.21875,
+       359.12109375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.20149879157543182,
+      "label": "",
+      "box_xyxy": [
+       326.2646484375,
+       259.442138671875,
+       343.7353515625,
+       274.581298828125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 202.5053339993974,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 0.9487919996900018,
+     "image_decode_ms": 5.150250000042433,
+     "image_color_and_geometry_ms": 0.9887500000331784,
+     "image_resize_ms": 0.0195419997908175,
+     "image_normalize_pad_ms": 26.112042000022484,
+     "text_tokenize_ms": 0.16158299968083156,
+     "text_masks_ms": 0.4380830005175085,
+     "input_cast_ms": 8.68350000018836,
+     "prepare_total_ms": 37.82566699919698,
+     "native_set_input_ms": 4.156834000241361,
+     "native_run_sync_ms": 142.2977499996705,
+     "native_get_output_ms": 3.6837500001638546,
+     "output_cast_ms": 2.0518750006885966,
+     "box_score_label_ms": 11.915167000552174,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.513041000100202
+    }
+   },
+   "k": 11,
+   "source_frame": 66
+  },
+  {
+   "frame": 12,
+   "time_s": 2.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3053,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.22,
+      358.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 251.2,
+   "http_roundtrip_ms": 309.0,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.30528295040130615,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.21875,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 251.17341700024554,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.095792000342044,
+     "image_decode_ms": 5.461457999444974,
+     "image_color_and_geometry_ms": 1.1821250000139116,
+     "image_resize_ms": 0.034124999729101546,
+     "image_normalize_pad_ms": 43.604749999758496,
+     "text_tokenize_ms": 0.16274999961751746,
+     "text_masks_ms": 0.4392500004541944,
+     "input_cast_ms": 19.47574999940116,
+     "prepare_total_ms": 66.46062500021799,
+     "native_set_input_ms": 6.358042000101705,
+     "native_run_sync_ms": 162.72433300036937,
+     "native_get_output_ms": 1.413999999385851,
+     "output_cast_ms": 2.1139999998922576,
+     "box_score_label_ms": 11.55233400004363,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.182583999172493
+    }
+   },
+   "k": 12,
+   "source_frame": 72
+  },
+  {
+   "frame": 13,
+   "time_s": 2.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3194,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      639.06,
+      358.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 214.1,
+   "http_roundtrip_ms": 310.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.31943973898887634,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       639.0625,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 214.10491699953127,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.1707499998010462,
+     "image_decode_ms": 6.1028330001136055,
+     "image_color_and_geometry_ms": 0.8954169998105499,
+     "image_resize_ms": 0.012250000509084202,
+     "image_normalize_pad_ms": 25.493125000139116,
+     "text_tokenize_ms": 0.1609999999345746,
+     "text_masks_ms": 0.43720900066546164,
+     "input_cast_ms": 8.529791999535519,
+     "prepare_total_ms": 37.141124999834574,
+     "native_set_input_ms": 3.995834000306786,
+     "native_run_sync_ms": 143.3961669999917,
+     "native_get_output_ms": 1.6417919996456476,
+     "output_cast_ms": 2.126833000147599,
+     "box_score_label_ms": 25.305000000116706,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 27.902875000108907
+    }
+   },
+   "k": 13,
+   "source_frame": 78
+  },
+  {
+   "frame": 14,
+   "time_s": 2.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3386,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.91,
+      358.95
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 200.7,
+   "http_roundtrip_ms": 293.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.33862367272377014,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.90625,
+       358.9453125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 200.6780419997085,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2451249995137914,
+     "image_decode_ms": 6.016792000082205,
+     "image_color_and_geometry_ms": 0.9423749997949926,
+     "image_resize_ms": 0.014582999938284047,
+     "image_normalize_pad_ms": 26.038541999696463,
+     "text_tokenize_ms": 0.1682920001258026,
+     "text_masks_ms": 0.4538329994829837,
+     "input_cast_ms": 8.59016599952156,
+     "prepare_total_ms": 37.653583999599505,
+     "native_set_input_ms": 6.770166999558569,
+     "native_run_sync_ms": 141.3157079996381,
+     "native_get_output_ms": 1.2427909996404196,
+     "output_cast_ms": 2.0238750003045425,
+     "box_score_label_ms": 11.142250000375498,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.651457999912964
+    }
+   },
+   "k": 14,
+   "source_frame": 84
+  },
+  {
+   "frame": 15,
+   "time_s": 3.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3113,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.91,
+      358.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 213.2,
+   "http_roundtrip_ms": 263.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3113221526145935,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.90625,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 213.20658400054526,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2804159996449016,
+     "image_decode_ms": 5.887000000257103,
+     "image_color_and_geometry_ms": 0.7058329993014922,
+     "image_resize_ms": 0.010791000022436492,
+     "image_normalize_pad_ms": 26.19312499973603,
+     "text_tokenize_ms": 0.19104199964203872,
+     "text_masks_ms": 0.4867919997195713,
+     "input_cast_ms": 13.254790999781108,
+     "prepare_total_ms": 42.27504200025578,
+     "native_set_input_ms": 4.367124999589578,
+     "native_run_sync_ms": 141.31833400006144,
+     "native_get_output_ms": 10.847083000044222,
+     "output_cast_ms": 2.087458999994851,
+     "box_score_label_ms": 11.826208000456973,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.368375000231026
+    }
+   },
+   "k": 15,
+   "source_frame": 90
+  },
+  {
+   "frame": 16,
+   "time_s": 3.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2691,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.28,
+      358.24
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2561,
+     "bbox_xyxy": [
+      326.04,
+      257.54,
+      342.71,
+      274.03
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 203.4,
+   "http_roundtrip_ms": 267.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.26913344860076904,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.28125,
+       358.2421875
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.25608712434768677,
+      "label": "person",
+      "box_xyxy": [
+       326.044921875,
+       257.5360107421875,
+       342.705078125,
+       274.0264892578125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 203.36137499998586,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2716659994111978,
+     "image_decode_ms": 5.92899999992369,
+     "image_color_and_geometry_ms": 0.8904579999580164,
+     "image_resize_ms": 0.011084000107075553,
+     "image_normalize_pad_ms": 25.643625000157044,
+     "text_tokenize_ms": 0.1647910003157449,
+     "text_masks_ms": 0.45616599982167827,
+     "input_cast_ms": 8.55283300006704,
+     "prepare_total_ms": 37.21141699952568,
+     "native_set_input_ms": 4.168209000454226,
+     "native_run_sync_ms": 141.3200830002097,
+     "native_get_output_ms": 6.632790999901772,
+     "output_cast_ms": 2.0685000008597854,
+     "box_score_label_ms": 11.363333000190323,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.000000000123691
+    }
+   },
+   "k": 16,
+   "source_frame": 96
+  },
+  {
+   "frame": 17,
+   "time_s": 3.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2914,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.91,
+      358.33
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2334,
+     "bbox_xyxy": [
+      325.38,
+      259.32,
+      342.74,
+      275.06
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 200.5,
+   "http_roundtrip_ms": 261.8,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2913839817047119,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.90625,
+       358.330078125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2333567589521408,
+      "label": "",
+      "box_xyxy": [
+       325.380859375,
+       259.3157958984375,
+       342.744140625,
+       275.0592041015625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 200.54329100003088,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3209589997131843,
+     "image_decode_ms": 5.854916999851412,
+     "image_color_and_geometry_ms": 0.9304169998358702,
+     "image_resize_ms": 0.012833000255341176,
+     "image_normalize_pad_ms": 26.06187499986845,
+     "text_tokenize_ms": 0.16187500023079338,
+     "text_masks_ms": 0.9213749999616994,
+     "input_cast_ms": 8.584625000366941,
+     "prepare_total_ms": 38.345707999724254,
+     "native_set_input_ms": 4.896499999631487,
+     "native_run_sync_ms": 141.40087499981746,
+     "native_get_output_ms": 1.819124999201449,
+     "output_cast_ms": 2.1265410005071317,
+     "box_score_label_ms": 11.467749999610533,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.04229200034024
+    }
+   },
+   "k": 17,
+   "source_frame": 102
+  },
+  {
+   "frame": 18,
+   "time_s": 3.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2931,
+     "bbox_xyxy": [
+      324.73,
+      259.82,
+      343.39,
+      276.31
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2505,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.59,
+      358.42
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 213.2,
+   "http_roundtrip_ms": 277.4,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.29310089349746704,
+      "label": "person",
+      "box_xyxy": [
+       324.7314453125,
+       259.8211669921875,
+       343.3935546875,
+       276.3116455078125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.250545859336853,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.59375,
+       358.41796875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 213.24566700059222,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3052089998382144,
+     "image_decode_ms": 6.38779099972453,
+     "image_color_and_geometry_ms": 0.9540419996483251,
+     "image_resize_ms": 0.014000000192027073,
+     "image_normalize_pad_ms": 34.13375000036467,
+     "text_tokenize_ms": 0.1621669998712605,
+     "text_masks_ms": 0.44245899971429026,
+     "input_cast_ms": 8.453084000393574,
+     "prepare_total_ms": 45.680833000005805,
+     "native_set_input_ms": 11.049791999539593,
+     "native_run_sync_ms": 141.26525000028778,
+     "native_get_output_ms": 1.3160000007701456,
+     "output_cast_ms": 2.170583000406623,
+     "box_score_label_ms": 11.306166999929701,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.900250000006054
+    }
+   },
+   "k": 18,
+   "source_frame": 108
+  },
+  {
+   "frame": 19,
+   "time_s": 3.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2901,
+     "bbox_xyxy": [
+      324.85,
+      260.4,
+      343.28,
+      276.09
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2718,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.91,
+      358.42
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 251.1,
+   "http_roundtrip_ms": 343.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.29007506370544434,
+      "label": "person",
+      "box_xyxy": [
+       324.8486328125,
+       260.39794921875,
+       343.2763671875,
+       276.08642578125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.271831214427948,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.90625,
+       358.41796875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 251.0990419996233,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.7524580000317656,
+     "image_decode_ms": 10.199875000580505,
+     "image_color_and_geometry_ms": 1.0543750004217145,
+     "image_resize_ms": 0.0195419997908175,
+     "image_normalize_pad_ms": 47.99491700032377,
+     "text_tokenize_ms": 0.16187500023079338,
+     "text_masks_ms": 0.444499999503023,
+     "input_cast_ms": 8.720541000002413,
+     "prepare_total_ms": 59.87974999970902,
+     "native_set_input_ms": 4.967957999724604,
+     "native_run_sync_ms": 141.47554200008017,
+     "native_get_output_ms": 4.6742500007894705,
+     "output_cast_ms": 4.5018750006420305,
+     "box_score_label_ms": 34.53799999988405,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 40.05312499975844
+    }
+   },
+   "k": 19,
+   "source_frame": 114
+  },
+  {
+   "frame": 20,
+   "time_s": 4.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2816,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.28,
+      358.51
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2383,
+     "bbox_xyxy": [
+      325.43,
+      260.17,
+      342.7,
+      274.91
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 230.7,
+   "http_roundtrip_ms": 339.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2816031277179718,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.28125,
+       358.505859375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.23828421533107758,
+      "label": "",
+      "box_xyxy": [
+       325.4296875,
+       260.167236328125,
+       342.6953125,
+       274.910888671875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 230.6998759995622,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.8072909999536932,
+     "image_decode_ms": 10.44312500016531,
+     "image_color_and_geometry_ms": 1.27545800023654,
+     "image_resize_ms": 0.024791000214463565,
+     "image_normalize_pad_ms": 52.83541700009664,
+     "text_tokenize_ms": 0.1624590004212223,
+     "text_masks_ms": 0.47483399976044893,
+     "input_cast_ms": 8.925875999921118,
+     "prepare_total_ms": 65.65154199961398,
+     "native_set_input_ms": 4.579458000080194,
+     "native_run_sync_ms": 141.25008300015907,
+     "native_get_output_ms": 1.375499999994645,
+     "output_cast_ms": 2.1431659997688257,
+     "box_score_label_ms": 15.180083999439375,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 17.812084000070172
+    }
+   },
+   "k": 20,
+   "source_frame": 120
+  },
+  {
+   "frame": 21,
+   "time_s": 4.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3214,
+     "bbox_xyxy": [
+      325.92,
+      259.76,
+      343.46,
+      276.03
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.25,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.28,
+      358.59
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 208.0,
+   "http_roundtrip_ms": 250.4,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3213534951210022,
+      "label": "person",
+      "box_xyxy": [
+       325.91796875,
+       259.7552490234375,
+       343.45703125,
+       276.0260009765625
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.249996155500412,
+      "label": "",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.28125,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 208.04204200067034,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3241659999039257,
+     "image_decode_ms": 5.88379199962219,
+     "image_color_and_geometry_ms": 0.9575409994795336,
+     "image_resize_ms": 0.011082999662903603,
+     "image_normalize_pad_ms": 31.11441700002615,
+     "text_tokenize_ms": 0.1601249996383558,
+     "text_masks_ms": 0.4407090000313474,
+     "input_cast_ms": 8.997916999760491,
+     "prepare_total_ms": 43.14391700063425,
+     "native_set_input_ms": 8.081791000222438,
+     "native_run_sync_ms": 141.26029100043525,
+     "native_get_output_ms": 1.7867500000647851,
+     "output_cast_ms": 2.0757910006068414,
+     "box_score_label_ms": 11.204958999769588,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.729917000091518
+    }
+   },
+   "k": 21,
+   "source_frame": 126
+  },
+  {
+   "frame": 22,
+   "time_s": 4.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2727,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.28,
+      358.59
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2342,
+     "bbox_xyxy": [
+      325.4,
+      261.53,
+      342.73,
+      276.01
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 204.5,
+   "http_roundtrip_ms": 297.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2727019190788269,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.28125,
+       358.59375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.23423142731189728,
+      "label": "",
+      "box_xyxy": [
+       325.3955078125,
+       261.529541015625,
+       342.7294921875,
+       276.009521484375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 204.53591699970275,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3244580004538875,
+     "image_decode_ms": 5.891958000574959,
+     "image_color_and_geometry_ms": 0.9347920004074695,
+     "image_resize_ms": 0.01195799995912239,
+     "image_normalize_pad_ms": 25.534834000609408,
+     "text_tokenize_ms": 0.16362499991373625,
+     "text_masks_ms": 0.4622919996108976,
+     "input_cast_ms": 8.574125000450294,
+     "prepare_total_ms": 37.08862500025134,
+     "native_set_input_ms": 4.138166999837267,
+     "native_run_sync_ms": 141.3574170001084,
+     "native_get_output_ms": 1.2564999997266568,
+     "output_cast_ms": 5.002082999453705,
+     "box_score_label_ms": 15.231999999741674,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 20.66895799998747
+    }
+   },
+   "k": 22,
+   "source_frame": 132
+  },
+  {
+   "frame": 23,
+   "time_s": 4.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2595,
+     "bbox_xyxy": [
+      0.94,
+      0.0,
+      637.5,
+      358.59
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3188,
+     "bbox_xyxy": [
+      325.43,
+      261.47,
+      344.57,
+      278.88
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 210.0,
+   "http_roundtrip_ms": 283.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.25945019721984863,
+      "label": "person",
+      "box_xyxy": [
+       0.9375,
+       0.0,
+       637.5,
+       358.59375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.31880316138267517,
+      "label": "person",
+      "box_xyxy": [
+       325.4345703125,
+       261.474609375,
+       344.5654296875,
+       278.876953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 210.01691599940386,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2982090001969482,
+     "image_decode_ms": 6.353959000080067,
+     "image_color_and_geometry_ms": 0.9756250001373701,
+     "image_resize_ms": 0.023916999452922028,
+     "image_normalize_pad_ms": 33.82429199973558,
+     "text_tokenize_ms": 0.16537500050617382,
+     "text_masks_ms": 0.46024999937799294,
+     "input_cast_ms": 8.653458000480896,
+     "prepare_total_ms": 45.56329099978029,
+     "native_set_input_ms": 4.005457999483042,
+     "native_run_sync_ms": 141.21158400030254,
+     "native_get_output_ms": 1.2597080003615702,
+     "output_cast_ms": 2.0848330004810123,
+     "box_score_label_ms": 15.414874999805761,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 17.95033300004434
+    }
+   },
+   "k": 23,
+   "source_frame": 138
+  },
+  {
+   "frame": 24,
+   "time_s": 4.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2572,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.12,
+      358.59
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2968,
+     "bbox_xyxy": [
+      324.97,
+      261.44,
+      344.4,
+      278.91
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 199.6,
+   "http_roundtrip_ms": 276.1,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.25720494985580444,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.125,
+       358.59375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.29675614833831787,
+      "label": "person",
+      "box_xyxy": [
+       324.970703125,
+       261.441650390625,
+       344.404296875,
+       278.909912109375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 199.60208399970725,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.824500000315311,
+     "image_decode_ms": 10.37633400028426,
+     "image_color_and_geometry_ms": 1.2585410004248843,
+     "image_resize_ms": 0.014000000192027073,
+     "image_normalize_pad_ms": 25.722374999531894,
+     "text_tokenize_ms": 0.1609999999345746,
+     "text_masks_ms": 0.5290830004014424,
+     "input_cast_ms": 9.123333000388811,
+     "prepare_total_ms": 38.29583399965486,
+     "native_set_input_ms": 4.481750000195461,
+     "native_run_sync_ms": 141.39679199979582,
+     "native_get_output_ms": 1.307249999626947,
+     "output_cast_ms": 2.124500000718399,
+     "box_score_label_ms": 11.455208999905153,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.091000000007625
+    }
+   },
+   "k": 24,
+   "source_frame": 144
+  },
+  {
+   "frame": 25,
+   "time_s": 5.0,
+   "detections": [
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2447,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.59,
+      358.24
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3021,
+     "bbox_xyxy": [
+      325.36,
+      262.12,
+      344.02,
+      279.64
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 198.4,
+   "http_roundtrip_ms": 254.4,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2447238266468048,
+      "label": "",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.59375,
+       358.2421875
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.3020821809768677,
+      "label": "person",
+      "box_xyxy": [
+       325.3564453125,
+       262.1173095703125,
+       344.0185546875,
+       279.6405029296875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 198.39020899962634,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3098749996061088,
+     "image_decode_ms": 5.9838329998456175,
+     "image_color_and_geometry_ms": 0.983500000074855,
+     "image_resize_ms": 0.012541000614874065,
+     "image_normalize_pad_ms": 25.197083000421117,
+     "text_tokenize_ms": 0.16362499991373625,
+     "text_masks_ms": 0.4386669997984427,
+     "input_cast_ms": 8.472917000290181,
+     "prepare_total_ms": 37.46575100012706,
+     "native_set_input_ms": 4.475333999835129,
+     "native_run_sync_ms": 141.32650000010472,
+     "native_get_output_ms": 1.3057919995844713,
+     "output_cast_ms": 2.022708999902534,
+     "box_score_label_ms": 11.380250000001979,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.790875000267988
+    }
+   },
+   "k": 25,
+   "source_frame": 150
+  },
+  {
+   "frame": 26,
+   "time_s": 5.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3415,
+     "bbox_xyxy": [
+      325.98,
+      262.41,
+      344.64,
+      279.7
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2268,
+     "bbox_xyxy": [
+      0.94,
+      0.0,
+      637.19,
+      358.77
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 254.2,
+   "http_roundtrip_ms": 342.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.34147268533706665,
+      "label": "person",
+      "box_xyxy": [
+       325.9814453125,
+       262.4139404296875,
+       344.6435546875,
+       279.6954345703125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2267836332321167,
+      "label": "",
+      "box_xyxy": [
+       0.9375,
+       0.0,
+       637.1875,
+       358.76953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 254.19508300001326,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3232920000518789,
+     "image_decode_ms": 5.974499999865657,
+     "image_color_and_geometry_ms": 0.8461249999527354,
+     "image_resize_ms": 0.012833999790018424,
+     "image_normalize_pad_ms": 25.607167000089248,
+     "text_tokenize_ms": 0.16187499932129867,
+     "text_masks_ms": 0.44741700003214646,
+     "input_cast_ms": 8.654333000777115,
+     "prepare_total_ms": 37.21987500011892,
+     "native_set_input_ms": 4.136415999710152,
+     "native_run_sync_ms": 141.2069160005558,
+     "native_get_output_ms": 2.1352920002755127,
+     "output_cast_ms": 4.496917000324174,
+     "box_score_label_ms": 64.51025000023947,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 69.46216599953914
+    }
+   },
+   "k": 26,
+   "source_frame": 156
+  },
+  {
+   "frame": 27,
+   "time_s": 5.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3102,
+     "bbox_xyxy": [
+      326.23,
+      265.27,
+      343.77,
+      281.76
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2348,
+     "bbox_xyxy": [
+      0.78,
+      0.0,
+      637.34,
+      358.59
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 277.6,
+   "http_roundtrip_ms": 396.9,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.31017178297042847,
+      "label": "person",
+      "box_xyxy": [
+       326.23046875,
+       265.2703857421875,
+       343.76953125,
+       281.7608642578125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.23475733399391174,
+      "label": "",
+      "box_xyxy": [
+       0.78125,
+       0.0,
+       637.34375,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 277.58237500074756,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.898875000028056,
+     "image_decode_ms": 10.357666999880166,
+     "image_color_and_geometry_ms": 1.7736250001689768,
+     "image_resize_ms": 0.021582999579550233,
+     "image_normalize_pad_ms": 73.56999999956315,
+     "text_tokenize_ms": 0.16683299963915488,
+     "text_masks_ms": 0.46754200047871564,
+     "input_cast_ms": 8.719957999346661,
+     "prepare_total_ms": 86.32225000019389,
+     "native_set_input_ms": 34.56774999995105,
+     "native_run_sync_ms": 141.35683299991797,
+     "native_get_output_ms": 1.2842080004702439,
+     "output_cast_ms": 2.3181670003395993,
+     "box_score_label_ms": 11.269124999671476,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.01895799972408
+    }
+   },
+   "k": 27,
+   "source_frame": 162
+  },
+  {
+   "frame": 28,
+   "time_s": 5.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3624,
+     "bbox_xyxy": [
+      326.77,
+      266.15,
+      345.73,
+      281.93
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2325,
+     "bbox_xyxy": [
+      0.94,
+      0.0,
+      637.19,
+      358.59
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 207.7,
+   "http_roundtrip_ms": 258.1,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3624049127101898,
+      "label": "person",
+      "box_xyxy": [
+       326.7724609375,
+       266.15478515625,
+       345.7275390625,
+       281.93115234375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2324843406677246,
+      "label": "",
+      "box_xyxy": [
+       0.9375,
+       0.0,
+       637.1875,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 207.65237500017975,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3326250000318396,
+     "image_decode_ms": 6.437082999582344,
+     "image_color_and_geometry_ms": 0.9108750000450527,
+     "image_resize_ms": 0.02129199947376037,
+     "image_normalize_pad_ms": 33.51104200010013,
+     "text_tokenize_ms": 0.1615840001250035,
+     "text_masks_ms": 0.43341600030544214,
+     "input_cast_ms": 9.070250000149827,
+     "prepare_total_ms": 45.713208000051964,
+     "native_set_input_ms": 4.445000000487198,
+     "native_run_sync_ms": 141.2165419997109,
+     "native_get_output_ms": 1.6657090000080643,
+     "output_cast_ms": 2.0230000000083237,
+     "box_score_label_ms": 12.015792000056535,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.581874999748834
+    }
+   },
+   "k": 28,
+   "source_frame": 168
+  },
+  {
+   "frame": 29,
+   "time_s": 5.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3319,
+     "bbox_xyxy": [
+      326.36,
+      268.66,
+      344.89,
+      282.94
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2565,
+     "bbox_xyxy": [
+      1.09,
+      0.0,
+      637.03,
+      358.51
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 213.6,
+   "http_roundtrip_ms": 265.5,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3318771719932556,
+      "label": "person",
+      "box_xyxy": [
+       326.3623046875,
+       268.65966796875,
+       344.8876953125,
+       282.94189453125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2564593553543091,
+      "label": "person",
+      "box_xyxy": [
+       1.09375,
+       0.0,
+       637.03125,
+       358.505859375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 213.62220799983334,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.449000000320666,
+     "image_decode_ms": 6.1775000003763125,
+     "image_color_and_geometry_ms": 0.8901670007617213,
+     "image_resize_ms": 0.011666999853332527,
+     "image_normalize_pad_ms": 25.459292000050482,
+     "text_tokenize_ms": 0.1609999999345746,
+     "text_masks_ms": 0.4564579994621454,
+     "input_cast_ms": 8.97545799944055,
+     "prepare_total_ms": 37.43133299940382,
+     "native_set_input_ms": 4.104625000763917,
+     "native_run_sync_ms": 141.3273759999356,
+     "native_get_output_ms": 1.3632500003950554,
+     "output_cast_ms": 17.109166999944136,
+     "box_score_label_ms": 11.809000000539527,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 29.366750000008324
+    }
+   },
+   "k": 29,
+   "source_frame": 174
+  },
+  {
+   "frame": 30,
+   "time_s": 6.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3208,
+     "bbox_xyxy": [
+      326.57,
+      268.29,
+      344.68,
+      285.42
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2195,
+     "bbox_xyxy": [
+      0.94,
+      0.0,
+      637.19,
+      358.33
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 201.2,
+   "http_roundtrip_ms": 278.4,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.32082128524780273,
+      "label": "person",
+      "box_xyxy": [
+       326.5673828125,
+       268.2861328125,
+       344.6826171875,
+       285.4248046875
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.21950475871562958,
+      "label": "",
+      "box_xyxy": [
+       0.9375,
+       0.0,
+       637.1875,
+       358.330078125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 201.22054100011155,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.3940000000948203,
+     "image_decode_ms": 18.084499999531545,
+     "image_color_and_geometry_ms": 0.8919170004446642,
+     "image_resize_ms": 0.012250000509084202,
+     "image_normalize_pad_ms": 27.314292000482965,
+     "text_tokenize_ms": 0.16158300059032626,
+     "text_masks_ms": 0.4465419997359277,
+     "input_cast_ms": 8.606207999946491,
+     "prepare_total_ms": 38.9296249995823,
+     "native_set_input_ms": 4.14370799990138,
+     "native_run_sync_ms": 143.09604200025206,
+     "native_get_output_ms": 1.2722499996016268,
+     "output_cast_ms": 2.081624999846099,
+     "box_score_label_ms": 11.200291999557521,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.753541999903973
+    }
+   },
+   "k": 30,
+   "source_frame": 180
+  },
+  {
+   "frame": 31,
+   "time_s": 6.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.301,
+     "bbox_xyxy": [
+      326.88,
+      270.13,
+      345.62,
+      286.74
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2401,
+     "bbox_xyxy": [
+      0.94,
+      0.0,
+      637.5,
+      358.77
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 201.1,
+   "http_roundtrip_ms": 274.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3009510040283203,
+      "label": "person",
+      "box_xyxy": [
+       326.8798828125,
+       270.1318359375,
+       345.6201171875,
+       286.7431640625
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.24006125330924988,
+      "label": "",
+      "box_xyxy": [
+       0.9375,
+       0.0,
+       637.5,
+       358.76953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 201.1175830002685,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.8195410004627774,
+     "image_decode_ms": 7.120750000467524,
+     "image_color_and_geometry_ms": 0.9534590008115629,
+     "image_resize_ms": 0.011084000107075553,
+     "image_normalize_pad_ms": 25.06583300055354,
+     "text_tokenize_ms": 0.16362499991373625,
+     "text_masks_ms": 0.4666660006478196,
+     "input_cast_ms": 9.004333000120823,
+     "prepare_total_ms": 37.1781670000928,
+     "native_set_input_ms": 4.158290999839664,
+     "native_run_sync_ms": 141.1812500000451,
+     "native_get_output_ms": 1.2874170006398344,
+     "output_cast_ms": 5.622457999379549,
+     "box_score_label_ms": 11.245499999859021,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 17.285334000007424
+    }
+   },
+   "k": 31,
+   "source_frame": 186
+  },
+  {
+   "frame": 32,
+   "time_s": 6.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2915,
+     "bbox_xyxy": [
+      326.33,
+      270.1,
+      346.17,
+      288.88
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2404,
+     "bbox_xyxy": [
+      0.31,
+      0.0,
+      637.81,
+      358.59
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 219.9,
+   "http_roundtrip_ms": 284.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2914848029613495,
+      "label": "person",
+      "box_xyxy": [
+       326.328125,
+       270.1043701171875,
+       346.171875,
+       288.8800048828125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2404177486896515,
+      "label": "",
+      "box_xyxy": [
+       0.3125,
+       0.0,
+       637.8125,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 219.85804100040696,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.314250000177708,
+     "image_decode_ms": 6.019417000061367,
+     "image_color_and_geometry_ms": 0.8178340003723861,
+     "image_resize_ms": 0.011375000212865416,
+     "image_normalize_pad_ms": 36.71879099965736,
+     "text_tokenize_ms": 0.16245799997705035,
+     "text_masks_ms": 0.4415829998833942,
+     "input_cast_ms": 8.653749999211868,
+     "prepare_total_ms": 48.304375000043365,
+     "native_set_input_ms": 4.2554159999781405,
+     "native_run_sync_ms": 141.26291699994908,
+     "native_get_output_ms": 1.3247500000943546,
+     "output_cast_ms": 2.097957999467326,
+     "box_score_label_ms": 22.113875000286498,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 24.68170799966174
+    }
+   },
+   "k": 32,
+   "source_frame": 192
+  },
+  {
+   "frame": 33,
+   "time_s": 6.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.334,
+     "bbox_xyxy": [
+      327.05,
+      270.37,
+      346.7,
+      290.02
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2383,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.44,
+      358.51
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 236.0,
+   "http_roundtrip_ms": 322.1,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3340460956096649,
+      "label": "person",
+      "box_xyxy": [
+       327.0458984375,
+       270.3680419921875,
+       346.7041015625,
+       290.0225830078125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.23828421533107758,
+      "label": "",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.4375,
+       358.505859375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 236.00616700059618,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.840541999830748,
+     "image_decode_ms": 14.876458999424358,
+     "image_color_and_geometry_ms": 1.2486250006986666,
+     "image_resize_ms": 0.02245799987576902,
+     "image_normalize_pad_ms": 60.3995000001305,
+     "text_tokenize_ms": 0.165082999956212,
+     "text_masks_ms": 0.44070799958717544,
+     "input_cast_ms": 8.884458000466111,
+     "prepare_total_ms": 74.00574999974197,
+     "native_set_input_ms": 4.876082999544451,
+     "native_run_sync_ms": 141.70012500017037,
+     "native_get_output_ms": 1.290042000618996,
+     "output_cast_ms": 2.034375000221189,
+     "box_score_label_ms": 11.61474999935308,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.103833000262966
+    }
+   },
+   "k": 33,
+   "source_frame": 198
+  },
+  {
+   "frame": 34,
+   "time_s": 6.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3164,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.75,
+      358.51
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2661,
+     "bbox_xyxy": [
+      326.7,
+      271.45,
+      347.05,
+      290.0
+     ],
+     "query_id": 1
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2177,
+     "bbox_xyxy": [
+      497.31,
+      290.49,
+      516.44,
+      307.87
+     ],
+     "query_id": 2
+    }
+   ],
+   "elapsed_ms": 219.5,
+   "http_roundtrip_ms": 317.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.31636926531791687,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.75,
+       358.505859375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2660711407661438,
+      "label": "person",
+      "box_xyxy": [
+       326.69921875,
+       271.4501953125,
+       347.05078125,
+       289.9951171875
+      ]
+     },
+     {
+      "query_id": 2,
+      "score": 0.21766994893550873,
+      "label": "",
+      "box_xyxy": [
+       497.3095703125,
+       290.489501953125,
+       516.4404296875,
+       307.869873046875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 219.4511669995336,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.7984160003834404,
+     "image_decode_ms": 6.018541000230471,
+     "image_color_and_geometry_ms": 1.5283329994417727,
+     "image_resize_ms": 0.011666000318655279,
+     "image_normalize_pad_ms": 28.164500999992015,
+     "text_tokenize_ms": 0.1624590004212223,
+     "text_masks_ms": 0.5028340001445031,
+     "input_cast_ms": 8.621666000180994,
+     "prepare_total_ms": 40.47341699970275,
+     "native_set_input_ms": 4.706333000285667,
+     "native_run_sync_ms": 141.2827499998457,
+     "native_get_output_ms": 2.3164169997471618,
+     "output_cast_ms": 2.3972080007297336,
+     "box_score_label_ms": 27.762583000367158,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 30.634624999947846
+    }
+   },
+   "k": 34,
+   "source_frame": 204
+  },
+  {
+   "frame": 35,
+   "time_s": 7.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2687,
+     "bbox_xyxy": [
+      326.39,
+      272.27,
+      346.74,
+      289.87
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2404,
+     "bbox_xyxy": [
+      501.18,
+      294.72,
+      516.95,
+      311.37
+     ],
+     "query_id": 1
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2268,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.12,
+      358.42
+     ],
+     "query_id": 2
+    }
+   ],
+   "elapsed_ms": 244.3,
+   "http_roundtrip_ms": 332.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2687494456768036,
+      "label": "person",
+      "box_xyxy": [
+       326.38671875,
+       272.274169921875,
+       346.73828125,
+       289.874267578125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2404177486896515,
+      "label": "",
+      "box_xyxy": [
+       501.1767578125,
+       294.7247314453125,
+       516.9482421875,
+       311.3690185546875
+      ]
+     },
+     {
+      "query_id": 2,
+      "score": 0.2267836332321167,
+      "label": "",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.125,
+       358.41796875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 244.276374999572,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 3.598874999624968,
+     "image_decode_ms": 10.453333999976167,
+     "image_color_and_geometry_ms": 1.7911250006363844,
+     "image_resize_ms": 0.02420900000288384,
+     "image_normalize_pad_ms": 70.85341600031825,
+     "text_tokenize_ms": 0.16420900010416517,
+     "text_masks_ms": 0.4374999998617568,
+     "input_cast_ms": 8.6645410001438,
+     "prepare_total_ms": 83.5922500000379,
+     "native_set_input_ms": 4.119207999792707,
+     "native_run_sync_ms": 141.16258299964102,
+     "native_get_output_ms": 1.3393340004768106,
+     "output_cast_ms": 2.0731660006276798,
+     "box_score_label_ms": 11.503042000185815,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.03237500016985
+    }
+   },
+   "k": 35,
+   "source_frame": 210
+  },
+  {
+   "frame": 36,
+   "time_s": 7.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2561,
+     "bbox_xyxy": [
+      326.1,
+      273.92,
+      348.27,
+      294.91
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2794,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.28,
+      358.51
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 199.9,
+   "http_roundtrip_ms": 298.5,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.25608712434768677,
+      "label": "person",
+      "box_xyxy": [
+       326.103515625,
+       273.9166259765625,
+       348.271484375,
+       294.9114990234375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.27943506836891174,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.28125,
+       358.505859375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 199.86108400007652,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 3.0686250001963344,
+     "image_decode_ms": 12.4299590006558,
+     "image_color_and_geometry_ms": 2.087750000100641,
+     "image_resize_ms": 0.01370900008623721,
+     "image_normalize_pad_ms": 24.83133399982762,
+     "text_tokenize_ms": 0.1639160000195261,
+     "text_masks_ms": 0.4465419997359277,
+     "input_cast_ms": 8.513166000739147,
+     "prepare_total_ms": 37.59000100035337,
+     "native_set_input_ms": 5.560042000070098,
+     "native_run_sync_ms": 141.23462499992456,
+     "native_get_output_ms": 1.6374159995393711,
+     "output_cast_ms": 2.034957999967446,
+     "box_score_label_ms": 11.281667000730522,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.810708999699273
+    }
+   },
+   "k": 36,
+   "source_frame": 216
+  },
+  {
+   "frame": 37,
+   "time_s": 7.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3337,
+     "bbox_xyxy": [
+      326.61,
+      274.76,
+      347.76,
+      295.12
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2215,
+     "bbox_xyxy": [
+      0.47,
+      0.0,
+      637.66,
+      358.51
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 223.7,
+   "http_roundtrip_ms": 284.0,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.333720326423645,
+      "label": "person",
+      "box_xyxy": [
+       326.611328125,
+       274.7625732421875,
+       347.763671875,
+       295.1202392578125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.22151906788349152,
+      "label": "",
+      "box_xyxy": [
+       0.46875,
+       0.0,
+       637.65625,
+       358.505859375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 223.73429199979,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2798329998986446,
+     "image_decode_ms": 6.167000000459666,
+     "image_color_and_geometry_ms": 0.9779580004760646,
+     "image_resize_ms": 0.012542000149551313,
+     "image_normalize_pad_ms": 27.820917000099143,
+     "text_tokenize_ms": 0.16070799938461278,
+     "text_masks_ms": 0.4427499998200801,
+     "input_cast_ms": 8.448708999821974,
+     "prepare_total_ms": 39.247541999429814,
+     "native_set_input_ms": 23.162708000199927,
+     "native_run_sync_ms": 142.54129200071475,
+     "native_get_output_ms": 1.2807090006390354,
+     "output_cast_ms": 5.789584000012837,
+     "box_score_label_ms": 11.244624999562802,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 17.474915999628138
+    }
+   },
+   "k": 37,
+   "source_frame": 222
+  },
+  {
+   "frame": 38,
+   "time_s": 7.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3318,
+     "bbox_xyxy": [
+      326.81,
+      275.37,
+      347.57,
+      295.92
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2447,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.59,
+      358.77
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 220.3,
+   "http_roundtrip_ms": 276.8,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3317689299583435,
+      "label": "person",
+      "box_xyxy": [
+       326.806640625,
+       275.372314453125,
+       347.568359375,
+       295.916748046875
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2447238266468048,
+      "label": "",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.59375,
+       358.76953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 220.30166700005793,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2777910005752346,
+     "image_decode_ms": 5.823125000461005,
+     "image_color_and_geometry_ms": 0.7615419999638107,
+     "image_resize_ms": 0.010208000276179519,
+     "image_normalize_pad_ms": 40.22200000053999,
+     "text_tokenize_ms": 0.16304200016747927,
+     "text_masks_ms": 0.43720900066546164,
+     "input_cast_ms": 8.50120799987053,
+     "prepare_total_ms": 51.740500000050815,
+     "native_set_input_ms": 11.672208000163664,
+     "native_run_sync_ms": 141.29645800039725,
+     "native_get_output_ms": 1.5927919994283002,
+     "output_cast_ms": 2.2869590002301265,
+     "box_score_label_ms": 11.187166999661713,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.971125000352913
+    }
+   },
+   "k": 38,
+   "source_frame": 228
+  },
+  {
+   "frame": 39,
+   "time_s": 7.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3022,
+     "bbox_xyxy": [
+      327.33,
+      277.86,
+      349.54,
+      296.94
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2505,
+     "bbox_xyxy": [
+      0.16,
+      0.0,
+      638.28,
+      358.24
+     ],
+     "query_id": 1
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2252,
+     "bbox_xyxy": [
+      508.03,
+      300.15,
+      526.35,
+      315.43
+     ],
+     "query_id": 2
+    }
+   ],
+   "elapsed_ms": 211.8,
+   "http_roundtrip_ms": 268.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3021851181983948,
+      "label": "person",
+      "box_xyxy": [
+       327.333984375,
+       277.8607177734375,
+       349.541015625,
+       296.9439697265625
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.250545859336853,
+      "label": "person",
+      "box_xyxy": [
+       0.15625,
+       0.0,
+       638.28125,
+       358.2421875
+      ]
+     },
+     {
+      "query_id": 2,
+      "score": 0.2252461463212967,
+      "label": "",
+      "box_xyxy": [
+       508.02734375,
+       300.1519775390625,
+       526.34765625,
+       315.4339599609375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 211.8389590004881,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.270791999559151,
+     "image_decode_ms": 5.853459000718431,
+     "image_color_and_geometry_ms": 0.8321249997607083,
+     "image_resize_ms": 0.011666999853332527,
+     "image_normalize_pad_ms": 24.834834000103,
+     "text_tokenize_ms": 0.1621670007807552,
+     "text_masks_ms": 0.44070799958717544,
+     "input_cast_ms": 8.678540999426332,
+     "prepare_total_ms": 36.39591699993616,
+     "native_set_input_ms": 4.205540999464574,
+     "native_run_sync_ms": 141.27224999992904,
+     "native_get_output_ms": 1.3332080006875913,
+     "output_cast_ms": 2.049833000455692,
+     "box_score_label_ms": 26.075583999954688,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 28.604042000552
+    }
+   },
+   "k": 39,
+   "source_frame": 234
+  },
+  {
+   "frame": 40,
+   "time_s": 8.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2922,
+     "bbox_xyxy": [
+      328.25,
+      279.65,
+      349.25,
+      298.32
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2418,
+     "bbox_xyxy": [
+      1.09,
+      0.0,
+      637.03,
+      358.59
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 207.5,
+   "http_roundtrip_ms": 247.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.29219117760658264,
+      "label": "person",
+      "box_xyxy": [
+       328.251953125,
+       279.64599609375,
+       349.248046875,
+       298.32275390625
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.24184732139110565,
+      "label": "",
+      "box_xyxy": [
+       1.09375,
+       0.0,
+       637.03125,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 207.5354159997005,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3355419996514684,
+     "image_decode_ms": 5.82283399944572,
+     "image_color_and_geometry_ms": 0.8330000000569271,
+     "image_resize_ms": 0.01079199955711374,
+     "image_normalize_pad_ms": 25.732000000061817,
+     "text_tokenize_ms": 0.16391699955420336,
+     "text_masks_ms": 0.44741700003214646,
+     "input_cast_ms": 8.53708300019207,
+     "prepare_total_ms": 37.230666000141355,
+     "native_set_input_ms": 13.67216600010579,
+     "native_run_sync_ms": 141.3895000005141,
+     "native_get_output_ms": 1.337292000243906,
+     "output_cast_ms": 2.082209000036528,
+     "box_score_label_ms": 11.371499999768275,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.878083000236074
+    }
+   },
+   "k": 40,
+   "source_frame": 240
+  },
+  {
+   "frame": 41,
+   "time_s": 8.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3866,
+     "bbox_xyxy": [
+      328.04,
+      280.55,
+      350.09,
+      302.34
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2119,
+     "bbox_xyxy": [
+      0.47,
+      0.0,
+      637.66,
+      358.59
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 217.7,
+   "http_roundtrip_ms": 261.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.38658976554870605,
+      "label": "person",
+      "box_xyxy": [
+       328.037109375,
+       280.5523681640625,
+       350.087890625,
+       302.3382568359375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.21190567314624786,
+      "label": "",
+      "box_xyxy": [
+       0.46875,
+       0.0,
+       637.65625,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 217.73091700015357,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.344582999990962,
+     "image_decode_ms": 5.8995420004066546,
+     "image_color_and_geometry_ms": 1.3466250002238667,
+     "image_resize_ms": 0.02129199947376037,
+     "image_normalize_pad_ms": 40.49441699953604,
+     "text_tokenize_ms": 0.1609999999345746,
+     "text_masks_ms": 0.4305000002204906,
+     "input_cast_ms": 8.732792000046175,
+     "prepare_total_ms": 52.652542000032554,
+     "native_set_input_ms": 3.9322500006164773,
+     "native_run_sync_ms": 145.01374999963446,
+     "native_get_output_ms": 1.2503750003816094,
+     "output_cast_ms": 2.0151250000708387,
+     "box_score_label_ms": 12.323790999289486,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.85691699963354
+    }
+   },
+   "k": 41,
+   "source_frame": 246
+  },
+  {
+   "frame": 42,
+   "time_s": 8.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2969,
+     "bbox_xyxy": [
+      0.31,
+      0.0,
+      638.12,
+      358.42
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2177,
+     "bbox_xyxy": [
+      327.58,
+      282.0,
+      349.92,
+      303.35
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 250.8,
+   "http_roundtrip_ms": 306.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2968580722808838,
+      "label": "person",
+      "box_xyxy": [
+       0.3125,
+       0.0,
+       638.125,
+       358.41796875
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.21766994893550873,
+      "label": "",
+      "box_xyxy": [
+       327.578125,
+       281.9970703125,
+       349.921875,
+       303.3544921875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 250.81670899999153,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2780830002157018,
+     "image_decode_ms": 6.382833000316168,
+     "image_color_and_geometry_ms": 0.7924579995233216,
+     "image_resize_ms": 0.020708999727503397,
+     "image_normalize_pad_ms": 41.325083999254275,
+     "text_tokenize_ms": 0.1601249996383558,
+     "text_masks_ms": 0.43458300024212804,
+     "input_cast_ms": 9.760917000676272,
+     "prepare_total_ms": 53.962124999998196,
+     "native_set_input_ms": 6.184500000017579,
+     "native_run_sync_ms": 147.16216700071527,
+     "native_get_output_ms": 4.94083400008094,
+     "output_cast_ms": 4.499249999753374,
+     "box_score_label_ms": 32.94987500066782,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 38.52974999972503
+    }
+   },
+   "k": 42,
+   "source_frame": 252
+  },
+  {
+   "frame": 43,
+   "time_s": 8.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2686,
+     "bbox_xyxy": [
+      0.94,
+      0.0,
+      637.19,
+      358.59
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2636,
+     "bbox_xyxy": [
+      327.06,
+      283.26,
+      350.44,
+      305.26
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 235.7,
+   "http_roundtrip_ms": 324.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2685575783252716,
+      "label": "person",
+      "box_xyxy": [
+       0.9375,
+       0.0,
+       637.1875,
+       358.59375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2635993957519531,
+      "label": "person",
+      "box_xyxy": [
+       327.060546875,
+       283.260498046875,
+       350.439453125,
+       305.255126953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 235.70049999943876,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.299667000239424,
+     "image_decode_ms": 5.871249999472639,
+     "image_color_and_geometry_ms": 1.1450840001998586,
+     "image_resize_ms": 0.010792000466608442,
+     "image_normalize_pad_ms": 32.068749999780266,
+     "text_tokenize_ms": 0.16070800029410748,
+     "text_masks_ms": 1.0298750003130408,
+     "input_cast_ms": 21.62183400014328,
+     "prepare_total_ms": 59.693082999729086,
+     "native_set_input_ms": 7.874124999943888,
+     "native_run_sync_ms": 141.42595900011656,
+     "native_get_output_ms": 9.782500000255823,
+     "output_cast_ms": 3.7464580000232672,
+     "box_score_label_ms": 12.67495800038887,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 16.873207999196893
+    }
+   },
+   "k": 43,
+   "source_frame": 258
+  },
+  {
+   "frame": 44,
+   "time_s": 8.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.263,
+     "bbox_xyxy": [
+      0.78,
+      0.0,
+      637.34,
+      358.59
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2736,
+     "bbox_xyxy": [
+      327.18,
+      285.14,
+      350.95,
+      306.54
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 235.1,
+   "http_roundtrip_ms": 336.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.26303109526634216,
+      "label": "person",
+      "box_xyxy": [
+       0.78125,
+       0.0,
+       637.34375,
+       358.59375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2735743820667267,
+      "label": "person",
+      "box_xyxy": [
+       327.177734375,
+       285.1446533203125,
+       350.947265625,
+       306.5350341796875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 235.0891659998524,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 3.0808750007054186,
+     "image_decode_ms": 10.407832999590028,
+     "image_color_and_geometry_ms": 1.2961669999640435,
+     "image_resize_ms": 0.02129199947376037,
+     "image_normalize_pad_ms": 47.248541999579174,
+     "text_tokenize_ms": 0.16450000020995503,
+     "text_masks_ms": 0.4631669999071164,
+     "input_cast_ms": 8.492166999531037,
+     "prepare_total_ms": 59.495624999726715,
+     "native_set_input_ms": 4.092083000614366,
+     "native_run_sync_ms": 141.17133300078422,
+     "native_get_output_ms": 16.47129200046038,
+     "output_cast_ms": 2.0460420000745216,
+     "box_score_label_ms": 11.277000000518456,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.817999999446329
+    }
+   },
+   "k": 44,
+   "source_frame": 264
+  },
+  {
+   "frame": 45,
+   "time_s": 9.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2653,
+     "bbox_xyxy": [
+      0.16,
+      0.0,
+      637.97,
+      358.51
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2856,
+     "bbox_xyxy": [
+      327.35,
+      286.84,
+      351.4,
+      308.0
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 197.0,
+   "http_roundtrip_ms": 249.5,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.26530900597572327,
+      "label": "person",
+      "box_xyxy": [
+       0.15625,
+       0.0,
+       637.96875,
+       358.505859375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2855711579322815,
+      "label": "person",
+      "box_xyxy": [
+       327.353515625,
+       286.842041015625,
+       351.396484375,
+       308.001708984375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 196.97650100079045,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.336708000053477,
+     "image_decode_ms": 5.995207999148988,
+     "image_color_and_geometry_ms": 0.8394169999519363,
+     "image_resize_ms": 0.010791000022436492,
+     "image_normalize_pad_ms": 24.824041999636393,
+     "text_tokenize_ms": 0.16858300023159245,
+     "text_masks_ms": 0.4529589996309369,
+     "input_cast_ms": 8.494208000229264,
+     "prepare_total_ms": 36.19204200003878,
+     "native_set_input_ms": 4.1810419998000725,
+     "native_run_sync_ms": 141.24658400032786,
+     "native_get_output_ms": 1.330874999439402,
+     "output_cast_ms": 2.0766670004377374,
+     "box_score_label_ms": 11.509750000186614,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.998834000631177
+    }
+   },
+   "k": 45,
+   "source_frame": 270
+  },
+  {
+   "frame": 46,
+   "time_s": 9.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3054,
+     "bbox_xyxy": [
+      327.62,
+      288.86,
+      351.76,
+      311.26
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.252,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.59,
+      358.59
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 197.8,
+   "http_roundtrip_ms": 239.4,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3053865134716034,
+      "label": "person",
+      "box_xyxy": [
+       327.6171875,
+       288.8580322265625,
+       351.7578125,
+       311.2591552734375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2520156800746918,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.59375,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 197.7634160002708,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3124999995852704,
+     "image_decode_ms": 5.844416999934765,
+     "image_color_and_geometry_ms": 0.8114170004773769,
+     "image_resize_ms": 0.009332999979960732,
+     "image_normalize_pad_ms": 25.284584000473842,
+     "text_tokenize_ms": 0.1639160000195261,
+     "text_masks_ms": 0.4477079992284416,
+     "input_cast_ms": 8.51083399993513,
+     "prepare_total_ms": 36.870750000161934,
+     "native_set_input_ms": 4.566915999930643,
+     "native_run_sync_ms": 141.25329200032866,
+     "native_get_output_ms": 1.2748749995807884,
+     "output_cast_ms": 2.0399169998199795,
+     "box_score_label_ms": 11.294208999970579,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.770457999271457
+    }
+   },
+   "k": 46,
+   "source_frame": 276
+  },
+  {
+   "frame": 47,
+   "time_s": 9.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2774,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.28,
+      358.51
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2817,
+     "bbox_xyxy": [
+      327.53,
+      290.4,
+      351.85,
+      313.23
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 197.9,
+   "http_roundtrip_ms": 275.9,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.27737510204315186,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.28125,
+       358.505859375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.281701922416687,
+      "label": "person",
+      "box_xyxy": [
+       327.529296875,
+       290.401611328125,
+       351.845703125,
+       313.231201171875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 197.85616599983769,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2868339999840828,
+     "image_decode_ms": 5.898082999920007,
+     "image_color_and_geometry_ms": 0.7723329999862472,
+     "image_resize_ms": 0.009625000529922545,
+     "image_normalize_pad_ms": 25.56808299959812,
+     "text_tokenize_ms": 0.16275000052701216,
+     "text_masks_ms": 0.4649169995900593,
+     "input_cast_ms": 8.771583999987342,
+     "prepare_total_ms": 37.16795799937245,
+     "native_set_input_ms": 4.152167000029294,
+     "native_run_sync_ms": 141.3728749994334,
+     "native_get_output_ms": 1.3752080003541778,
+     "output_cast_ms": 2.035249999607913,
+     "box_score_label_ms": 11.23995800026023,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.76200000049721
+    }
+   },
+   "k": 47,
+   "source_frame": 282
+  },
+  {
+   "frame": 48,
+   "time_s": 9.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2982,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.59,
+      358.86
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2397,
+     "bbox_xyxy": [
+      328.16,
+      290.99,
+      351.84,
+      314.4
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 230.3,
+   "http_roundtrip_ms": 322.0,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.29818472266197205,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.59375,
+       358.857421875
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.23970511555671692,
+      "label": "",
+      "box_xyxy": [
+       328.1640625,
+       290.994873046875,
+       351.8359375,
+       314.395751953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 230.25275000054535,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.8271250002944726,
+     "image_decode_ms": 10.27425000029325,
+     "image_color_and_geometry_ms": 1.223250000293774,
+     "image_resize_ms": 0.10616600047796965,
+     "image_normalize_pad_ms": 57.304042000396294,
+     "text_tokenize_ms": 0.16858300023159245,
+     "text_masks_ms": 0.5031250002502929,
+     "input_cast_ms": 8.968167000602989,
+     "prepare_total_ms": 69.77279200054909,
+     "native_set_input_ms": 4.10287500017148,
+     "native_run_sync_ms": 141.2529999997787,
+     "native_get_output_ms": 1.3565420003942563,
+     "output_cast_ms": 2.0606250000128057,
+     "box_score_label_ms": 11.22479200057569,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.740124999458203
+    }
+   },
+   "k": 48,
+   "source_frame": 288
+  },
+  {
+   "frame": 49,
+   "time_s": 9.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3,
+     "bbox_xyxy": [
+      326.96,
+      294.13,
+      351.79,
+      316.89
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2498,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.44,
+      358.51
+     ],
+     "query_id": 1
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2023,
+     "bbox_xyxy": [
+      326.86,
+      293.03,
+      352.52,
+      329.59
+     ],
+     "query_id": 7
+    }
+   ],
+   "elapsed_ms": 210.7,
+   "http_roundtrip_ms": 253.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.3000272810459137,
+      "label": "person",
+      "box_xyxy": [
+       326.962890625,
+       294.1259765625,
+       351.787109375,
+       316.8896484375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.24981309473514557,
+      "label": "",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.4375,
+       358.505859375
+      ]
+     },
+     {
+      "query_id": 7,
+      "score": 0.20228557288646698,
+      "label": "",
+      "box_xyxy": [
+       326.85546875,
+       293.02734375,
+       352.51953125,
+       329.58984375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 210.66616700045415,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2885830001323484,
+     "image_decode_ms": 10.982124999827647,
+     "image_color_and_geometry_ms": 1.1617079999268753,
+     "image_resize_ms": 0.01341600000159815,
+     "image_normalize_pad_ms": 26.008791999629466,
+     "text_tokenize_ms": 0.16274999961751746,
+     "text_masks_ms": 0.451791999694251,
+     "input_cast_ms": 8.515499999703025,
+     "prepare_total_ms": 37.82099999989441,
+     "native_set_input_ms": 5.663582999659411,
+     "native_run_sync_ms": 141.4708749998681,
+     "native_get_output_ms": 1.4172080000207643,
+     "output_cast_ms": 2.035250000517408,
+     "box_score_label_ms": 21.738792000178364,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 24.266374999569962
+    }
+   },
+   "k": 49,
+   "source_frame": 294
+  },
+  {
+   "frame": 50,
+   "time_s": 10.0,
+   "detections": [
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2436,
+     "bbox_xyxy": [
+      327.77,
+      295.87,
+      352.23,
+      320.77
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2606,
+     "bbox_xyxy": [
+      0.47,
+      0.0,
+      637.66,
+      358.59
+     ],
+     "query_id": 1
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2242,
+     "bbox_xyxy": [
+      327.26,
+      295.69,
+      352.74,
+      327.99
+     ],
+     "query_id": 6
+    }
+   ],
+   "elapsed_ms": 240.7,
+   "http_roundtrip_ms": 322.5,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2436424344778061,
+      "label": "",
+      "box_xyxy": [
+       327.7734375,
+       295.872802734375,
+       352.2265625,
+       320.767822265625
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.26057755947113037,
+      "label": "person",
+      "box_xyxy": [
+       0.46875,
+       0.0,
+       637.65625,
+       358.59375
+      ]
+     },
+     {
+      "query_id": 6,
+      "score": 0.2242252677679062,
+      "label": "",
+      "box_xyxy": [
+       327.255859375,
+       295.68603515625,
+       352.744140625,
+       327.98583984375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 240.6777919995875,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2944159998369287,
+     "image_decode_ms": 5.857832999936363,
+     "image_color_and_geometry_ms": 0.8691660004842561,
+     "image_resize_ms": 0.011082999662903603,
+     "image_normalize_pad_ms": 27.08824999990611,
+     "text_tokenize_ms": 0.16362499991373625,
+     "text_masks_ms": 0.44187500043335604,
+     "input_cast_ms": 8.464749999802734,
+     "prepare_total_ms": 38.572917000237794,
+     "native_set_input_ms": 4.203209000479546,
+     "native_run_sync_ms": 141.58375099941622,
+     "native_get_output_ms": 4.752415999973891,
+     "output_cast_ms": 4.4438329996410175,
+     "box_score_label_ms": 46.11279099935928,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 51.51533299977018
+    }
+   },
+   "k": 50,
+   "source_frame": 300
+  },
+  {
+   "frame": 51,
+   "time_s": 10.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.26,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.12,
+      358.68
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2327,
+     "bbox_xyxy": [
+      327.27,
+      297.89,
+      353.36,
+      324.37
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 239.3,
+   "http_roundtrip_ms": 295.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.26001349091529846,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.125,
+       358.681640625
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.23265863955020905,
+      "label": "",
+      "box_xyxy": [
+       327.265625,
+       297.894287109375,
+       353.359375,
+       324.371337890625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 239.2853749997812,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.8069999998479034,
+     "image_decode_ms": 14.747833999535942,
+     "image_color_and_geometry_ms": 1.8672500000320724,
+     "image_resize_ms": 0.028292000024521258,
+     "image_normalize_pad_ms": 54.63091700039513,
+     "text_tokenize_ms": 0.16741600029490655,
+     "text_masks_ms": 0.4427500007295748,
+     "input_cast_ms": 8.486624999932246,
+     "prepare_total_ms": 67.03899999956775,
+     "native_set_input_ms": 4.031708000184153,
+     "native_run_sync_ms": 141.41720899988286,
+     "native_get_output_ms": 2.2338749995469698,
+     "output_cast_ms": 12.880291000328725,
+     "box_score_label_ms": 11.19766699957836,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 24.53616700040584
+    }
+   },
+   "k": 51,
+   "source_frame": 306
+  },
+  {
+   "frame": 52,
+   "time_s": 10.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2901,
+     "bbox_xyxy": [
+      0.78,
+      0.0,
+      637.34,
+      358.68
+     ],
+     "query_id": 0
+    },
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2672,
+     "bbox_xyxy": [
+      584.64,
+      253.14,
+      596.61,
+      271.4
+     ],
+     "query_id": 1
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2205,
+     "bbox_xyxy": [
+      327.21,
+      300.36,
+      354.67,
+      327.89
+     ],
+     "query_id": 2
+    }
+   ],
+   "elapsed_ms": 207.9,
+   "http_roundtrip_ms": 256.8,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.29007506370544434,
+      "label": "person",
+      "box_xyxy": [
+       0.78125,
+       0.0,
+       637.34375,
+       358.681640625
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.26721689105033875,
+      "label": "person",
+      "box_xyxy": [
+       584.638671875,
+       253.135986328125,
+       596.611328125,
+       271.395263671875
+      ]
+     },
+     {
+      "query_id": 2,
+      "score": 0.22051025927066803,
+      "label": "",
+      "box_xyxy": [
+       327.20703125,
+       300.355224609375,
+       354.66796875,
+       327.886962890625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 207.87025000026915,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3387500002863817,
+     "image_decode_ms": 5.867457999556791,
+     "image_color_and_geometry_ms": 1.0074170004372718,
+     "image_resize_ms": 0.012833999790018424,
+     "image_normalize_pad_ms": 34.15504199983843,
+     "text_tokenize_ms": 0.16245799997705035,
+     "text_masks_ms": 0.442458000179613,
+     "input_cast_ms": 8.526583000275423,
+     "prepare_total_ms": 46.187750000171945,
+     "native_set_input_ms": 4.197958000077051,
+     "native_run_sync_ms": 141.43529099965235,
+     "native_get_output_ms": 1.924416999827372,
+     "output_cast_ms": 2.043415999651188,
+     "box_score_label_ms": 11.576832999708131,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.093041999331035
+    }
+   },
+   "k": 52,
+   "source_frame": 312
+  },
+  {
+   "frame": 53,
+   "time_s": 10.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.28,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.59,
+      358.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 211.5,
+   "http_roundtrip_ms": 285.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.28002533316612244,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.59375,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 211.4825419994304,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2795419997928548,
+     "image_decode_ms": 5.716958000448358,
+     "image_color_and_geometry_ms": 1.8538329995863023,
+     "image_resize_ms": 0.01195799995912239,
+     "image_normalize_pad_ms": 25.286042000516318,
+     "text_tokenize_ms": 0.16245799997705035,
+     "text_masks_ms": 0.43866600026376545,
+     "input_cast_ms": 8.496541999193141,
+     "prepare_total_ms": 37.59583400005795,
+     "native_set_input_ms": 4.003707999800099,
+     "native_run_sync_ms": 141.4069999991625,
+     "native_get_output_ms": 4.103458999452414,
+     "output_cast_ms": 2.1583329998975387,
+     "box_score_label_ms": 21.649250000336906,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 24.34191600059421
+    }
+   },
+   "k": 53,
+   "source_frame": 318
+  },
+  {
+   "frame": 54,
+   "time_s": 10.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2854,
+     "bbox_xyxy": [
+      1.09,
+      0.0,
+      637.34,
+      358.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 240.3,
+   "http_roundtrip_ms": 343.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.28537195920944214,
+      "label": "person",
+      "box_xyxy": [
+       1.09375,
+       0.0,
+       637.34375,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 240.3167080001367,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.781332999802544,
+     "image_decode_ms": 10.52654200066172,
+     "image_color_and_geometry_ms": 0.9712500004752656,
+     "image_resize_ms": 0.021875000129512046,
+     "image_normalize_pad_ms": 56.277666000823956,
+     "text_tokenize_ms": 0.16304200016747927,
+     "text_masks_ms": 0.4369159996713279,
+     "input_cast_ms": 8.56187499994121,
+     "prepare_total_ms": 68.41625000015483,
+     "native_set_input_ms": 4.198541999357985,
+     "native_run_sync_ms": 141.4180829997349,
+     "native_get_output_ms": 1.299083000048995,
+     "output_cast_ms": 2.1075829999972484,
+     "box_score_label_ms": 22.41516699996282,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 24.955583000519255
+    }
+   },
+   "k": 54,
+   "source_frame": 324
+  },
+  {
+   "frame": 55,
+   "time_s": 11.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2591,
+     "bbox_xyxy": [
+      1.09,
+      0.0,
+      637.03,
+      358.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 201.6,
+   "http_roundtrip_ms": 283.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2590751051902771,
+      "label": "person",
+      "box_xyxy": [
+       1.09375,
+       0.0,
+       637.03125,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 201.64637600009883,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3095829999656416,
+     "image_decode_ms": 5.992000000333064,
+     "image_color_and_geometry_ms": 0.7659170005354099,
+     "image_resize_ms": 0.011375000212865416,
+     "image_normalize_pad_ms": 25.66958399984287,
+     "text_tokenize_ms": 0.16245799997705035,
+     "text_masks_ms": 0.43575000017881393,
+     "input_cast_ms": 9.028542000123707,
+     "prepare_total_ms": 37.54070899958606,
+     "native_set_input_ms": 7.055125000078988,
+     "native_run_sync_ms": 141.2970410001435,
+     "native_get_output_ms": 2.11983400004101,
+     "output_cast_ms": 2.120416999787267,
+     "box_score_label_ms": 11.055915999349963,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.602749999336083
+    }
+   },
+   "k": 55,
+   "source_frame": 330
+  },
+  {
+   "frame": 56,
+   "time_s": 11.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2774,
+     "bbox_xyxy": [
+      1.09,
+      0.0,
+      637.03,
+      358.77
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2349,
+     "bbox_xyxy": [
+      329.03,
+      307.76,
+      358.47,
+      333.49
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 198.0,
+   "http_roundtrip_ms": 282.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.27737510204315186,
+      "label": "person",
+      "box_xyxy": [
+       1.09375,
+       0.0,
+       637.03125,
+       358.76953125
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2349328249692917,
+      "label": "",
+      "box_xyxy": [
+       329.033203125,
+       307.760009765625,
+       358.466796875,
+       333.489990234375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 197.9836250002336,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.299083000048995,
+     "image_decode_ms": 5.8175829999527195,
+     "image_color_and_geometry_ms": 0.8015000003069872,
+     "image_resize_ms": 0.009917000170389656,
+     "image_normalize_pad_ms": 25.03258399974584,
+     "text_tokenize_ms": 0.16741600029490655,
+     "text_masks_ms": 0.44799999977840343,
+     "input_cast_ms": 8.621375000075204,
+     "prepare_total_ms": 36.615250000068045,
+     "native_set_input_ms": 4.11833399994066,
+     "native_run_sync_ms": 141.17833399996016,
+     "native_get_output_ms": 2.206458000728162,
+     "output_cast_ms": 2.006083000196668,
+     "box_score_label_ms": 11.416708000069775,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.837250000506174
+    }
+   },
+   "k": 56,
+   "source_frame": 336
+  },
+  {
+   "frame": 57,
+   "time_s": 11.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.26,
+     "bbox_xyxy": [
+      1.09,
+      0.0,
+      637.03,
+      358.59
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2316,
+     "bbox_xyxy": [
+      329.42,
+      310.65,
+      358.7,
+      344.31
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 197.2,
+   "http_roundtrip_ms": 251.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.26001349091529846,
+      "label": "person",
+      "box_xyxy": [
+       1.09375,
+       0.0,
+       637.03125,
+       358.59375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.23161423206329346,
+      "label": "",
+      "box_xyxy": [
+       329.423828125,
+       310.6494140625,
+       358.701171875,
+       344.3115234375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 197.21537500026898,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.299667000239424,
+     "image_decode_ms": 5.844415999490593,
+     "image_color_and_geometry_ms": 0.8505000005243346,
+     "image_resize_ms": 0.01049999991664663,
+     "image_normalize_pad_ms": 25.33270900039497,
+     "text_tokenize_ms": 0.16537500050617382,
+     "text_masks_ms": 0.44304099992587,
+     "input_cast_ms": 8.633624999674794,
+     "prepare_total_ms": 37.048082999717735,
+     "native_set_input_ms": 4.0891670005294145,
+     "native_run_sync_ms": 141.1205840004186,
+     "native_get_output_ms": 1.2664169998970465,
+     "output_cast_ms": 2.030582999395847,
+     "box_score_label_ms": 11.182209000253351,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.664000000062515
+    }
+   },
+   "k": 57,
+   "source_frame": 342
+  },
+  {
+   "frame": 58,
+   "time_s": 11.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2655,
+     "bbox_xyxy": [
+      0.94,
+      0.0,
+      636.56,
+      358.68
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 227.6,
+   "http_roundtrip_ms": 273.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.26549941301345825,
+      "label": "person",
+      "box_xyxy": [
+       0.9375,
+       0.0,
+       636.5625,
+       358.681640625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 227.5653330007117,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.27545800023654,
+     "image_decode_ms": 5.820499999572348,
+     "image_color_and_geometry_ms": 1.164915999652294,
+     "image_resize_ms": 0.014000000192027073,
+     "image_normalize_pad_ms": 26.06945800016547,
+     "text_tokenize_ms": 0.16362500082323095,
+     "text_masks_ms": 0.4412909993334324,
+     "input_cast_ms": 8.532709000064642,
+     "prepare_total_ms": 37.93737500018324,
+     "native_set_input_ms": 4.178709000370873,
+     "native_run_sync_ms": 141.19875000051252,
+     "native_get_output_ms": 6.020583000463375,
+     "output_cast_ms": 4.549124999357446,
+     "box_score_label_ms": 32.6716250001482,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 38.17566700035968
+    }
+   },
+   "k": 58,
+   "source_frame": 348
+  },
+  {
+   "frame": 59,
+   "time_s": 11.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2535,
+     "bbox_xyxy": [
+      1.09,
+      0.0,
+      637.03,
+      358.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 231.0,
+   "http_roundtrip_ms": 361.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.25349122285842896,
+      "label": "person",
+      "box_xyxy": [
+       1.09375,
+       0.0,
+       637.03125,
+       358.59375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 231.02333299993916,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.732625000135158,
+     "image_decode_ms": 10.07241699971928,
+     "image_color_and_geometry_ms": 0.9569590001774486,
+     "image_resize_ms": 0.0195419997908175,
+     "image_normalize_pad_ms": 51.46779200003948,
+     "text_tokenize_ms": 0.16566599970246898,
+     "text_masks_ms": 0.4503329992076033,
+     "input_cast_ms": 8.589000000029046,
+     "prepare_total_ms": 63.158666000163066,
+     "native_set_input_ms": 10.887625000577827,
+     "native_run_sync_ms": 141.28799999980401,
+     "native_get_output_ms": 1.8590830004541203,
+     "output_cast_ms": 2.0760839997819858,
+     "box_score_label_ms": 11.267374999988533,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.792040999760502
+    }
+   },
+   "k": 59,
+   "source_frame": 354
+  },
+  {
+   "frame": 60,
+   "time_s": 12.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2598,
+     "bbox_xyxy": [
+      1.09,
+      0.0,
+      637.03,
+      358.59
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.229,
+     "bbox_xyxy": [
+      328.87,
+      320.38,
+      360.51,
+      350.05
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 202.2,
+   "http_roundtrip_ms": 232.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2598256468772888,
+      "label": "person",
+      "box_xyxy": [
+       1.09375,
+       0.0,
+       637.03125,
+       358.59375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.22901752591133118,
+      "label": "",
+      "box_xyxy": [
+       328.8671875,
+       320.38330078125,
+       360.5078125,
+       350.04638671875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 202.22241699957522,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2675830002990551,
+     "image_decode_ms": 5.837708000399289,
+     "image_color_and_geometry_ms": 0.8726670002943138,
+     "image_resize_ms": 0.011375000212865416,
+     "image_normalize_pad_ms": 29.754374999356514,
+     "text_tokenize_ms": 0.1621669998712605,
+     "text_masks_ms": 0.5048749999332358,
+     "input_cast_ms": 8.493624999573512,
+     "prepare_total_ms": 41.24720899926615,
+     "native_set_input_ms": 4.012166999928013,
+     "native_run_sync_ms": 141.3136659994052,
+     "native_get_output_ms": 1.8520840003475314,
+     "output_cast_ms": 2.0451670006877976,
+     "box_score_label_ms": 11.298291999992216,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.76083299965103
+    }
+   },
+   "k": 60,
+   "source_frame": 360
+  },
+  {
+   "frame": 61,
+   "time_s": 12.2,
+   "detections": [
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2445,
+     "bbox_xyxy": [
+      0.94,
+      0.0,
+      636.56,
+      358.77
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 219.5,
+   "http_roundtrip_ms": 331.8,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.24454335868358612,
+      "label": "",
+      "box_xyxy": [
+       0.9375,
+       0.0,
+       636.5625,
+       358.76953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 219.45145900008356,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.794459000142524,
+     "image_decode_ms": 10.267833999932918,
+     "image_color_and_geometry_ms": 1.089082999897073,
+     "image_resize_ms": 0.02099999983329326,
+     "image_normalize_pad_ms": 47.25437500019325,
+     "text_tokenize_ms": 0.16304100063280202,
+     "text_masks_ms": 0.4812500001207809,
+     "input_cast_ms": 8.467083000141429,
+     "prepare_total_ms": 58.97004200051015,
+     "native_set_input_ms": 4.0903330000219285,
+     "native_run_sync_ms": 141.22616599979665,
+     "native_get_output_ms": 1.3402079994193627,
+     "output_cast_ms": 2.1367500003179885,
+     "box_score_label_ms": 11.173459000019648,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.796415999422607
+    }
+   },
+   "k": 61,
+   "source_frame": 366
+  },
+  {
+   "frame": 62,
+   "time_s": 12.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.268,
+     "bbox_xyxy": [
+      1.09,
+      0.0,
+      637.03,
+      358.77
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 199.5,
+   "http_roundtrip_ms": 263.9,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.26798248291015625,
+      "label": "person",
+      "box_xyxy": [
+       1.09375,
+       0.0,
+       637.03125,
+       358.76953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 199.4684999999663,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2830420000682352,
+     "image_decode_ms": 6.033415999809222,
+     "image_color_and_geometry_ms": 0.9024159999171388,
+     "image_resize_ms": 0.014291999832494184,
+     "image_normalize_pad_ms": 24.826666999615554,
+     "text_tokenize_ms": 0.16333300027326914,
+     "text_masks_ms": 0.4374999998617568,
+     "input_cast_ms": 8.539707999261736,
+     "prepare_total_ms": 36.37229200012371,
+     "native_set_input_ms": 4.046875000312866,
+     "native_run_sync_ms": 143.99466599934385,
+     "native_get_output_ms": 1.4769999997952254,
+     "output_cast_ms": 2.014832999520877,
+     "box_score_label_ms": 11.074874999394524,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.549375000366126
+    }
+   },
+   "k": 62,
+   "source_frame": 372
+  },
+  {
+   "frame": 63,
+   "time_s": 12.6,
+   "detections": [
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2458,
+     "bbox_xyxy": [
+      0.94,
+      0.0,
+      637.19,
+      358.86
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 206.6,
+   "http_roundtrip_ms": 276.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2458084672689438,
+      "label": "",
+      "box_xyxy": [
+       0.9375,
+       0.0,
+       637.1875,
+       358.857421875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 206.644666000102,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.3262080001368304,
+     "image_decode_ms": 6.165540999973018,
+     "image_color_and_geometry_ms": 0.872374999744352,
+     "image_resize_ms": 0.011666999853332527,
+     "image_normalize_pad_ms": 28.62766699945496,
+     "text_tokenize_ms": 0.16333299936377443,
+     "text_masks_ms": 0.8122920007735956,
+     "input_cast_ms": 13.37845899979584,
+     "prepare_total_ms": 45.39091600054235,
+     "native_set_input_ms": 4.032291999465087,
+     "native_run_sync_ms": 141.27866700073355,
+     "native_get_output_ms": 1.3323330003913725,
+     "output_cast_ms": 2.2405830004572636,
+     "box_score_label_ms": 11.882792000506015,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.578958000129205
+    }
+   },
+   "k": 63,
+   "source_frame": 378
+  },
+  {
+   "frame": 64,
+   "time_s": 12.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2557,
+     "bbox_xyxy": [
+      0.0,
+      0.0,
+      638.12,
+      358.77
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 221.0,
+   "http_roundtrip_ms": 321.8,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2557152211666107,
+      "label": "person",
+      "box_xyxy": [
+       0.0,
+       0.0,
+       638.125,
+       358.76953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 220.95908299979783,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2801249995391117,
+     "image_decode_ms": 5.977124999844818,
+     "image_color_and_geometry_ms": 0.7632920005562482,
+     "image_resize_ms": 0.011084000107075553,
+     "image_normalize_pad_ms": 31.22350000012375,
+     "text_tokenize_ms": 0.16362499991373625,
+     "text_masks_ms": 0.43983300020045135,
+     "input_cast_ms": 19.68108300025051,
+     "prepare_total_ms": 53.71479099994758,
+     "native_set_input_ms": 4.056792000483256,
+     "native_run_sync_ms": 141.2824589997399,
+     "native_get_output_ms": 6.16204200014181,
+     "output_cast_ms": 2.050999999482883,
+     "box_score_label_ms": 11.031125000044995,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 15.71091699952376
+    }
+   },
+   "k": 64,
+   "source_frame": 384
+  },
+  {
+   "frame": 65,
+   "time_s": 13.0,
+   "detections": [
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2415,
+     "bbox_xyxy": [
+      314.41,
+      169.21,
+      322.77,
+      186.04
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.236,
+     "bbox_xyxy": [
+      315.1,
+      169.92,
+      321.78,
+      184.28
+     ],
+     "query_id": 1
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2075,
+     "bbox_xyxy": [
+      1.25,
+      0.0,
+      636.88,
+      358.77
+     ],
+     "query_id": 2
+    }
+   ],
+   "elapsed_ms": 243.1,
+   "http_roundtrip_ms": 291.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.24148938059806824,
+      "label": "",
+      "box_xyxy": [
+       314.4140625,
+       169.21142578125,
+       322.7734375,
+       186.04248046875
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2359876036643982,
+      "label": "",
+      "box_xyxy": [
+       315.09521484375,
+       169.9200439453125,
+       321.77978515625,
+       184.2791748046875
+      ]
+     },
+     {
+      "query_id": 2,
+      "score": 0.2075357437133789,
+      "label": "",
+      "box_xyxy": [
+       1.25,
+       0.0,
+       636.875,
+       358.76953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 243.13333300051454,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2681659991358174,
+     "image_decode_ms": 13.552291999985755,
+     "image_color_and_geometry_ms": 7.490291000067373,
+     "image_resize_ms": 0.014582999938284047,
+     "image_normalize_pad_ms": 31.20045800005755,
+     "text_tokenize_ms": 0.1662499998928979,
+     "text_masks_ms": 0.442458000179613,
+     "input_cast_ms": 10.167500000534346,
+     "prepare_total_ms": 50.92120800054545,
+     "native_set_input_ms": 4.032582999570877,
+     "native_run_sync_ms": 141.947459000221,
+     "native_get_output_ms": 4.680957999880775,
+     "output_cast_ms": 4.377042000669462,
+     "box_score_label_ms": 36.165208999591414,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 41.504750000058266
+    }
+   },
+   "k": 65,
+   "source_frame": 390
+  },
+  {
+   "frame": 66,
+   "time_s": 13.2,
+   "detections": [
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2469,
+     "bbox_xyxy": [
+      1.09,
+      0.0,
+      637.03,
+      358.51
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2167,
+     "bbox_xyxy": [
+      314.93,
+      169.25,
+      322.26,
+      184.25
+     ],
+     "query_id": 1
+    }
+   ],
+   "elapsed_ms": 271.6,
+   "http_roundtrip_ms": 335.1,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.24689632654190063,
+      "label": "",
+      "box_xyxy": [
+       1.09375,
+       0.0,
+       637.03125,
+       358.505859375
+      ]
+     },
+     {
+      "query_id": 1,
+      "score": 0.2166738063097,
+      "label": "",
+      "box_xyxy": [
+       314.9267578125,
+       169.2498779296875,
+       322.2607421875,
+       184.2462158203125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 271.59416700033034,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.687707999939448,
+     "image_decode_ms": 10.703292000471265,
+     "image_color_and_geometry_ms": 1.2597089998962474,
+     "image_resize_ms": 0.023042000066197943,
+     "image_normalize_pad_ms": 76.74479199977213,
+     "text_tokenize_ms": 0.39608300085092196,
+     "text_masks_ms": 1.2089589999959571,
+     "input_cast_ms": 23.387000000184344,
+     "prepare_total_ms": 107.12245900049311,
+     "native_set_input_ms": 7.354375000431901,
+     "native_run_sync_ms": 141.33466699968267,
+     "native_get_output_ms": 1.3944590000392054,
+     "output_cast_ms": 2.2356249992299126,
+     "box_score_label_ms": 11.501292000502872,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.207375000296452
+    }
+   },
+   "k": 66,
+   "source_frame": 396
+  },
+  {
+   "frame": 67,
+   "time_s": 13.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2706,
+     "bbox_xyxy": [
+      314.74,
+      169.58,
+      322.13,
+      185.15
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2056,
+     "bbox_xyxy": [
+      0.78,
+      0.0,
+      636.41,
+      358.68
+     ],
+     "query_id": 2
+    }
+   ],
+   "elapsed_ms": 198.0,
+   "http_roundtrip_ms": 272.4,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.2705765962600708,
+      "label": "person",
+      "box_xyxy": [
+       314.7412109375,
+       169.5794677734375,
+       322.1337890625,
+       185.1470947265625
+      ]
+     },
+     {
+      "query_id": 2,
+      "score": 0.20561502873897552,
+      "label": "",
+      "box_xyxy": [
+       0.78125,
+       0.0,
+       636.40625,
+       358.681640625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 197.95766700008244,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2556250003399327,
+     "image_decode_ms": 16.398665999986406,
+     "image_color_and_geometry_ms": 0.9254579999833368,
+     "image_resize_ms": 0.013124999895808287,
+     "image_normalize_pad_ms": 25.602499999877182,
+     "text_tokenize_ms": 0.1615840001250035,
+     "text_masks_ms": 0.4415829998833942,
+     "input_cast_ms": 8.596292000220274,
+     "prepare_total_ms": 37.268584000230476,
+     "native_set_input_ms": 4.135541000323428,
+     "native_run_sync_ms": 141.34399999966263,
+     "native_get_output_ms": 1.3165829996069078,
+     "output_cast_ms": 2.07287500052189,
+     "box_score_label_ms": 11.366249999809952,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.864083999578725
+    }
+   },
+   "k": 67,
+   "source_frame": 402
+  },
+  {
+   "frame": 68,
+   "time_s": 13.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.308,
+     "bbox_xyxy": [
+      314.92,
+      169.42,
+      321.95,
+      185.48
+     ],
+     "query_id": 0
+    },
+    {
+     "label": null,
+     "raw_label": "",
+     "score": 0.2055,
+     "bbox_xyxy": [
+      0.78,
+      0.0,
+      637.34,
+      358.51
+     ],
+     "query_id": 2
+    }
+   ],
+   "elapsed_ms": 202.7,
+   "http_roundtrip_ms": 256.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.30798205733299255,
+      "label": "person",
+      "box_xyxy": [
+       314.921875,
+       169.420166015625,
+       321.953125,
+       185.482177734375
+      ]
+     },
+     {
+      "query_id": 2,
+      "score": 0.20545557141304016,
+      "label": "",
+      "box_xyxy": [
+       0.78125,
+       0.0,
+       637.34375,
+       358.505859375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 202.65700000072684,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.260292000551999,
+     "image_decode_ms": 5.82312499955151,
+     "image_color_and_geometry_ms": 0.8747080000830465,
+     "image_resize_ms": 0.01079199955711374,
+     "image_normalize_pad_ms": 25.696124999740277,
+     "text_tokenize_ms": 0.16333400071744109,
+     "text_masks_ms": 0.45237499944050796,
+     "input_cast_ms": 8.620208000138518,
+     "prepare_total_ms": 37.20412500024395,
+     "native_set_input_ms": 7.093041999723937,
+     "native_run_sync_ms": 142.92862500042247,
+     "native_get_output_ms": 1.247749999492953,
+     "output_cast_ms": 2.0314590001362376,
+     "box_score_label_ms": 11.746292000680114,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.156625000396161
+    }
+   },
+   "k": 68,
+   "source_frame": 408
+  },
+  {
+   "frame": 69,
+   "time_s": 13.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.441,
+     "bbox_xyxy": [
+      314.85,
+      168.44,
+      321.72,
+      185.58
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 216.4,
+   "http_roundtrip_ms": 338.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.44101086258888245,
+      "label": "person",
+      "box_xyxy": [
+       314.84619140625,
+       168.4423828125,
+       321.71630859375,
+       185.5810546875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 216.44758300044487,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2640830000236747,
+     "image_decode_ms": 6.280167000113579,
+     "image_color_and_geometry_ms": 1.1771670006055501,
+     "image_resize_ms": 0.010208999810856767,
+     "image_normalize_pad_ms": 26.163958000324783,
+     "text_tokenize_ms": 0.21758300044893986,
+     "text_masks_ms": 0.44012499984091846,
+     "input_cast_ms": 8.490416000313417,
+     "prepare_total_ms": 38.52275000008376,
+     "native_set_input_ms": 21.583333000307903,
+     "native_run_sync_ms": 141.23929100060195,
+     "native_get_output_ms": 1.3276660001793061,
+     "output_cast_ms": 2.1020419999331352,
+     "box_score_label_ms": 11.198542000784073,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.747708000664716
+    }
+   },
+   "k": 69,
+   "source_frame": 414
+  },
+  {
+   "frame": 70,
+   "time_s": 14.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.511,
+     "bbox_xyxy": [
+      314.43,
+      168.6,
+      321.82,
+      185.78
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 220.9,
+   "http_roundtrip_ms": 264.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.510999858379364,
+      "label": "person",
+      "box_xyxy": [
+       314.4287109375,
+       168.59619140625,
+       321.8212890625,
+       185.77880859375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 220.88616700057173,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2477500004024478,
+     "image_decode_ms": 6.373499999426713,
+     "image_color_and_geometry_ms": 0.9242910000466509,
+     "image_resize_ms": 0.012833999790018424,
+     "image_normalize_pad_ms": 39.88658300022507,
+     "text_tokenize_ms": 0.1601249996383558,
+     "text_masks_ms": 0.4474159995879745,
+     "input_cast_ms": 8.623124999758147,
+     "prepare_total_ms": 51.470125000378175,
+     "native_set_input_ms": 4.064957999617036,
+     "native_run_sync_ms": 141.2614589999066,
+     "native_get_output_ms": 9.975584000130766,
+     "output_cast_ms": 2.05945800007612,
+     "box_score_label_ms": 11.579458000596787,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.087208000091778
+    }
+   },
+   "k": 70,
+   "source_frame": 420
+  },
+  {
+   "frame": 71,
+   "time_s": 14.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.5718,
+     "bbox_xyxy": [
+      314.67,
+      168.32,
+      321.89,
+      186.41
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 214.1,
+   "http_roundtrip_ms": 261.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.5718263387680054,
+      "label": "person",
+      "box_xyxy": [
+       314.67041015625,
+       168.321533203125,
+       321.89208984375,
+       186.405029296875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 214.08450000035373,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2705000008281786,
+     "image_decode_ms": 5.808541999613226,
+     "image_color_and_geometry_ms": 0.9403330004715826,
+     "image_resize_ms": 0.009624999620427843,
+     "image_normalize_pad_ms": 25.588208000044688,
+     "text_tokenize_ms": 0.16333400071744109,
+     "text_masks_ms": 0.45120799950382207,
+     "input_cast_ms": 8.483707999403123,
+     "prepare_total_ms": 37.12129100040329,
+     "native_set_input_ms": 4.5879169992986135,
+     "native_run_sync_ms": 141.28449999952863,
+     "native_get_output_ms": 1.7012919997796416,
+     "output_cast_ms": 2.4015839999265154,
+     "box_score_label_ms": 26.500834000216855,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 29.36120799950004
+    }
+   },
+   "k": 71,
+   "source_frame": 426
+  },
+  {
+   "frame": 72,
+   "time_s": 14.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.6131,
+     "bbox_xyxy": [
+      314.92,
+      167.88,
+      322.58,
+      186.14
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 203.2,
+   "http_roundtrip_ms": 278.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.6131207942962646,
+      "label": "person",
+      "box_xyxy": [
+       314.92431640625,
+       167.882080078125,
+       322.57568359375,
+       186.141357421875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 203.21379199958756,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.698499999496562,
+     "image_decode_ms": 10.116749999724561,
+     "image_color_and_geometry_ms": 1.0269590002280893,
+     "image_resize_ms": 0.011667000762827229,
+     "image_normalize_pad_ms": 25.546791000124358,
+     "text_tokenize_ms": 0.16041600065364037,
+     "text_masks_ms": 0.44100000013713725,
+     "input_cast_ms": 9.033500000441563,
+     "prepare_total_ms": 37.7947499991933,
+     "native_set_input_ms": 4.367708999780007,
+     "native_run_sync_ms": 141.22237499941548,
+     "native_get_output_ms": 1.420124999640393,
+     "output_cast_ms": 2.509208999981638,
+     "box_score_label_ms": 15.397666999888315,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 18.38054200015904
+    }
+   },
+   "k": 72,
+   "source_frame": 432
+  },
+  {
+   "frame": 73,
+   "time_s": 14.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.5226,
+     "bbox_xyxy": [
+      314.87,
+      167.54,
+      322.32,
+      185.26
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 232.0,
+   "http_roundtrip_ms": 292.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.5225828886032104,
+      "label": "person",
+      "box_xyxy": [
+       314.87060546875,
+       167.5360107421875,
+       322.31689453125,
+       185.2569580078125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 232.0333749994461,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2801249995391117,
+     "image_decode_ms": 5.805916000099387,
+     "image_color_and_geometry_ms": 0.8945419995143311,
+     "image_resize_ms": 0.01195799995912239,
+     "image_normalize_pad_ms": 28.56466699995508,
+     "text_tokenize_ms": 0.1674169998295838,
+     "text_masks_ms": 0.44333400001050904,
+     "input_cast_ms": 9.034375000737782,
+     "prepare_total_ms": 40.58016699946165,
+     "native_set_input_ms": 4.186291999758396,
+     "native_run_sync_ms": 141.31541699953232,
+     "native_get_output_ms": 5.727458000365004,
+     "output_cast_ms": 4.620875000000524,
+     "box_score_label_ms": 34.5298330003061,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 40.17329099951894
+    }
+   },
+   "k": 73,
+   "source_frame": 438
+  },
+  {
+   "frame": 74,
+   "time_s": 14.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.5587,
+     "bbox_xyxy": [
+      314.58,
+      167.2,
+      322.6,
+      185.59
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 248.2,
+   "http_roundtrip_ms": 394.6,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.5586881637573242,
+      "label": "person",
+      "box_xyxy": [
+       314.5849609375,
+       167.200927734375,
+       322.6025390625,
+       185.592041015625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 248.1677910000144,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.636958000039158,
+     "image_decode_ms": 36.52687500016327,
+     "image_color_and_geometry_ms": 4.748625000502216,
+     "image_resize_ms": 0.023916999452922028,
+     "image_normalize_pad_ms": 68.9669169996705,
+     "text_tokenize_ms": 0.16391700046369806,
+     "text_masks_ms": 0.4354579996288521,
+     "input_cast_ms": 9.083959000236064,
+     "prepare_total_ms": 84.96775000003254,
+     "native_set_input_ms": 6.391875000190339,
+     "native_run_sync_ms": 141.3399160001063,
+     "native_get_output_ms": 1.33612500030722,
+     "output_cast_ms": 2.0626669993362157,
+     "box_score_label_ms": 11.53599999997823,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.103833000262966
+    }
+   },
+   "k": 74,
+   "source_frame": 444
+  },
+  {
+   "frame": 75,
+   "time_s": 15.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.5352,
+     "bbox_xyxy": [
+      314.68,
+      167.15,
+      322.82,
+      185.65
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 200.0,
+   "http_roundtrip_ms": 271.4,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.5352199077606201,
+      "label": "person",
+      "box_xyxy": [
+       314.68017578125,
+       167.14599609375,
+       322.81982421875,
+       185.64697265625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 199.97425000019575,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2678749999395222,
+     "image_decode_ms": 5.755749999480031,
+     "image_color_and_geometry_ms": 0.7644580000487622,
+     "image_resize_ms": 0.010207999366684817,
+     "image_normalize_pad_ms": 25.66549999937706,
+     "text_tokenize_ms": 0.16304200016747927,
+     "text_masks_ms": 0.4520840002442128,
+     "input_cast_ms": 8.493041999827255,
+     "prepare_total_ms": 36.95066699947347,
+     "native_set_input_ms": 4.02266699984466,
+     "native_run_sync_ms": 142.51299999978073,
+     "native_get_output_ms": 1.479917000324349,
+     "output_cast_ms": 2.086875000713917,
+     "box_score_label_ms": 12.394666999171022,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.979708999817376
+    }
+   },
+   "k": 75,
+   "source_frame": 450
+  },
+  {
+   "frame": 76,
+   "time_s": 15.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.5745,
+     "bbox_xyxy": [
+      314.84,
+      166.59,
+      322.98,
+      186.38
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 197.9,
+   "http_roundtrip_ms": 255.1,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.5745140910148621,
+      "label": "person",
+      "box_xyxy": [
+       314.83642578125,
+       166.585693359375,
+       322.97607421875,
+       186.383056640625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 197.85820900051476,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2573750000228756,
+     "image_decode_ms": 5.769749999672058,
+     "image_color_and_geometry_ms": 1.141875000030268,
+     "image_resize_ms": 0.0122499995995895,
+     "image_normalize_pad_ms": 25.820082999416627,
+     "text_tokenize_ms": 0.16245799997705035,
+     "text_masks_ms": 0.4427499998200801,
+     "input_cast_ms": 8.523083000000042,
+     "prepare_total_ms": 37.67691700068099,
+     "native_set_input_ms": 4.139624999879743,
+     "native_run_sync_ms": 141.2331660003474,
+     "native_get_output_ms": 1.3667499997609411,
+     "output_cast_ms": 2.058292000583606,
+     "box_score_label_ms": 10.912707999523263,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.409958000011102
+    }
+   },
+   "k": 76,
+   "source_frame": 456
+  },
+  {
+   "frame": 77,
+   "time_s": 15.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.5906,
+     "bbox_xyxy": [
+      315.04,
+      166.65,
+      323.09,
+      186.67
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 221.4,
+   "http_roundtrip_ms": 317.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.5906021595001221,
+      "label": "person",
+      "box_xyxy": [
+       315.0390625,
+       166.651611328125,
+       323.0859375,
+       186.668701171875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 221.36508299990965,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.77025000013964,
+     "image_decode_ms": 10.174209000069823,
+     "image_color_and_geometry_ms": 1.0887920007007779,
+     "image_resize_ms": 0.024208000468206592,
+     "image_normalize_pad_ms": 48.59633400064922,
+     "text_tokenize_ms": 0.165082999956212,
+     "text_masks_ms": 0.45441699967341265,
+     "input_cast_ms": 9.117791999415203,
+     "prepare_total_ms": 61.14441599947895,
+     "native_set_input_ms": 4.059709000102885,
+     "native_run_sync_ms": 141.22850000057952,
+     "native_get_output_ms": 1.2716659994111978,
+     "output_cast_ms": 2.176416000111203,
+     "box_score_label_ms": 10.984750000716303,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.634832999741775
+    }
+   },
+   "k": 77,
+   "source_frame": 462
+  },
+  {
+   "frame": 78,
+   "time_s": 15.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.5901,
+     "bbox_xyxy": [
+      315.12,
+      167.17,
+      323.32,
+      186.5
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 198.0,
+   "http_roundtrip_ms": 287.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.5901297926902771,
+      "label": "person",
+      "box_xyxy": [
+       315.1171875,
+       167.16796875,
+       323.3203125,
+       186.50390625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 198.00608400055353,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2314169998717261,
+     "image_decode_ms": 5.8493749993431265,
+     "image_color_and_geometry_ms": 0.8239580001827562,
+     "image_resize_ms": 0.010207999366684817,
+     "image_normalize_pad_ms": 25.856541999928595,
+     "text_tokenize_ms": 0.16362499991373625,
+     "text_masks_ms": 0.4383750001579756,
+     "input_cast_ms": 8.661332999508886,
+     "prepare_total_ms": 37.508625000555185,
+     "native_set_input_ms": 4.034042000057525,
+     "native_run_sync_ms": 141.24979200005328,
+     "native_get_output_ms": 1.4008750003995374,
+     "output_cast_ms": 2.0612090002032346,
+     "box_score_label_ms": 11.256582999521925,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.783874999717227
+    }
+   },
+   "k": 78,
+   "source_frame": 468
+  },
+  {
+   "frame": 79,
+   "time_s": 15.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.6621,
+     "bbox_xyxy": [
+      315.57,
+      166.83,
+      323.8,
+      186.84
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 197.8,
+   "http_roundtrip_ms": 293.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.6621413826942444,
+      "label": "person",
+      "box_xyxy": [
+       315.5712890625,
+       166.827392578125,
+       323.8037109375,
+       186.844482421875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 197.81854200027738,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.210707999234728,
+     "image_decode_ms": 5.747874999542546,
+     "image_color_and_geometry_ms": 0.8525410003130673,
+     "image_resize_ms": 0.011375000212865416,
+     "image_normalize_pad_ms": 25.564582999322738,
+     "text_tokenize_ms": 0.16450000020995503,
+     "text_masks_ms": 0.4637499996533734,
+     "input_cast_ms": 8.520166000380414,
+     "prepare_total_ms": 37.02241700011655,
+     "native_set_input_ms": 4.162083000665007,
+     "native_run_sync_ms": 141.34925000053045,
+     "native_get_output_ms": 1.2900419997095014,
+     "output_cast_ms": 2.2338750004564645,
+     "box_score_label_ms": 11.286625000138883,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.962666999759676
+    }
+   },
+   "k": 79,
+   "source_frame": 474
+  },
+  {
+   "frame": 80,
+   "time_s": 16.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7275,
+     "bbox_xyxy": [
+      315.54,
+      167.09,
+      323.84,
+      187.82
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 230.6,
+   "http_roundtrip_ms": 316.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.7274917364120483,
+      "label": "person",
+      "box_xyxy": [
+       315.53955078125,
+       167.0855712890625,
+       323.83544921875,
+       187.8167724609375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 230.62229199967987,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.6194590000159224,
+     "image_decode_ms": 9.979958000258193,
+     "image_color_and_geometry_ms": 1.026958000693412,
+     "image_resize_ms": 0.020708999727503397,
+     "image_normalize_pad_ms": 51.9784999996773,
+     "text_tokenize_ms": 0.16129100004036445,
+     "text_masks_ms": 0.44829199941887055,
+     "input_cast_ms": 8.59920799939573,
+     "prepare_total_ms": 63.83212499986257,
+     "native_set_input_ms": 4.083042000274872,
+     "native_run_sync_ms": 141.14333299949067,
+     "native_get_output_ms": 1.3536249998651328,
+     "output_cast_ms": 2.1810830003232695,
+     "box_score_label_ms": 17.55425000010291,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 20.17808300024626
+    }
+   },
+   "k": 80,
+   "source_frame": 480
+  },
+  {
+   "frame": 81,
+   "time_s": 16.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7509,
+     "bbox_xyxy": [
+      315.72,
+      166.68,
+      324.28,
+      188.04
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 232.3,
+   "http_roundtrip_ms": 319.0,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.7509182095527649,
+      "label": "person",
+      "box_xyxy": [
+       315.72021484375,
+       166.6845703125,
+       324.27978515625,
+       188.0419921875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 232.28391699922213,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.6702080003815354,
+     "image_decode_ms": 10.124333999556256,
+     "image_color_and_geometry_ms": 1.014999999824795,
+     "image_resize_ms": 0.024791999749140814,
+     "image_normalize_pad_ms": 55.49425000026531,
+     "text_tokenize_ms": 0.17354100054944865,
+     "text_masks_ms": 0.4611249996742117,
+     "input_cast_ms": 8.764291999796114,
+     "prepare_total_ms": 67.93704199935746,
+     "native_set_input_ms": 4.340874999797961,
+     "native_run_sync_ms": 141.1958329999834,
+     "native_get_output_ms": 4.433625000274333,
+     "output_cast_ms": 2.2513750000143773,
+     "box_score_label_ms": 11.642457999187172,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.342708000185667
+    }
+   },
+   "k": 81,
+   "source_frame": 486
+  },
+  {
+   "frame": 82,
+   "time_s": 16.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7053,
+     "bbox_xyxy": [
+      316.21,
+      166.88,
+      324.41,
+      188.2
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 233.7,
+   "http_roundtrip_ms": 356.0,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.7052778005599976,
+      "label": "person",
+      "box_xyxy": [
+       316.2109375,
+       166.88232421875,
+       324.4140625,
+       188.19580078125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 233.7227090001761,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.5821250001172302,
+     "image_decode_ms": 10.08262499999546,
+     "image_color_and_geometry_ms": 1.3722909998250543,
+     "image_resize_ms": 0.021584000023722183,
+     "image_normalize_pad_ms": 58.29075000019657,
+     "text_tokenize_ms": 0.1601249996383558,
+     "text_masks_ms": 0.45237500035000267,
+     "input_cast_ms": 8.53620799989585,
+     "prepare_total_ms": 70.41037500039238,
+     "native_set_input_ms": 4.385791999993671,
+     "native_run_sync_ms": 143.5700000001816,
+     "native_get_output_ms": 1.2996669993299292,
+     "output_cast_ms": 2.0334999999249703,
+     "box_score_label_ms": 11.538624999957392,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.02829099970404
+    }
+   },
+   "k": 82,
+   "source_frame": 492
+  },
+  {
+   "frame": 83,
+   "time_s": 16.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7833,
+     "bbox_xyxy": [
+      316.35,
+      166.98,
+      324.9,
+      189.5
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 238.4,
+   "http_roundtrip_ms": 323.4,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.7833262085914612,
+      "label": "person",
+      "box_xyxy": [
+       316.34521484375,
+       166.981201171875,
+       324.90478515625,
+       189.503173828125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 238.40979200031143,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.7116249993923702,
+     "image_decode_ms": 10.167208999519062,
+     "image_color_and_geometry_ms": 1.4344169994728873,
+     "image_resize_ms": 0.02216700067947386,
+     "image_normalize_pad_ms": 48.80895899987081,
+     "text_tokenize_ms": 0.16566700014664093,
+     "text_masks_ms": 0.4494580007303739,
+     "input_cast_ms": 8.638875000542612,
+     "prepare_total_ms": 61.03154199990968,
+     "native_set_input_ms": 11.297999999442254,
+     "native_run_sync_ms": 150.33287500045844,
+     "native_get_output_ms": 1.3054999999440042,
+     "output_cast_ms": 2.1525000001929584,
+     "box_score_label_ms": 11.821541000244906,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 14.412707999326813
+    }
+   },
+   "k": 83,
+   "source_frame": 498
+  },
+  {
+   "frame": 84,
+   "time_s": 16.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8019,
+     "bbox_xyxy": [
+      316.68,
+      166.15,
+      325.82,
+      188.58
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 197.7,
+   "http_roundtrip_ms": 271.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8019358515739441,
+      "label": "person",
+      "box_xyxy": [
+       316.68212890625,
+       166.146240234375,
+       325.81787109375,
+       188.580322265625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 197.70537499971397,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2258750002729357,
+     "image_decode_ms": 5.857250000190106,
+     "image_color_and_geometry_ms": 0.8365000003323075,
+     "image_resize_ms": 0.011666999853332527,
+     "image_normalize_pad_ms": 24.93458300068596,
+     "text_tokenize_ms": 0.16508400040038396,
+     "text_masks_ms": 0.4445000004125177,
+     "input_cast_ms": 8.537666999473004,
+     "prepare_total_ms": 36.624290999498044,
+     "native_set_input_ms": 4.631958999198105,
+     "native_run_sync_ms": 141.34399999966263,
+     "native_get_output_ms": 1.3262090005810023,
+     "output_cast_ms": 2.0638329997382243,
+     "box_score_label_ms": 11.200874999303778,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.750916999924812
+    }
+   },
+   "k": 84,
+   "source_frame": 504
+  },
+  {
+   "frame": 85,
+   "time_s": 17.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8238,
+     "bbox_xyxy": [
+      316.67,
+      166.06,
+      325.83,
+      189.55
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 203.8,
+   "http_roundtrip_ms": 238.9,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8237541317939758,
+      "label": "person",
+      "box_xyxy": [
+       316.6650390625,
+       166.058349609375,
+       325.8349609375,
+       189.547119140625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 203.79041700016387,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.1902910000571865,
+     "image_decode_ms": 5.595042000095418,
+     "image_color_and_geometry_ms": 0.939749999815831,
+     "image_resize_ms": 0.01049999991664663,
+     "image_normalize_pad_ms": 29.33087500059628,
+     "text_tokenize_ms": 0.1671250001891167,
+     "text_masks_ms": 0.45004100047663087,
+     "input_cast_ms": 8.731334000003699,
+     "prepare_total_ms": 41.20725000029779,
+     "native_set_input_ms": 4.097332999663195,
+     "native_run_sync_ms": 141.03687499937223,
+     "native_get_output_ms": 4.047166999953333,
+     "output_cast_ms": 2.0527500000753207,
+     "box_score_label_ms": 10.817624999617692,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.371750000260363
+    }
+   },
+   "k": 85,
+   "source_frame": 510
+  },
+  {
+   "frame": 86,
+   "time_s": 17.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8309,
+     "bbox_xyxy": [
+      317.16,
+      165.37,
+      326.59,
+      189.36
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 199.5,
+   "http_roundtrip_ms": 305.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8308687806129456,
+      "label": "person",
+      "box_xyxy": [
+       317.1630859375,
+       165.3662109375,
+       326.5869140625,
+       189.3603515625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 199.50554099978035,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.2069169997630524,
+     "image_decode_ms": 5.659207999997307,
+     "image_color_and_geometry_ms": 0.9764999995240942,
+     "image_resize_ms": 0.012542000149551313,
+     "image_normalize_pad_ms": 25.416999999833934,
+     "text_tokenize_ms": 2.32720900021377,
+     "text_masks_ms": 0.4870829998253612,
+     "input_cast_ms": 8.654334000311792,
+     "prepare_total_ms": 39.4251660000009,
+     "native_set_input_ms": 4.137292000450543,
+     "native_run_sync_ms": 141.19699999992008,
+     "native_get_output_ms": 1.3250420006443164,
+     "output_cast_ms": 2.060041999357054,
+     "box_score_label_ms": 10.861665999982506,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.393916000495665
+    }
+   },
+   "k": 86,
+   "source_frame": 516
+  },
+  {
+   "frame": 87,
+   "time_s": 17.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8305,
+     "bbox_xyxy": [
+      317.0,
+      165.22,
+      326.75,
+      188.8
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 206.0,
+   "http_roundtrip_ms": 321.7,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8304566740989685,
+      "label": "person",
+      "box_xyxy": [
+       316.9970703125,
+       165.223388671875,
+       326.7529296875,
+       188.800048828125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 205.9522500003368,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.1964169998464058,
+     "image_decode_ms": 5.712292000680463,
+     "image_color_and_geometry_ms": 0.7775839994792477,
+     "image_resize_ms": 0.011375000212865416,
+     "image_normalize_pad_ms": 25.346708999677503,
+     "text_tokenize_ms": 0.1639160000195261,
+     "text_masks_ms": 0.44916699971508933,
+     "input_cast_ms": 8.571207999921171,
+     "prepare_total_ms": 36.78616700017301,
+     "native_set_input_ms": 4.046000000016647,
+     "native_run_sync_ms": 141.36324999981298,
+     "native_get_output_ms": 10.07241699971928,
+     "output_cast_ms": 2.050709000286588,
+     "box_score_label_ms": 11.14049999978306,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.655832999575068
+    }
+   },
+   "k": 87,
+   "source_frame": 522
+  },
+  {
+   "frame": 88,
+   "time_s": 17.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8339,
+     "bbox_xyxy": [
+      317.05,
+      165.5,
+      326.7,
+      190.99
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 248.2,
+   "http_roundtrip_ms": 291.8,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8338664174079895,
+      "label": "person",
+      "box_xyxy": [
+       317.05322265625,
+       165.498046875,
+       326.69677734375,
+       190.986328125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 248.16399999963323,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.1949590007134248,
+     "image_decode_ms": 5.717832999835082,
+     "image_color_and_geometry_ms": 1.6356670003006002,
+     "image_resize_ms": 0.014584000382455997,
+     "image_normalize_pad_ms": 36.643833000198356,
+     "text_tokenize_ms": 0.17295899942837423,
+     "text_masks_ms": 0.5387090004660422,
+     "input_cast_ms": 11.977875000411586,
+     "prepare_total_ms": 54.15724999966187,
+     "native_set_input_ms": 8.752624999942782,
+     "native_run_sync_ms": 141.39095900009124,
+     "native_get_output_ms": 4.861790999711957,
+     "output_cast_ms": 4.446749999260646,
+     "box_score_label_ms": 32.62466599971958,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 38.926416000322206
+    }
+   },
+   "k": 88,
+   "source_frame": 528
+  },
+  {
+   "frame": 89,
+   "time_s": 17.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8649,
+     "bbox_xyxy": [
+      316.69,
+      164.43,
+      327.06,
+      191.35
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 257.2,
+   "http_roundtrip_ms": 371.9,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8648820519447327,
+      "label": "person",
+      "box_xyxy": [
+       316.689453125,
+       164.432373046875,
+       327.060546875,
+       191.348876953125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 257.1511260002808,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.5654999999460415,
+     "image_decode_ms": 9.809333000703191,
+     "image_color_and_geometry_ms": 0.9140829997704714,
+     "image_resize_ms": 0.017790999663702678,
+     "image_normalize_pad_ms": 66.60499999998137,
+     "text_tokenize_ms": 0.16070899982878473,
+     "text_masks_ms": 0.4293330002838047,
+     "input_cast_ms": 8.513750000020082,
+     "prepare_total_ms": 78.14041700021335,
+     "native_set_input_ms": 3.7464580000232672,
+     "native_run_sync_ms": 141.271376000077,
+     "native_get_output_ms": 13.284832999488572,
+     "output_cast_ms": 2.3613329994987,
+     "box_score_label_ms": 17.847375000201282,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 20.682958000179497
+    }
+   },
+   "k": 89,
+   "source_frame": 534
+  },
+  {
+   "frame": 90,
+   "time_s": 18.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8532,
+     "bbox_xyxy": [
+      316.98,
+      164.52,
+      327.39,
+      192.67
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 205.9,
+   "http_roundtrip_ms": 256.4,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8531803488731384,
+      "label": "person",
+      "box_xyxy": [
+       316.982421875,
+       164.520263671875,
+       327.392578125,
+       192.667236328125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 205.93970800018724,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.1742500000764267,
+     "image_decode_ms": 5.641125000693137,
+     "image_color_and_geometry_ms": 0.6865830000606366,
+     "image_resize_ms": 0.010791000022436492,
+     "image_normalize_pad_ms": 25.524040999698627,
+     "text_tokenize_ms": 0.16187500023079338,
+     "text_masks_ms": 0.4436250001162989,
+     "input_cast_ms": 13.748583999586117,
+     "prepare_total_ms": 42.06854099993507,
+     "native_set_input_ms": 4.017125000245869,
+     "native_run_sync_ms": 141.20283299962466,
+     "native_get_output_ms": 4.815416000383266,
+     "output_cast_ms": 2.059749999716587,
+     "box_score_label_ms": 11.286625000138883,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.804000000163796
+    }
+   },
+   "k": 90,
+   "source_frame": 540
+  },
+  {
+   "frame": 91,
+   "time_s": 18.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8232,
+     "bbox_xyxy": [
+      316.67,
+      164.16,
+      327.08,
+      193.03
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 224.9,
+   "http_roundtrip_ms": 287.9,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8231863379478455,
+      "label": "person",
+      "box_xyxy": [
+       316.669921875,
+       164.15771484375,
+       327.080078125,
+       193.02978515625
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 224.9397499999759,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.496082999641658,
+     "image_decode_ms": 9.68129200009571,
+     "image_color_and_geometry_ms": 0.9867079998002737,
+     "image_resize_ms": 0.0195419997908175,
+     "image_normalize_pad_ms": 52.45887499950186,
+     "text_tokenize_ms": 0.1610000008440693,
+     "text_masks_ms": 0.4453749997992418,
+     "input_cast_ms": 8.581707999837818,
+     "prepare_total_ms": 64.2623329995331,
+     "native_set_input_ms": 4.269125000064378,
+     "native_run_sync_ms": 141.20137600002636,
+     "native_get_output_ms": 1.7115000000558211,
+     "output_cast_ms": 2.103499999975611,
+     "box_score_label_ms": 10.909208000157378,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.467417000356363
+    }
+   },
+   "k": 91,
+   "source_frame": 546
+  },
+  {
+   "frame": 92,
+   "time_s": 18.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8433,
+     "bbox_xyxy": [
+      316.57,
+      163.67,
+      327.18,
+      192.81
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 241.8,
+   "http_roundtrip_ms": 338.3,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8432507514953613,
+      "label": "person",
+      "box_xyxy": [
+       316.5673828125,
+       163.67431640625,
+       327.1826171875,
+       192.81005859375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 241.81324999972276,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.3896250004327158,
+     "image_decode_ms": 9.639291999519628,
+     "image_color_and_geometry_ms": 0.9966249999706633,
+     "image_resize_ms": 0.018374999854131602,
+     "image_normalize_pad_ms": 52.048207999177976,
+     "text_tokenize_ms": 0.16274999961751746,
+     "text_masks_ms": 0.45704100011789706,
+     "input_cast_ms": 13.146291999873938,
+     "prepare_total_ms": 68.41187499958323,
+     "native_set_input_ms": 4.279624999981024,
+     "native_run_sync_ms": 141.16754200040305,
+     "native_get_output_ms": 1.4040839996596333,
+     "output_cast_ms": 2.4622499995530234,
+     "box_score_label_ms": 23.603708000337065,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 26.520082999923034
+    }
+   },
+   "k": 92,
+   "source_frame": 552
+  },
+  {
+   "frame": 93,
+   "time_s": 18.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8579,
+     "bbox_xyxy": [
+      316.59,
+      163.91,
+      327.79,
+      193.99
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 223.2,
+   "http_roundtrip_ms": 321.5,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8578872084617615,
+      "label": "person",
+      "box_xyxy": [
+       316.5869140625,
+       163.905029296875,
+       327.7880859375,
+       193.985595703125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 223.18158300004143,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.440084000227216,
+     "image_decode_ms": 9.548583000650979,
+     "image_color_and_geometry_ms": 1.8232080001325812,
+     "image_resize_ms": 0.020708999727503397,
+     "image_normalize_pad_ms": 50.12554199947772,
+     "text_tokenize_ms": 0.16829199921630789,
+     "text_masks_ms": 0.4558749997158884,
+     "input_cast_ms": 8.60329199986154,
+     "prepare_total_ms": 62.72204100059753,
+     "native_set_input_ms": 4.21662499957165,
+     "native_run_sync_ms": 141.1888339998768,
+     "native_get_output_ms": 1.3953339994259295,
+     "output_cast_ms": 2.0626669993362157,
+     "box_score_label_ms": 10.996125000019674,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.631625000016356
+    }
+   },
+   "k": 93,
+   "source_frame": 558
+  },
+  {
+   "frame": 94,
+   "time_s": 18.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8586,
+     "bbox_xyxy": [
+      316.34,
+      163.73,
+      327.41,
+      194.51
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 199.1,
+   "http_roundtrip_ms": 252.5,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8586000800132751,
+      "label": "person",
+      "box_xyxy": [
+       316.337890625,
+       163.729248046875,
+       327.412109375,
+       194.512939453125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 199.06425000044692,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 1.098416999411711,
+     "image_decode_ms": 5.516000000170607,
+     "image_color_and_geometry_ms": 1.0173330001634895,
+     "image_resize_ms": 0.009332999979960732,
+     "image_normalize_pad_ms": 25.245208000342245,
+     "text_tokenize_ms": 0.1647909994062502,
+     "text_masks_ms": 0.4494579998208792,
+     "input_cast_ms": 9.130333000030078,
+     "prepare_total_ms": 37.484708999727445,
+     "native_set_input_ms": 4.96679200023209,
+     "native_run_sync_ms": 141.3533329996426,
+     "native_get_output_ms": 1.2853750004069298,
+     "output_cast_ms": 2.036124999904132,
+     "box_score_label_ms": 10.993208999934723,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.943707999715116
+    }
+   },
+   "k": 94,
+   "source_frame": 564
+  },
+  {
+   "frame": 95,
+   "time_s": 19.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8471,
+     "bbox_xyxy": [
+      316.54,
+      162.49,
+      327.83,
+      196.81
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 246.0,
+   "http_roundtrip_ms": 306.2,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8470844030380249,
+      "label": "person",
+      "box_xyxy": [
+       316.54296875,
+       162.48779296875,
+       327.83203125,
+       196.80908203125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 246.004499999799,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.266541000608413,
+     "image_decode_ms": 9.696166000139783,
+     "image_color_and_geometry_ms": 1.126125000155298,
+     "image_resize_ms": 0.021582999579550233,
+     "image_normalize_pad_ms": 46.14662499989208,
+     "text_tokenize_ms": 0.16245799997705035,
+     "text_masks_ms": 0.442458000179613,
+     "input_cast_ms": 8.478166000713827,
+     "prepare_total_ms": 57.84945800041896,
+     "native_set_input_ms": 4.178707999926701,
+     "native_run_sync_ms": 141.27749999988737,
+     "native_get_output_ms": 4.737541999929817,
+     "output_cast_ms": 4.430417000548914,
+     "box_score_label_ms": 32.544749999942724,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 37.91316699971503
+    }
+   },
+   "k": 95,
+   "source_frame": 570
+  },
+  {
+   "frame": 96,
+   "time_s": 19.2,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8487,
+     "bbox_xyxy": [
+      316.43,
+      161.63,
+      327.95,
+      196.61
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 256.5,
+   "http_roundtrip_ms": 366.1,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8487215638160706,
+      "label": "person",
+      "box_xyxy": [
+       316.42578125,
+       161.630859375,
+       327.94921875,
+       196.611328125
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 256.4622079999026,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.210833999924944,
+     "image_decode_ms": 9.640166999815847,
+     "image_color_and_geometry_ms": 2.02999999964959,
+     "image_resize_ms": 0.022750000425730832,
+     "image_normalize_pad_ms": 75.37104100083525,
+     "text_tokenize_ms": 0.15925000025163172,
+     "text_masks_ms": 0.5789580000055139,
+     "input_cast_ms": 8.725500000764441,
+     "prepare_total_ms": 88.79208300004393,
+     "native_set_input_ms": 11.42429199990147,
+     "native_run_sync_ms": 141.37200000004668,
+     "native_get_output_ms": 1.2664169998970465,
+     "output_cast_ms": 2.1244999998089042,
+     "box_score_label_ms": 11.046874999919964,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.579707999269885
+    }
+   },
+   "k": 96,
+   "source_frame": 576
+  },
+  {
+   "frame": 97,
+   "time_s": 19.4,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8575,
+     "bbox_xyxy": [
+      315.94,
+      160.81,
+      327.81,
+      196.73
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 216.0,
+   "http_roundtrip_ms": 256.5,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8575296401977539,
+      "label": "person",
+      "box_xyxy": [
+       315.9423828125,
+       160.806884765625,
+       327.8076171875,
+       196.732177734375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 216.0057080000115,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.2324159999698168,
+     "image_decode_ms": 9.412667000106012,
+     "image_color_and_geometry_ms": 1.0765420001916937,
+     "image_resize_ms": 0.018375000763626304,
+     "image_normalize_pad_ms": 42.49641699971107,
+     "text_tokenize_ms": 0.16216600033658324,
+     "text_masks_ms": 0.46258400016085943,
+     "input_cast_ms": 8.800458000223443,
+     "prepare_total_ms": 54.76304199964943,
+     "native_set_input_ms": 4.346417000306246,
+     "native_run_sync_ms": 141.76779199988232,
+     "native_get_output_ms": 1.329415999862249,
+     "output_cast_ms": 2.0784170001206803,
+     "box_score_label_ms": 11.260083999331982,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.771625000117638
+    }
+   },
+   "k": 97,
+   "source_frame": 582
+  },
+  {
+   "frame": 98,
+   "time_s": 19.6,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8359,
+     "bbox_xyxy": [
+      315.82,
+      160.16,
+      327.93,
+      198.08
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 213.6,
+   "http_roundtrip_ms": 279.9,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8358858227729797,
+      "label": "person",
+      "box_xyxy": [
+       315.8154296875,
+       160.15869140625,
+       327.9345703125,
+       198.08349609375
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 213.6058759997468,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 2.108458000293467,
+     "image_decode_ms": 9.522917000140296,
+     "image_color_and_geometry_ms": 1.1342919997332501,
+     "image_resize_ms": 0.02216700067947386,
+     "image_normalize_pad_ms": 41.89295800006221,
+     "text_tokenize_ms": 0.16216600033658324,
+     "text_masks_ms": 0.4345839997768053,
+     "input_cast_ms": 8.668917000250076,
+     "prepare_total_ms": 53.76350000005914,
+     "native_set_input_ms": 3.9173749992187368,
+     "native_run_sync_ms": 141.20925099996384,
+     "native_get_output_ms": 1.2594159998116083,
+     "output_cast_ms": 2.0690829996965476,
+     "box_score_label_ms": 10.89841599969077,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.432124999781081
+    }
+   },
+   "k": 98,
+   "source_frame": 588
+  },
+  {
+   "frame": 99,
+   "time_s": 19.8,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8713,
+     "bbox_xyxy": [
+      315.3,
+      159.54,
+      327.82,
+      199.75
+     ],
+     "query_id": 0
+    }
+   ],
+   "elapsed_ms": 199.0,
+   "http_roundtrip_ms": 262.8,
+   "width": 640,
+   "height": 360,
+   "raw_payload": {
+    "width": 640,
+    "height": 360,
+    "detections": [
+     {
+      "query_id": 0,
+      "score": 0.8712559342384338,
+      "label": "person",
+      "box_xyxy": [
+       315.302734375,
+       159.54345703125,
+       327.822265625,
+       199.75341796875
+      ]
+     }
+    ],
+    "prompt": "person.",
+    "elapsed_ms": 199.00124999912805,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "timings": {
+     "image_base64_decode_ms": 0.9893329997794353,
+     "image_decode_ms": 5.692457999430189,
+     "image_color_and_geometry_ms": 0.7734999999229331,
+     "image_resize_ms": 0.012540999705379363,
+     "image_normalize_pad_ms": 25.04483299981075,
+     "text_tokenize_ms": 0.165082999956212,
+     "text_masks_ms": 0.4450839996934519,
+     "input_cast_ms": 8.545542000319983,
+     "prepare_total_ms": 36.67708299963124,
+     "native_set_input_ms": 4.563415999655263,
+     "native_run_sync_ms": 142.08599999983562,
+     "native_get_output_ms": 2.146667000488378,
+     "output_cast_ms": 2.0384580002428265,
+     "box_score_label_ms": 11.00895799936552,
+     "overlay_draw_ms": 0.0,
+     "finish_total_ms": 13.50183299928176
+    }
+   },
+   "k": 99,
+   "source_frame": 594
+  }
+ ]
+}

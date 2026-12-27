@@ -1,0 +1,22 @@
+﻿NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
+NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
+NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
+NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
+NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
+NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
+NPU load:  Core0:  0%, Core1:  0%, Core2:  0%,
+NPU load:  Core0: 46%, Core1:  0%, Core2:  0%,
+NPU load:  Core0: 46%, Core1:  0%, Core2:  0%,
+NPU load:  Core0: 46%, Core1:  0%, Core2:  0%,
+stbi_load return
+stbir_resize_uint8load_image success image_name:/vendor/etc/models/bus.jpg
+rknn_inputs_set
+rknn_run
+rknn_outputs_get
+Run success,cost 21369 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt
+person @ (209 242 285 509) 0.883214
+person @ (479 238 560 526) 0.870588
+person @ (109 238 232 534) 0.832019
+bus @ (96 129 552 464) 0.696932
+person @ (80 354 122 518) 0.347067
+loop count = 50 , average run  29.512240 ms

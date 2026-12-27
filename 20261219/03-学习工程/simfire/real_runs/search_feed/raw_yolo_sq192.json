@@ -1,0 +1,1311 @@
+{
+ "target": "10.77.0.11:8710",
+ "model": "vendor rknn_yolov5_demo / yolov5s-640-640.rknn (COCO)",
+ "input": "square crop 192x192 at original(864,444)-(1056,636), resized640x640",
+ "frames": [
+  {
+   "frame": 0,
+   "time_s": 0.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.7386,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_000.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22303 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.738600 ms\r\n"
+  },
+  {
+   "frame": 1,
+   "time_s": 0.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.3874,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_001.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 24913 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.387400 ms\r\n"
+  },
+  {
+   "frame": 2,
+   "time_s": 1.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 34.31244,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_002.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21253 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  34.312440 ms\r\n"
+  },
+  {
+   "frame": 3,
+   "time_s": 1.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.59666,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_003.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22211 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.596660 ms\r\n"
+  },
+  {
+   "frame": 4,
+   "time_s": 2.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.82532,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_004.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21584 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.825320 ms\r\n"
+  },
+  {
+   "frame": 5,
+   "time_s": 2.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.01228,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_005.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21523 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.012280 ms\r\n"
+  },
+  {
+   "frame": 6,
+   "time_s": 3.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.12156,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_006.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21754 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.121560 ms\r\n"
+  },
+  {
+   "frame": 7,
+   "time_s": 3.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.63866,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_007.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21156 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.638660 ms\r\n"
+  },
+  {
+   "frame": 8,
+   "time_s": 4.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.61454,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_008.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21289 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.614540 ms\r\n"
+  },
+  {
+   "frame": 9,
+   "time_s": 4.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.0946,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_009.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21495 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.094600 ms\r\n"
+  },
+  {
+   "frame": 10,
+   "time_s": 5.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.49112,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_010.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22226 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.491120 ms\r\n"
+  },
+  {
+   "frame": 11,
+   "time_s": 5.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.41342,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_011.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 23512 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.413420 ms\r\n"
+  },
+  {
+   "frame": 12,
+   "time_s": 6.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.63348,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_012.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 20577 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nbird @ (311 259 335 299) 0.192910\r\nloop count = 50 , average run  33.633480 ms\r\n"
+  },
+  {
+   "frame": 13,
+   "time_s": 6.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 34.15146,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_013.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21899 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  34.151460 ms\r\n"
+  },
+  {
+   "frame": 14,
+   "time_s": 7.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 34.12378,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_014.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22687 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  34.123780 ms\r\n"
+  },
+  {
+   "frame": 15,
+   "time_s": 7.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.97354,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_015.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27837 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.973540 ms\r\n"
+  },
+  {
+   "frame": 16,
+   "time_s": 8.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 34.33202,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_016.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 28984 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  34.332020 ms\r\n"
+  },
+  {
+   "frame": 17,
+   "time_s": 8.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.89578,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_017.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 24770 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.895780 ms\r\n"
+  },
+  {
+   "frame": 18,
+   "time_s": 9.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.87026,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_018.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27081 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.870260 ms\r\n"
+  },
+  {
+   "frame": 19,
+   "time_s": 9.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.59928,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_019.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27762 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.599280 ms\r\n"
+  },
+  {
+   "frame": 20,
+   "time_s": 10.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.3068,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_020.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27308 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.306800 ms\r\n"
+  },
+  {
+   "frame": 21,
+   "time_s": 10.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.60546,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_021.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 33425 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.605460 ms\r\n"
+  },
+  {
+   "frame": 22,
+   "time_s": 11.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.15458,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_022.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 26543 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.154580 ms\r\n"
+  },
+  {
+   "frame": 23,
+   "time_s": 11.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.42008,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_023.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 23375 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.420080 ms\r\n"
+  },
+  {
+   "frame": 24,
+   "time_s": 12.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 34.01062,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_024.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 24075 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  34.010620 ms\r\n"
+  },
+  {
+   "frame": 25,
+   "time_s": 12.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.63406,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_025.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 28861 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  30.634060 ms\r\n"
+  },
+  {
+   "frame": 26,
+   "time_s": 13.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.43166,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_026.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 35773 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.431660 ms\r\n"
+  },
+  {
+   "frame": 27,
+   "time_s": 13.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 34.3339,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_027.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 32022 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  34.333900 ms\r\n"
+  },
+  {
+   "frame": 28,
+   "time_s": 14.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.8647,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_028.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27742 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.864700 ms\r\n"
+  },
+  {
+   "frame": 29,
+   "time_s": 14.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.83706,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_029.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22558 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  30.837060 ms\r\n"
+  },
+  {
+   "frame": 30,
+   "time_s": 15.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.4544,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_030.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 26549 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.454400 ms\r\n"
+  },
+  {
+   "frame": 31,
+   "time_s": 15.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.00268,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_031.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 34906 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.002680 ms\r\n"
+  },
+  {
+   "frame": 32,
+   "time_s": 16.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 35.04462,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_032.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 24699 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  35.044620 ms\r\n"
+  },
+  {
+   "frame": 33,
+   "time_s": 16.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.37906,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_033.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 29575 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.379060 ms\r\n"
+  },
+  {
+   "frame": 34,
+   "time_s": 17.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.6412,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_034.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 23414 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.641200 ms\r\n"
+  },
+  {
+   "frame": 35,
+   "time_s": 17.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.85924,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_035.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27813 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.859240 ms\r\n"
+  },
+  {
+   "frame": 36,
+   "time_s": 18.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.83802,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_036.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 29794 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.838020 ms\r\n"
+  },
+  {
+   "frame": 37,
+   "time_s": 18.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.76662,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_037.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27823 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.766620 ms\r\n"
+  },
+  {
+   "frame": 38,
+   "time_s": 19.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.6687,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_038.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 29104 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.668700 ms\r\n"
+  },
+  {
+   "frame": 39,
+   "time_s": 19.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.34696,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_039.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21874 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.346960 ms\r\n"
+  },
+  {
+   "frame": 40,
+   "time_s": 20.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.21754,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_040.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 25463 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.217540 ms\r\n"
+  },
+  {
+   "frame": 41,
+   "time_s": 20.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.06276,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_041.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 28575 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.062760 ms\r\n"
+  },
+  {
+   "frame": 42,
+   "time_s": 21.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.48778,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_042.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21578 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.487780 ms\r\n"
+  },
+  {
+   "frame": 43,
+   "time_s": 21.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.84132,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_043.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 23271 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.841320 ms\r\n"
+  },
+  {
+   "frame": 44,
+   "time_s": 22.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.94546,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_044.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 29735 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.945460 ms\r\n"
+  },
+  {
+   "frame": 45,
+   "time_s": 22.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.43546,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_045.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 34568 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nbroccoli @ (1 447 151 639) 0.248028\r\nloop count = 50 , average run  32.435460 ms\r\n"
+  },
+  {
+   "frame": 46,
+   "time_s": 23.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.695,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_046.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 28824 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.695000 ms\r\n"
+  },
+  {
+   "frame": 47,
+   "time_s": 23.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.43886,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_047.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 28922 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.438860 ms\r\n"
+  },
+  {
+   "frame": 48,
+   "time_s": 24.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.60478,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_048.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 30441 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.604780 ms\r\n"
+  },
+  {
+   "frame": 49,
+   "time_s": 24.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2813,
+     "bbox_xyxy": [
+      293.0,
+      241.0,
+      344.0,
+      378.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.01768,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_049.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 30891 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (293 241 344 378) 0.281292\r\nloop count = 50 , average run  33.017680 ms\r\n"
+  },
+  {
+   "frame": 50,
+   "time_s": 25.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2381,
+     "bbox_xyxy": [
+      293.0,
+      241.0,
+      347.0,
+      381.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 34.17008,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_050.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 28971 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (293 241 347 381) 0.238062\r\nloop count = 50 , average run  34.170080 ms\r\n"
+  },
+  {
+   "frame": 51,
+   "time_s": 25.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3156,
+     "bbox_xyxy": [
+      295.0,
+      238.0,
+      346.0,
+      382.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.43272,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_051.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 28272 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (295 238 346 382) 0.315571\r\nbroccoli @ (0 468 121 637) 0.263529\r\nloop count = 50 , average run  32.432720 ms\r\n"
+  },
+  {
+   "frame": 52,
+   "time_s": 26.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.44186,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_052.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 26990 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.441860 ms\r\n"
+  },
+  {
+   "frame": 53,
+   "time_s": 26.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3587,
+     "bbox_xyxy": [
+      293.0,
+      238.0,
+      349.0,
+      383.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.6301,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_053.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 34817 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (293 238 349 383) 0.358724\r\nloop count = 50 , average run  31.630100 ms\r\n"
+  },
+  {
+   "frame": 54,
+   "time_s": 27.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2997,
+     "bbox_xyxy": [
+      294.0,
+      236.0,
+      343.0,
+      385.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.93006,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_054.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27476 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (294 236 343 385) 0.299700\r\nloop count = 50 , average run  33.930060 ms\r\n"
+  },
+  {
+   "frame": 55,
+   "time_s": 27.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2313,
+     "bbox_xyxy": [
+      294.0,
+      236.0,
+      343.0,
+      386.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.66216,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_055.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 23383 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (294 236 343 386) 0.231265\r\nloop count = 50 , average run  32.662160 ms\r\n"
+  },
+  {
+   "frame": 56,
+   "time_s": 28.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.22004,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_056.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 24712 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  33.220040 ms\r\n"
+  },
+  {
+   "frame": 57,
+   "time_s": 28.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.27126,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_057.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 26367 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  32.271260 ms\r\n"
+  },
+  {
+   "frame": 58,
+   "time_s": 29.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3316,
+     "bbox_xyxy": [
+      292.0,
+      234.0,
+      343.0,
+      396.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.38852,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_058.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 29048 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (292 234 343 396) 0.331565\r\nloop count = 50 , average run  32.388520 ms\r\n"
+  },
+  {
+   "frame": 59,
+   "time_s": 29.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3152,
+     "bbox_xyxy": [
+      289.0,
+      233.0,
+      346.0,
+      397.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.21816,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_059.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27421 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (289 233 346 397) 0.315156\r\nloop count = 50 , average run  33.218160 ms\r\n"
+  },
+  {
+   "frame": 60,
+   "time_s": 30.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3273,
+     "bbox_xyxy": [
+      290.0,
+      231.0,
+      345.0,
+      390.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.04084,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_060.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27280 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (290 231 345 390) 0.327336\r\nloop count = 50 , average run  33.040840 ms\r\n"
+  },
+  {
+   "frame": 61,
+   "time_s": 30.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3873,
+     "bbox_xyxy": [
+      291.0,
+      232.0,
+      345.0,
+      387.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.1788,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_061.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 32214 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (291 232 345 387) 0.387313\r\nloop count = 50 , average run  32.178800 ms\r\n"
+  },
+  {
+   "frame": 62,
+   "time_s": 31.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3349,
+     "bbox_xyxy": [
+      289.0,
+      230.0,
+      343.0,
+      394.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.1638,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_062.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 29196 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (289 230 343 394) 0.334856\r\nloop count = 50 , average run  31.163800 ms\r\n"
+  },
+  {
+   "frame": 63,
+   "time_s": 31.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.1756,
+     "bbox_xyxy": [
+      287.0,
+      226.0,
+      347.0,
+      402.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.80524,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_063.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 30288 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (287 226 347 402) 0.175640\r\nloop count = 50 , average run  32.805240 ms\r\n"
+  },
+  {
+   "frame": 64,
+   "time_s": 32.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.5119,
+     "bbox_xyxy": [
+      288.0,
+      225.0,
+      345.0,
+      400.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.8071,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_064.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 29707 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (288 225 345 400) 0.511926\r\nloop count = 50 , average run  32.807100 ms\r\n"
+  },
+  {
+   "frame": 65,
+   "time_s": 32.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.4747,
+     "bbox_xyxy": [
+      287.0,
+      224.0,
+      347.0,
+      400.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.56472,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_065.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22875 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (287 224 347 400) 0.474741\r\nloop count = 50 , average run  31.564720 ms\r\n"
+  },
+  {
+   "frame": 66,
+   "time_s": 33.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.1944,
+     "bbox_xyxy": [
+      286.0,
+      223.0,
+      347.0,
+      396.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.48974,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_066.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 28701 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nbird @ (284 220 347 403) 0.224606\r\nperson @ (286 223 347 396) 0.194387\r\nloop count = 50 , average run  32.489740 ms\r\n"
+  },
+  {
+   "frame": 67,
+   "time_s": 33.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2473,
+     "bbox_xyxy": [
+      285.0,
+      212.0,
+      345.0,
+      400.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.0004,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_067.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 26331 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (285 212 345 400) 0.247320\r\nloop count = 50 , average run  32.000400 ms\r\n"
+  },
+  {
+   "frame": 68,
+   "time_s": 34.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3926,
+     "bbox_xyxy": [
+      284.0,
+      213.0,
+      346.0,
+      403.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.6694,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_068.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 28247 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (284 213 346 403) 0.392618\r\nloop count = 50 , average run  33.669400 ms\r\n"
+  },
+  {
+   "frame": 69,
+   "time_s": 34.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2154,
+     "bbox_xyxy": [
+      284.0,
+      215.0,
+      346.0,
+      403.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.26538,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_069.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 33303 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nbird @ (283 210 346 406) 0.225329\r\nperson @ (284 215 346 403) 0.215394\r\nloop count = 50 , average run  33.265380 ms\r\n"
+  },
+  {
+   "frame": 70,
+   "time_s": 35.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3534,
+     "bbox_xyxy": [
+      280.0,
+      200.0,
+      351.0,
+      409.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.47088,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_070.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27410 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (280 200 351 409) 0.353356\r\nloop count = 50 , average run  32.470880 ms\r\n"
+  },
+  {
+   "frame": 71,
+   "time_s": 35.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.7904,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_071.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 27746 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nbottle @ (285 204 344 408) 0.370196\r\nloop count = 50 , average run  33.790400 ms\r\n"
+  },
+  {
+   "frame": 72,
+   "time_s": 36.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.22728,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_072.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 24523 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nbird @ (286 204 354 406) 0.074279\r\nloop count = 50 , average run  31.227280 ms\r\n"
+  },
+  {
+   "frame": 73,
+   "time_s": 36.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.62332,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_073.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 24577 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  30.623320 ms\r\n"
+  },
+  {
+   "frame": 74,
+   "time_s": 37.0,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.3259,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_074.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22544 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nbottle @ (290 193 343 391) 0.232910\r\nloop count = 50 , average run  31.325900 ms\r\n"
+  },
+  {
+   "frame": 75,
+   "time_s": 37.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.21582,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_075.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22352 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nloop count = 50 , average run  31.215820 ms\r\n"
+  },
+  {
+   "frame": 76,
+   "time_s": 38.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2874,
+     "bbox_xyxy": [
+      280.0,
+      191.0,
+      357.0,
+      417.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.4638,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_076.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21983 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (280 191 357 417) 0.287351\r\nloop count = 50 , average run  31.463800 ms\r\n"
+  },
+  {
+   "frame": 77,
+   "time_s": 38.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2055,
+     "bbox_xyxy": [
+      283.0,
+      190.0,
+      364.0,
+      418.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.37362,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_077.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22506 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (283 190 364 418) 0.205459\r\nloop count = 50 , average run  30.373620 ms\r\n"
+  },
+  {
+   "frame": 78,
+   "time_s": 39.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.2079,
+     "bbox_xyxy": [
+      282.0,
+      188.0,
+      365.0,
+      423.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.55502,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_078.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 24334 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (282 188 365 423) 0.207920\r\nloop count = 50 , average run  30.555020 ms\r\n"
+  },
+  {
+   "frame": 79,
+   "time_s": 39.5,
+   "detections": [],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.61506,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_079.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 23618 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nbottle @ (288 189 360 417) 0.468420\r\nloop count = 50 , average run  31.615060 ms\r\n"
+  },
+  {
+   "frame": 80,
+   "time_s": 40.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.3089,
+     "bbox_xyxy": [
+      292.0,
+      184.0,
+      367.0,
+      422.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.94414,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_080.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22508 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (292 184 367 422) 0.308897\r\nbottle @ (295 184 365 413) 0.115417\r\nloop count = 50 , average run  31.944140 ms\r\n"
+  },
+  {
+   "frame": 81,
+   "time_s": 40.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.1627,
+     "bbox_xyxy": [
+      292.0,
+      186.0,
+      373.0,
+      425.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.90016,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_081.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21864 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (292 186 373 425) 0.162676\r\nbottle @ (291 185 374 425) 0.070973\r\nloop count = 50 , average run  30.900160 ms\r\n"
+  },
+  {
+   "frame": 82,
+   "time_s": 41.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.4133,
+     "bbox_xyxy": [
+      293.0,
+      178.0,
+      369.0,
+      434.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.15206,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_082.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 23488 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (293 178 369 434) 0.413303\r\nloop count = 50 , average run  30.152060 ms\r\n"
+  },
+  {
+   "frame": 83,
+   "time_s": 41.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7735,
+     "bbox_xyxy": [
+      295.0,
+      184.0,
+      375.0,
+      436.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.21808,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_083.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21914 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (295 184 375 436) 0.773518\r\nloop count = 50 , average run  32.218080 ms\r\n"
+  },
+  {
+   "frame": 84,
+   "time_s": 42.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7782,
+     "bbox_xyxy": [
+      298.0,
+      181.0,
+      390.0,
+      444.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.23938,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_084.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21257 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (298 181 390 444) 0.778162\r\nloop count = 50 , average run  32.239380 ms\r\n"
+  },
+  {
+   "frame": 85,
+   "time_s": 42.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.4574,
+     "bbox_xyxy": [
+      300.0,
+      173.0,
+      388.0,
+      446.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.106,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_085.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22015 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (300 173 388 446) 0.457424\r\nloop count = 50 , average run  31.106000 ms\r\n"
+  },
+  {
+   "frame": 86,
+   "time_s": 43.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7875,
+     "bbox_xyxy": [
+      300.0,
+      176.0,
+      392.0,
+      443.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.70354,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_086.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21912 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (300 176 392 443) 0.787451\r\nloop count = 50 , average run  31.703540 ms\r\n"
+  },
+  {
+   "frame": 87,
+   "time_s": 43.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.5836,
+     "bbox_xyxy": [
+      299.0,
+      172.0,
+      398.0,
+      454.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.36138,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_087.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22003 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (299 172 398 454) 0.583622\r\nloop count = 50 , average run  31.361380 ms\r\n"
+  },
+  {
+   "frame": 88,
+   "time_s": 44.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7179,
+     "bbox_xyxy": [
+      303.0,
+      168.0,
+      399.0,
+      460.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.76872,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_088.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22912 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (303 168 399 460) 0.717924\r\nloop count = 50 , average run  30.768720 ms\r\n"
+  },
+  {
+   "frame": 89,
+   "time_s": 44.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.6225,
+     "bbox_xyxy": [
+      295.0,
+      163.0,
+      401.0,
+      468.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.99426,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_089.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21417 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (295 163 401 468) 0.622530\r\nloop count = 50 , average run  30.994260 ms\r\n"
+  },
+  {
+   "frame": 90,
+   "time_s": 45.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.5684,
+     "bbox_xyxy": [
+      298.0,
+      160.0,
+      404.0,
+      472.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.8718,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_090.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 25632 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (298 160 404 472) 0.568397\r\nloop count = 50 , average run  31.871800 ms\r\n"
+  },
+  {
+   "frame": 91,
+   "time_s": 45.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7695,
+     "bbox_xyxy": [
+      290.0,
+      153.0,
+      399.0,
+      476.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.93076,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_091.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21450 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (290 153 399 476) 0.769520\r\nloop count = 50 , average run  30.930760 ms\r\n"
+  },
+  {
+   "frame": 92,
+   "time_s": 46.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.759,
+     "bbox_xyxy": [
+      294.0,
+      148.0,
+      404.0,
+      488.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.83216,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_092.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22013 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (294 148 404 488) 0.758970\r\nloop count = 50 , average run  31.832160 ms\r\n"
+  },
+  {
+   "frame": 93,
+   "time_s": 46.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.6406,
+     "bbox_xyxy": [
+      293.0,
+      146.0,
+      414.0,
+      498.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.597,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_093.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21642 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (293 146 414 498) 0.640615\r\nloop count = 50 , average run  32.597000 ms\r\n"
+  },
+  {
+   "frame": 94,
+   "time_s": 47.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7509,
+     "bbox_xyxy": [
+      299.0,
+      148.0,
+      407.0,
+      504.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.10946,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_094.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22702 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (299 148 407 504) 0.750927\r\nloop count = 50 , average run  31.109460 ms\r\n"
+  },
+  {
+   "frame": 95,
+   "time_s": 47.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7945,
+     "bbox_xyxy": [
+      289.0,
+      143.0,
+      405.0,
+      512.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.92992,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_095.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22831 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (289 143 405 512) 0.794464\r\nloop count = 50 , average run  31.929920 ms\r\n"
+  },
+  {
+   "frame": 96,
+   "time_s": 48.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7704,
+     "bbox_xyxy": [
+      288.0,
+      136.0,
+      409.0,
+      513.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 32.2415,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_096.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 22795 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (288 136 409 513) 0.770381\r\nloop count = 50 , average run  32.241500 ms\r\n"
+  },
+  {
+   "frame": 97,
+   "time_s": 48.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8086,
+     "bbox_xyxy": [
+      286.0,
+      128.0,
+      405.0,
+      518.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 30.9336,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_097.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 21710 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (286 128 405 518) 0.808581\r\nloop count = 50 , average run  30.933600 ms\r\n"
+  },
+  {
+   "frame": 98,
+   "time_s": 49.0,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.8745,
+     "bbox_xyxy": [
+      284.0,
+      120.0,
+      406.0,
+      524.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 33.92004,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_098.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 23654 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (284 120 406 524) 0.874510\r\nloop count = 50 , average run  33.920040 ms\r\n"
+  },
+  {
+   "frame": 99,
+   "time_s": 49.5,
+   "detections": [
+    {
+     "label": "person",
+     "raw_label": "person",
+     "score": 0.7383,
+     "bbox_xyxy": [
+      286.0,
+      134.0,
+      400.0,
+      524.0
+     ]
+    }
+   ],
+   "elapsed_ms": null,
+   "rknn_avg_ms_50loops": 31.86558,
+   "raw_log": "rknn_yolov5_demo Loading mode...\r\nsdk version: 2.4.1b0 (a036dac50@2026-02-26T20:09:36) driver version: 0.9.5\r\nmodel input num: 1, output num: 3\r\n  index=0, name=images, n_dims=4, dims=[1, 640, 640, 3], n_elems=1228800, size=1228800, fmt=NHWC, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=0, name=output0, n_dims=4, dims=[1, 255, 80, 80], n_elems=1632000, size=1632000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=1, name=286, n_dims=4, dims=[1, 255, 40, 40], n_elems=408000, size=408000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\n  index=2, name=288, n_dims=4, dims=[1, 255, 20, 20], n_elems=102000, size=102000, fmt=NCHW, type=INT8, qnt_type=AFFINE, zp=-128, scale=0.003922\r\nmodel is NHWC input fmt\r\nmodel input height=640, width=640, channel=3\r\nload_image enter\r\nstbi_load\r\nstbi_load enterstbi_load_from_file enterstbi_load_from_file return\r\nstbi_load return\r\nstbir_resize_uint8load_image success image_name:/data/local/tmp/simfire/frame_099.png\r\nrknn_inputs_set\r\nrknn_run\r\nrknn_outputs_get\r\nRun success,cost 20770 usloadLabelName /vendor/etc/models/coco_80_labels_list.txt\r\nperson @ (286 134 400 524) 0.738270\r\nloop count = 50 , average run  31.865580 ms\r\n"
+  }
+ ]
+}

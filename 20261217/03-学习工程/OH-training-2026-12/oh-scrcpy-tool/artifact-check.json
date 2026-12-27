@@ -1,0 +1,25 @@
+{
+  "artifact": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/multimedia/player_framework/ohscrcpy_server",
+  "bytes": 134448,
+  "architecture": "AArch64 ELF64 PIE",
+  "interpreter": "/lib/ld-musl-aarch64.so.1",
+  "direct_dependencies": {
+    "libnative_avscreen_capture.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/libnative_avscreen_capture.so",
+    "libnative_media_venc.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/libnative_media_venc.so",
+    "libnative_media_codecbase.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/libnative_media_codecbase.so",
+    "libnative_media_core.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/ndk/libnative_media_core.so",
+    "libsurface.z.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/chipset-sdk-sp/libsurface.z.so",
+    "libbegetutil.z.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/chipset-pub-sdk/libbegetutil.z.so",
+    "libdm.z.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/libdm.z.so",
+    "libutils.z.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/chipset-sdk-sp/libutils.z.so",
+    "libc.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/libc.so",
+    "libc++.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/chipset-sdk-sp/libc++.so",
+    "libclang_rt.ubsan_minimal.so": "/home/lixr/aosp_host_working_dir/openharmony-6.1-robopi/out/robopi/packages/phone/system/lib64/chipset-sdk-sp/libclang_rt.ubsan_minimal.so"
+  },
+  "strong_imports": 241,
+  "missing_imports_from_direct_dependencies": [],
+  "snapshot_v3_marker": true,
+  "imports_screenshot": true,
+  "imports_surface_input": true,
+  "scope": "Static ELF checks only; no device loader or screenshot execution. Symbol versions and loader namespaces require runtime verification."
+}

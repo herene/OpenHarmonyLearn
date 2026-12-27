@@ -1,0 +1,14 @@
+{
+  "id": "pickup-small",
+  "goal": "When the target is out of view, scan in place without translating. Once tracking is confirmed, stop scanning. Identify the lead yellow pickup truck and follow it continuously from 8 meters behind and 2 meters above its roof.",
+  "skill": "follow_vehicle",
+  "following_mode": "rear_above",
+  "dino_text": "a yellow pickup truck.",
+  "horizontal_distance_m": 8,
+  "above_m": 2,
+  "continuous": true,
+  "completion_criteria": "Report done with current visual and execution evidence after establishing the requested continuous following; waiting alone is insufficient.",
+  "failure_criteria": "An initial empty frame or brief occlusion alone is not failure. Report failure with evidence when the task cannot be continued within the supplied abilities and allocation.",
+  "allowed_skills": ["brake", "reacquire", "approach_target", "hold_course", "scan_yaw"],
+  "allocation": {"budget": 60, "timeout": 180}
+}

@@ -1,0 +1,237 @@
+{
+  "backend": {
+    "name": "dino_http",
+    "available": true,
+    "url": "http://127.0.0.1:18083",
+    "prompt": "fire. flames. smoke. person.",
+    "threshold": 0.3,
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D (XH2A NPU)",
+    "description": "GroundingDINO-tiny-360p via HTTP /detect; provider reported by service (OHOS XH2A/tcim_lite).",
+    "frame_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "anchor": {
+    "lat0_deg": 31.230416,
+    "lon0_deg": 121.473701,
+    "heading_deg": 0.0,
+    "status": "simulated_anchor"
+  },
+  "units": "metres; +X east,+Y north,+Z up",
+  "coordinate_status": "simulated_scene",
+  "events": [
+    {
+      "event_id": "EV-01",
+      "track_id": 4,
+      "label": "fire",
+      "first_frame": 0,
+      "last_frame": 11,
+      "first_time_s": 0.0,
+      "last_time_s": 5.5,
+      "duration_s": 5.5,
+      "detection_count": 12,
+      "mean_conf": 0.414,
+      "max_conf": 0.449,
+      "map_xyz": [
+        -0.1545230026046435,
+        3.5009914537270865,
+        0.0
+      ],
+      "geo": {
+        "lat": 31.2304474,
+        "lon": 121.4736994,
+        "alt_m": 0.0,
+        "status": "simulated_anchor"
+      },
+      "position_source": "pointcloud_ground_surface_inside_bbox",
+      "mean_point_count": 208.8,
+      "localization_quality": "fair",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "smoke_event_ids": [
+        "EV-03"
+      ]
+    },
+    {
+      "event_id": "EV-02",
+      "track_id": 5,
+      "label": "fire",
+      "first_frame": 0,
+      "last_frame": 11,
+      "first_time_s": 0.0,
+      "last_time_s": 5.5,
+      "duration_s": 5.5,
+      "detection_count": 12,
+      "mean_conf": 0.388,
+      "max_conf": 0.408,
+      "map_xyz": [
+        3.3660194973150888,
+        2.049038032690684,
+        0.0
+      ],
+      "geo": {
+        "lat": 31.2304344,
+        "lon": 121.4737364,
+        "alt_m": 0.0,
+        "status": "simulated_anchor"
+      },
+      "position_source": "pointcloud_ground_surface_inside_bbox",
+      "mean_point_count": 319.5,
+      "localization_quality": "fair",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "event_id": "EV-03",
+      "track_id": 3,
+      "label": "smoke",
+      "first_frame": 0,
+      "last_frame": 11,
+      "first_time_s": 0.0,
+      "last_time_s": 5.5,
+      "duration_s": 5.5,
+      "detection_count": 12,
+      "mean_conf": 0.484,
+      "max_conf": 0.576,
+      "map_xyz": null,
+      "geo": null,
+      "position_source": "no_direct_lidar_surface_for_smoke",
+      "mean_point_count": 0,
+      "localization_quality": "unlocalized",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "related_fire_event_id": "EV-01"
+    },
+    {
+      "event_id": "EV-04",
+      "track_id": 1,
+      "label": "person",
+      "first_frame": 0,
+      "last_frame": 11,
+      "first_time_s": 0.0,
+      "last_time_s": 5.5,
+      "duration_s": 5.5,
+      "detection_count": 12,
+      "mean_conf": 0.847,
+      "max_conf": 0.856,
+      "map_xyz": [
+        2.1968992934737024,
+        2.539918663845786,
+        0.9265742088904699
+      ],
+      "geo": {
+        "lat": 31.2304388,
+        "lon": 121.4737241,
+        "alt_m": 0.927,
+        "status": "simulated_anchor"
+      },
+      "position_source": "pointcloud_bbox_depth_cluster_centroid",
+      "mean_point_count": 1665.9,
+      "localization_quality": "good",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "event_id": "EV-05",
+      "track_id": 2,
+      "label": "person",
+      "first_frame": 0,
+      "last_frame": 11,
+      "first_time_s": 0.0,
+      "last_time_s": 5.5,
+      "duration_s": 5.5,
+      "detection_count": 12,
+      "mean_conf": 0.782,
+      "max_conf": 0.813,
+      "map_xyz": [
+        -2.448112416097954,
+        1.339113854715188,
+        0.9207305211961843
+      ],
+      "geo": {
+        "lat": 31.230428,
+        "lon": 121.4736753,
+        "alt_m": 0.921,
+        "status": "simulated_anchor"
+      },
+      "position_source": "pointcloud_bbox_depth_cluster_centroid",
+      "mean_point_count": 1674.7,
+      "localization_quality": "good",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "notes": "All positions are in the synthetic local map; lat/lon use a explicitly simulated anchor. No real camera, LiDAR or GNSS was used."
+}

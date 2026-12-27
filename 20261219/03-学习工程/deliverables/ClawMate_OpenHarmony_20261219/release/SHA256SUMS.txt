@@ -1,0 +1,4 @@
+88ee8523d4dd7d32c9240a1c2119173fc9c191cc291d032be97c43bb8d60e5bc *ClawMate-OpenHarmony-ui-merged-sanitized-signed.hap
+570f8945caaff4d272ceccb542610161166bf5ec2ec287515a7e26fe4722f6ef *ClawMate-OpenHarmony-ui-merged-sanitized-unsigned.hap
+00652477226b8cf1c2383c0673656b86e5aa6819f9c0a6ef9eb085cd3e5d9409 *ClawMate-OpenHarmony-deepseek-experiment-sanitized-signed.hap
+65a030d575e92f6d5f0e6b40b8fe12391de045af35d3515b4ae4a82155afa4ed *ClawMate-OpenHarmony-deepseek-experiment-sanitized-unsigned.hap

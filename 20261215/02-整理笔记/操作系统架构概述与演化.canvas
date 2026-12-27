@@ -1,0 +1,24 @@
+{
+	"nodes":[
+		{"id":"79b06711d975bc32","type":"text","text":"管理硬件，提供抽象","x":-420,"y":-520,"width":250,"height":60},
+		{"id":"bf227d32eb250bbc","type":"text","text":"操作系统引入","x":-740,"y":-420,"width":250,"height":60},
+		{"id":"4f6e022a9df92242","type":"text","text":"服务应用，管理应用","x":-420,"y":-420,"width":250,"height":60},
+		{"id":"ded17d030f22c5c5","type":"text","text":"多道操作系统的诞生，是操作系统的必要性，不能只是库的引入。","x":-420,"y":-320,"width":250,"height":80},
+		{"id":"d72a31135c520169","type":"text","text":"将经常被复用的软件抽象出来，变成硬件抽象部分。与硬件操作系统特权相关的（比如开关机），被抽象出来为操作系统","x":-421,"y":-180,"width":251,"height":140},
+		{"id":"9ea3df12bec60b04","type":"text","text":"操作系统的架构","x":-740,"y":20,"width":250,"height":60},
+		{"id":"a4cc975815b9a7d8","type":"text","text":"spec检查（用数学形式或其他形式化验证解决bug问题）","x":-41,"y":-132,"width":261,"height":60},
+		{"id":"61daa869bcaa19da","type":"text","text":"seL4是bug-free的，可以在这个基础上加东西","x":260,"y":-132,"width":250,"height":60},
+		{"id":"71ec933090d2e5b7","type":"text","text":"宏内核","x":-440,"y":-10,"width":250,"height":60},
+		{"id":"7f7c82871372f830","type":"text","text":"微内核","x":-440,"y":83,"width":250,"height":60},
+		{"id":"49d5eb94321ac88d","x":-440,"y":240,"width":480,"height":60,"type":"text","text":"厂商定制简单的嵌入式os  Vs.  越来越多算法功能和智能互联 "}
+	],
+	"edges":[
+		{"id":"763dc19f6a9199d9","fromNode":"bf227d32eb250bbc","fromSide":"right","toNode":"79b06711d975bc32","toSide":"left"},
+		{"id":"24100479cca9a4e2","fromNode":"bf227d32eb250bbc","fromSide":"right","toNode":"4f6e022a9df92242","toSide":"left"},
+		{"id":"eca956572d79b093","fromNode":"bf227d32eb250bbc","fromSide":"right","toNode":"ded17d030f22c5c5","toSide":"left"},
+		{"id":"820840746b0b5f23","fromNode":"bf227d32eb250bbc","fromSide":"right","toNode":"d72a31135c520169","toSide":"left"},
+		{"id":"51db8fee02c87a96","fromNode":"a4cc975815b9a7d8","fromSide":"right","toNode":"61daa869bcaa19da","toSide":"left"},
+		{"id":"b5f3d4aabb7aa289","fromNode":"9ea3df12bec60b04","fromSide":"right","toNode":"71ec933090d2e5b7","toSide":"left"},
+		{"id":"9fff07867f25190a","fromNode":"9ea3df12bec60b04","fromSide":"right","toNode":"7f7c82871372f830","toSide":"left"}
+	]
+}

@@ -1,0 +1,17 @@
+{
+  "bundleName": "com.eduoh.network",
+  "versionName": "1.0.0",
+  "versionCode": 1000000,
+  "ability": "EntryAbility",
+  "apiVersion": 18,
+  "sdkVersion": "5.1.0.107",
+  "hvigorVersion": "3.0.2",
+  "artifact": "dist/my-flower-signed.hap",
+  "sizeBytes": 152830,
+  "sha256": "ca4e401dc4bf94c5bdce1c3896d6b0cf6f57e56b92b5e292cf55a0446ac5b8e6",
+  "builtAt": "2026-12-16T16:47:26+08:00",
+  "builtBy": "python3 build.py",
+  "signed": true,
+  "buildLog": "logs/build.log",
+  "note": "本文件由提交包整理时根据实际构建产物生成；该 HAP 使用工程内 build.py 构建并签名。"
+}

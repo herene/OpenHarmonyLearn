@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23115ddb' rx='7'/%3E%3Cpath d='M7 7L25 25M7 25L25 7' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <title>SUPER 节点组装 · OHUAV 2.1</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6">
+        <path d="M8 8L24 24M8 24L24 8"/><circle cx="7" cy="7" r="5"/><circle cx="25" cy="7" r="5"/><circle cx="7" cy="25" r="5"/><circle cx="25" cy="25" r="5"/>
+      </svg>
+      OHUAV <span>Stage 2.1</span>
+    </div>
+    <div class="actions">
+      <span id="sync" role="status">正在读取 manage.py</span>
+      <button id="refresh" title="重新读取 manage.py" aria-label="重新读取 manage.py">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 10a8 8 0 1 0 -1 6M20 4v6h-6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar heading">
+    <h1>SUPER 节点组装</h1>
+    <div class="actions">
+      <button id="inside">规划器内部</button>
+      <button id="motion"></button>
+    </div>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+  <div class="switch" role="group" aria-label="切换节点图">
+    <button aria-controls="target" aria-pressed="true">目标图</button>
+    <button aria-controls="draft" aria-pressed="false">我的组装</button>
+  </div>
+  <div class="panes" id="panes" data-view="target">
+    <section>
+      <div class="bar sub"><h2>目标图</h2><a href="target.png" target="_blank">放大图片 ↗</a></div>
+      <div class="diagram" id="target"><img src="target.png" alt="SUPER 目标接线图"></div>
+    </section>
+    <section>
+      <div class="bar sub"><h2>我的组装</h2><span id="count"></span></div>
+      <div class="diagram" id="draft"></div>
+    </section>
+  </div>
+  <div class="bar legend">
+    <div>● 发布输出　○ 订阅输入　点击端口查看消息类型</div>
+    <span>动画只表示声明方向，工作站在打包前核对接线</span>
+  </div>
+  <div id="details"></div>
+</main>
+<dialog id="modal">
+  <div class="bar">
+    <h2>SUPER 规划器内部</h2>
+    <button id="close">关闭</button>
+  </div>
+  <div id="modules"></div>
+</dialog>
+</body>
+</html>

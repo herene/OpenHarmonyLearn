@@ -1,0 +1,191 @@
+{
+  "backend": {
+    "name": "oracle_ground_truth",
+    "is_ground_truth": true,
+    "description": "Uses synthetic scene GT boxes; validates geometry/output only, NOT a model.",
+    "frame_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "anchor": {
+    "lat0_deg": 31.230416,
+    "lon0_deg": 121.473701,
+    "heading_deg": 0.0,
+    "status": "simulated_anchor"
+  },
+  "units": "metres; +X east,+Y north,+Z up",
+  "coordinate_status": "simulated_scene",
+  "events": [
+    {
+      "event_id": "EV-01",
+      "track_id": 1,
+      "label": "fire",
+      "first_frame": 0,
+      "last_frame": 11,
+      "first_time_s": 0.0,
+      "last_time_s": 5.5,
+      "duration_s": 5.5,
+      "detection_count": 12,
+      "mean_conf": 1.0,
+      "max_conf": 1.0,
+      "map_xyz": [
+        -0.1506833111246427,
+        3.363029360771179,
+        0.0
+      ],
+      "geo": {
+        "lat": 31.2304462,
+        "lon": 121.4736994,
+        "alt_m": 0.0,
+        "status": "simulated_anchor"
+      },
+      "position_source": "pointcloud_ground_surface_inside_bbox",
+      "mean_point_count": 258.2,
+      "localization_quality": "fair",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "smoke_event_ids": [
+        "EV-02"
+      ]
+    },
+    {
+      "event_id": "EV-02",
+      "track_id": 4,
+      "label": "smoke",
+      "first_frame": 0,
+      "last_frame": 11,
+      "first_time_s": 0.0,
+      "last_time_s": 5.5,
+      "duration_s": 5.5,
+      "detection_count": 12,
+      "mean_conf": 1.0,
+      "max_conf": 1.0,
+      "map_xyz": null,
+      "geo": null,
+      "position_source": "no_direct_lidar_surface_for_smoke",
+      "mean_point_count": 0,
+      "localization_quality": "unlocalized",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "related_fire_event_id": "EV-01"
+    },
+    {
+      "event_id": "EV-03",
+      "track_id": 2,
+      "label": "person",
+      "first_frame": 0,
+      "last_frame": 11,
+      "first_time_s": 0.0,
+      "last_time_s": 5.5,
+      "duration_s": 5.5,
+      "detection_count": 12,
+      "mean_conf": 1.0,
+      "max_conf": 1.0,
+      "map_xyz": [
+        -2.4478923312945766,
+        1.337671971816503,
+        0.9106929787123036
+      ],
+      "geo": {
+        "lat": 31.230428,
+        "lon": 121.4736753,
+        "alt_m": 0.911,
+        "status": "simulated_anchor"
+      },
+      "position_source": "pointcloud_bbox_depth_cluster_centroid",
+      "mean_point_count": 1703.9,
+      "localization_quality": "good",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "event_id": "EV-04",
+      "track_id": 3,
+      "label": "person",
+      "first_frame": 0,
+      "last_frame": 11,
+      "first_time_s": 0.0,
+      "last_time_s": 5.5,
+      "duration_s": 5.5,
+      "detection_count": 12,
+      "mean_conf": 1.0,
+      "max_conf": 1.0,
+      "map_xyz": [
+        2.197643566139431,
+        2.53822434581057,
+        0.9099912622055196
+      ],
+      "geo": {
+        "lat": 31.2304388,
+        "lon": 121.4737241,
+        "alt_m": 0.91,
+        "status": "simulated_anchor"
+      },
+      "position_source": "pointcloud_bbox_depth_cluster_centroid",
+      "mean_point_count": 1702.0,
+      "localization_quality": "good",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "notes": "All positions are in the synthetic local map; lat/lon use a explicitly simulated anchor. No real camera, LiDAR or GNSS was used."
+}

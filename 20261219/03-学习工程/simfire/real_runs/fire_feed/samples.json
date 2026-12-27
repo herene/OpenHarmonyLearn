@@ -1,0 +1,687 @@
+{
+  "source": "F:\\work\\video_prase\\fire_feed.mp4",
+  "fps": 30.0,
+  "frames": 446,
+  "width": 1920,
+  "height": 1080,
+  "duration_s": 14.866666666666667,
+  "sample_fps": 5.0,
+  "sample_count": 75,
+  "samples": [
+    {
+      "k": 0,
+      "source_frame": 0,
+      "time_s": 0.0,
+      "orig_frame": "frames_5fps/frame_0000.jpg",
+      "model_input": "model_inputs_640x360/frame_0000.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 1,
+      "source_frame": 6,
+      "time_s": 0.2,
+      "orig_frame": "frames_5fps/frame_0001.jpg",
+      "model_input": "model_inputs_640x360/frame_0001.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 2,
+      "source_frame": 12,
+      "time_s": 0.4,
+      "orig_frame": "frames_5fps/frame_0002.jpg",
+      "model_input": "model_inputs_640x360/frame_0002.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 3,
+      "source_frame": 18,
+      "time_s": 0.6,
+      "orig_frame": "frames_5fps/frame_0003.jpg",
+      "model_input": "model_inputs_640x360/frame_0003.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 4,
+      "source_frame": 24,
+      "time_s": 0.8,
+      "orig_frame": "frames_5fps/frame_0004.jpg",
+      "model_input": "model_inputs_640x360/frame_0004.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 5,
+      "source_frame": 30,
+      "time_s": 1.0,
+      "orig_frame": "frames_5fps/frame_0005.jpg",
+      "model_input": "model_inputs_640x360/frame_0005.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 6,
+      "source_frame": 36,
+      "time_s": 1.2,
+      "orig_frame": "frames_5fps/frame_0006.jpg",
+      "model_input": "model_inputs_640x360/frame_0006.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 7,
+      "source_frame": 42,
+      "time_s": 1.4,
+      "orig_frame": "frames_5fps/frame_0007.jpg",
+      "model_input": "model_inputs_640x360/frame_0007.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 8,
+      "source_frame": 48,
+      "time_s": 1.6,
+      "orig_frame": "frames_5fps/frame_0008.jpg",
+      "model_input": "model_inputs_640x360/frame_0008.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 9,
+      "source_frame": 54,
+      "time_s": 1.8,
+      "orig_frame": "frames_5fps/frame_0009.jpg",
+      "model_input": "model_inputs_640x360/frame_0009.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 10,
+      "source_frame": 60,
+      "time_s": 2.0,
+      "orig_frame": "frames_5fps/frame_0010.jpg",
+      "model_input": "model_inputs_640x360/frame_0010.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 11,
+      "source_frame": 66,
+      "time_s": 2.2,
+      "orig_frame": "frames_5fps/frame_0011.jpg",
+      "model_input": "model_inputs_640x360/frame_0011.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 12,
+      "source_frame": 72,
+      "time_s": 2.4,
+      "orig_frame": "frames_5fps/frame_0012.jpg",
+      "model_input": "model_inputs_640x360/frame_0012.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 13,
+      "source_frame": 78,
+      "time_s": 2.6,
+      "orig_frame": "frames_5fps/frame_0013.jpg",
+      "model_input": "model_inputs_640x360/frame_0013.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 14,
+      "source_frame": 84,
+      "time_s": 2.8,
+      "orig_frame": "frames_5fps/frame_0014.jpg",
+      "model_input": "model_inputs_640x360/frame_0014.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 15,
+      "source_frame": 90,
+      "time_s": 3.0,
+      "orig_frame": "frames_5fps/frame_0015.jpg",
+      "model_input": "model_inputs_640x360/frame_0015.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 16,
+      "source_frame": 96,
+      "time_s": 3.2,
+      "orig_frame": "frames_5fps/frame_0016.jpg",
+      "model_input": "model_inputs_640x360/frame_0016.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 17,
+      "source_frame": 102,
+      "time_s": 3.4,
+      "orig_frame": "frames_5fps/frame_0017.jpg",
+      "model_input": "model_inputs_640x360/frame_0017.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 18,
+      "source_frame": 108,
+      "time_s": 3.6,
+      "orig_frame": "frames_5fps/frame_0018.jpg",
+      "model_input": "model_inputs_640x360/frame_0018.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 19,
+      "source_frame": 114,
+      "time_s": 3.8,
+      "orig_frame": "frames_5fps/frame_0019.jpg",
+      "model_input": "model_inputs_640x360/frame_0019.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 20,
+      "source_frame": 120,
+      "time_s": 4.0,
+      "orig_frame": "frames_5fps/frame_0020.jpg",
+      "model_input": "model_inputs_640x360/frame_0020.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 21,
+      "source_frame": 126,
+      "time_s": 4.2,
+      "orig_frame": "frames_5fps/frame_0021.jpg",
+      "model_input": "model_inputs_640x360/frame_0021.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 22,
+      "source_frame": 132,
+      "time_s": 4.4,
+      "orig_frame": "frames_5fps/frame_0022.jpg",
+      "model_input": "model_inputs_640x360/frame_0022.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 23,
+      "source_frame": 138,
+      "time_s": 4.6,
+      "orig_frame": "frames_5fps/frame_0023.jpg",
+      "model_input": "model_inputs_640x360/frame_0023.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 24,
+      "source_frame": 144,
+      "time_s": 4.8,
+      "orig_frame": "frames_5fps/frame_0024.jpg",
+      "model_input": "model_inputs_640x360/frame_0024.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 25,
+      "source_frame": 150,
+      "time_s": 5.0,
+      "orig_frame": "frames_5fps/frame_0025.jpg",
+      "model_input": "model_inputs_640x360/frame_0025.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 26,
+      "source_frame": 156,
+      "time_s": 5.2,
+      "orig_frame": "frames_5fps/frame_0026.jpg",
+      "model_input": "model_inputs_640x360/frame_0026.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 27,
+      "source_frame": 162,
+      "time_s": 5.4,
+      "orig_frame": "frames_5fps/frame_0027.jpg",
+      "model_input": "model_inputs_640x360/frame_0027.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 28,
+      "source_frame": 168,
+      "time_s": 5.6,
+      "orig_frame": "frames_5fps/frame_0028.jpg",
+      "model_input": "model_inputs_640x360/frame_0028.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 29,
+      "source_frame": 174,
+      "time_s": 5.8,
+      "orig_frame": "frames_5fps/frame_0029.jpg",
+      "model_input": "model_inputs_640x360/frame_0029.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 30,
+      "source_frame": 180,
+      "time_s": 6.0,
+      "orig_frame": "frames_5fps/frame_0030.jpg",
+      "model_input": "model_inputs_640x360/frame_0030.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 31,
+      "source_frame": 186,
+      "time_s": 6.2,
+      "orig_frame": "frames_5fps/frame_0031.jpg",
+      "model_input": "model_inputs_640x360/frame_0031.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 32,
+      "source_frame": 192,
+      "time_s": 6.4,
+      "orig_frame": "frames_5fps/frame_0032.jpg",
+      "model_input": "model_inputs_640x360/frame_0032.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 33,
+      "source_frame": 198,
+      "time_s": 6.6,
+      "orig_frame": "frames_5fps/frame_0033.jpg",
+      "model_input": "model_inputs_640x360/frame_0033.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 34,
+      "source_frame": 204,
+      "time_s": 6.8,
+      "orig_frame": "frames_5fps/frame_0034.jpg",
+      "model_input": "model_inputs_640x360/frame_0034.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 35,
+      "source_frame": 210,
+      "time_s": 7.0,
+      "orig_frame": "frames_5fps/frame_0035.jpg",
+      "model_input": "model_inputs_640x360/frame_0035.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 36,
+      "source_frame": 216,
+      "time_s": 7.2,
+      "orig_frame": "frames_5fps/frame_0036.jpg",
+      "model_input": "model_inputs_640x360/frame_0036.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 37,
+      "source_frame": 222,
+      "time_s": 7.4,
+      "orig_frame": "frames_5fps/frame_0037.jpg",
+      "model_input": "model_inputs_640x360/frame_0037.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 38,
+      "source_frame": 228,
+      "time_s": 7.6,
+      "orig_frame": "frames_5fps/frame_0038.jpg",
+      "model_input": "model_inputs_640x360/frame_0038.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 39,
+      "source_frame": 234,
+      "time_s": 7.8,
+      "orig_frame": "frames_5fps/frame_0039.jpg",
+      "model_input": "model_inputs_640x360/frame_0039.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 40,
+      "source_frame": 240,
+      "time_s": 8.0,
+      "orig_frame": "frames_5fps/frame_0040.jpg",
+      "model_input": "model_inputs_640x360/frame_0040.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 41,
+      "source_frame": 246,
+      "time_s": 8.2,
+      "orig_frame": "frames_5fps/frame_0041.jpg",
+      "model_input": "model_inputs_640x360/frame_0041.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 42,
+      "source_frame": 252,
+      "time_s": 8.4,
+      "orig_frame": "frames_5fps/frame_0042.jpg",
+      "model_input": "model_inputs_640x360/frame_0042.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 43,
+      "source_frame": 258,
+      "time_s": 8.6,
+      "orig_frame": "frames_5fps/frame_0043.jpg",
+      "model_input": "model_inputs_640x360/frame_0043.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 44,
+      "source_frame": 264,
+      "time_s": 8.8,
+      "orig_frame": "frames_5fps/frame_0044.jpg",
+      "model_input": "model_inputs_640x360/frame_0044.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 45,
+      "source_frame": 270,
+      "time_s": 9.0,
+      "orig_frame": "frames_5fps/frame_0045.jpg",
+      "model_input": "model_inputs_640x360/frame_0045.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 46,
+      "source_frame": 276,
+      "time_s": 9.2,
+      "orig_frame": "frames_5fps/frame_0046.jpg",
+      "model_input": "model_inputs_640x360/frame_0046.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 47,
+      "source_frame": 282,
+      "time_s": 9.4,
+      "orig_frame": "frames_5fps/frame_0047.jpg",
+      "model_input": "model_inputs_640x360/frame_0047.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 48,
+      "source_frame": 288,
+      "time_s": 9.6,
+      "orig_frame": "frames_5fps/frame_0048.jpg",
+      "model_input": "model_inputs_640x360/frame_0048.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 49,
+      "source_frame": 294,
+      "time_s": 9.8,
+      "orig_frame": "frames_5fps/frame_0049.jpg",
+      "model_input": "model_inputs_640x360/frame_0049.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 50,
+      "source_frame": 300,
+      "time_s": 10.0,
+      "orig_frame": "frames_5fps/frame_0050.jpg",
+      "model_input": "model_inputs_640x360/frame_0050.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 51,
+      "source_frame": 306,
+      "time_s": 10.2,
+      "orig_frame": "frames_5fps/frame_0051.jpg",
+      "model_input": "model_inputs_640x360/frame_0051.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 52,
+      "source_frame": 312,
+      "time_s": 10.4,
+      "orig_frame": "frames_5fps/frame_0052.jpg",
+      "model_input": "model_inputs_640x360/frame_0052.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 53,
+      "source_frame": 318,
+      "time_s": 10.6,
+      "orig_frame": "frames_5fps/frame_0053.jpg",
+      "model_input": "model_inputs_640x360/frame_0053.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 54,
+      "source_frame": 324,
+      "time_s": 10.8,
+      "orig_frame": "frames_5fps/frame_0054.jpg",
+      "model_input": "model_inputs_640x360/frame_0054.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 55,
+      "source_frame": 330,
+      "time_s": 11.0,
+      "orig_frame": "frames_5fps/frame_0055.jpg",
+      "model_input": "model_inputs_640x360/frame_0055.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 56,
+      "source_frame": 336,
+      "time_s": 11.2,
+      "orig_frame": "frames_5fps/frame_0056.jpg",
+      "model_input": "model_inputs_640x360/frame_0056.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 57,
+      "source_frame": 342,
+      "time_s": 11.4,
+      "orig_frame": "frames_5fps/frame_0057.jpg",
+      "model_input": "model_inputs_640x360/frame_0057.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 58,
+      "source_frame": 348,
+      "time_s": 11.6,
+      "orig_frame": "frames_5fps/frame_0058.jpg",
+      "model_input": "model_inputs_640x360/frame_0058.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 59,
+      "source_frame": 354,
+      "time_s": 11.8,
+      "orig_frame": "frames_5fps/frame_0059.jpg",
+      "model_input": "model_inputs_640x360/frame_0059.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 60,
+      "source_frame": 360,
+      "time_s": 12.0,
+      "orig_frame": "frames_5fps/frame_0060.jpg",
+      "model_input": "model_inputs_640x360/frame_0060.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 61,
+      "source_frame": 366,
+      "time_s": 12.2,
+      "orig_frame": "frames_5fps/frame_0061.jpg",
+      "model_input": "model_inputs_640x360/frame_0061.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 62,
+      "source_frame": 372,
+      "time_s": 12.4,
+      "orig_frame": "frames_5fps/frame_0062.jpg",
+      "model_input": "model_inputs_640x360/frame_0062.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 63,
+      "source_frame": 378,
+      "time_s": 12.6,
+      "orig_frame": "frames_5fps/frame_0063.jpg",
+      "model_input": "model_inputs_640x360/frame_0063.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 64,
+      "source_frame": 384,
+      "time_s": 12.8,
+      "orig_frame": "frames_5fps/frame_0064.jpg",
+      "model_input": "model_inputs_640x360/frame_0064.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 65,
+      "source_frame": 390,
+      "time_s": 13.0,
+      "orig_frame": "frames_5fps/frame_0065.jpg",
+      "model_input": "model_inputs_640x360/frame_0065.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 66,
+      "source_frame": 396,
+      "time_s": 13.2,
+      "orig_frame": "frames_5fps/frame_0066.jpg",
+      "model_input": "model_inputs_640x360/frame_0066.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 67,
+      "source_frame": 402,
+      "time_s": 13.4,
+      "orig_frame": "frames_5fps/frame_0067.jpg",
+      "model_input": "model_inputs_640x360/frame_0067.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 68,
+      "source_frame": 408,
+      "time_s": 13.6,
+      "orig_frame": "frames_5fps/frame_0068.jpg",
+      "model_input": "model_inputs_640x360/frame_0068.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 69,
+      "source_frame": 414,
+      "time_s": 13.8,
+      "orig_frame": "frames_5fps/frame_0069.jpg",
+      "model_input": "model_inputs_640x360/frame_0069.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 70,
+      "source_frame": 420,
+      "time_s": 14.0,
+      "orig_frame": "frames_5fps/frame_0070.jpg",
+      "model_input": "model_inputs_640x360/frame_0070.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 71,
+      "source_frame": 426,
+      "time_s": 14.2,
+      "orig_frame": "frames_5fps/frame_0071.jpg",
+      "model_input": "model_inputs_640x360/frame_0071.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 72,
+      "source_frame": 432,
+      "time_s": 14.4,
+      "orig_frame": "frames_5fps/frame_0072.jpg",
+      "model_input": "model_inputs_640x360/frame_0072.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 73,
+      "source_frame": 438,
+      "time_s": 14.6,
+      "orig_frame": "frames_5fps/frame_0073.jpg",
+      "model_input": "model_inputs_640x360/frame_0073.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    },
+    {
+      "k": 74,
+      "source_frame": 444,
+      "time_s": 14.8,
+      "orig_frame": "frames_5fps/frame_0074.jpg",
+      "model_input": "model_inputs_640x360/frame_0074.jpg",
+      "orig_width": 1920,
+      "orig_height": 1080
+    }
+  ]
+}

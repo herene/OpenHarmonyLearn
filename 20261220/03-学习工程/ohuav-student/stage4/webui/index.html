@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OHUAV · 任务观察台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <strong><svg viewBox="0 0 32 32" width="32" height="32"><path d="M1 6l14 21L31 4 15 12z" fill="currentColor"/><path d="m15 12 1 10 15-18" fill="white" opacity=".48"/></svg>OHUAV</strong>
+  <nav><a href="/small">4.2　小循环</a><a href="/dual">4.3　双循环</a></nav>
+  <aside><span id="status" role="status">等待任务</span><button id="inspect" title="查看原始数据" aria-label="查看原始数据">{ }</button></aside>
+</div></header>
+<main class="wrap">
+  <section class="mission">
+    <div><b id="chapter"></b><h1>跟随领头的黄色皮卡</h1>
+    <p>保持在车后 <strong>8 米</strong>、车顶上方 <strong>2 米</strong>，让目标持续出现在画面中。</p></div>
+    <svg class="goal" viewBox="0 0 430 145" role="img" aria-label="任务示意图，飞机与领头皮卡的目标相对位置">
+      <g fill="none" stroke="currentColor" stroke-dasharray="3 5" opacity=".55">
+        <path d="M75 60v64M75 45h277v33M105 78h240"/>
+      </g>
+      <g fill="currentColor" stroke="currentColor" stroke-linecap="round">
+        <path d="M44 40h62M48 39l12 8h30l12-8M49 34v6m52-6v6M37 34h24m28 0h24" stroke-width="3" fill="none"/>
+        <rect x="62" y="40" width="26" height="12" rx="5"/><circle cx="82" cy="55" r="3"/>
+        <path d="M78 117h66m39 0h71m-171-4-6 4 6 4m165-8 6 4-6 4M352 45v33m-4-28 4-5 4 5m-8 23 4 5 4-5" fill="none" stroke-width="1.5"/>
+      </g>
+      <g fill="currentColor" font-size="14" font-weight="700"><text x="151" y="122">8 m</text><text x="362" y="66">2 m</text></g>
+      <path d="M224 129h173" stroke="currentColor" opacity=".35"/>
+      <g fill="#233344">
+        <path d="M253 111v-9l41-3 7-18h28l17 17 25 7 4 13H252z"/>
+        <path fill="#ffbf2e" d="M254 96h39l6-16q1-3 6-3h22q4 0 7 4l14 16 20 4q6 2 6 13h-9a13 13 0 00-25 0h-51a13 13 0 00-25 0h-10z"/>
+        <path d="M299 95l5-14h9v14zm18 0V81h10l13 14zM252 93h42v3h-42zm46 6h7v2h-7zm23 0h7v2h-7z"/>
+        <path fill="white" d="M364 103h7l2 5h-6z"/><path fill="#e45627" d="M254 99h4v7h-4z"/>
+        <circle cx="277" cy="117" r="12"/><circle cx="352" cy="117" r="12"/>
+        <g fill="#b8cad6"><circle cx="277" cy="117" r="6"/><circle cx="352" cy="117" r="6"/></g>
+      </g>
+    </svg>
+  </section>
+  <div class="grid">
+    <article class="plan"><h2><i data-icon="plan"></i>阶段计划<small id="revision">DeepSeek</small></h2><div id="stages"></div></article>
+    <article class="review"><h2><i data-icon="review"></i>阶段审核<small id="activity">DeepSeek</small></h2>
+      <section><h3 id="action"></h3><p id="assessment"></p></section>
+      <dl><div><dt>已用额度</dt><dd id="budget"></dd></div><div><dt>当前尝试</dt><dd id="attempt"></dd></div><div><dt>剩余时间</dt><dd id="remaining"></dd></div></dl>
+    </article>
+    <article class="vision"><h2><i data-icon="camera"></i>目标观测<span class="tabs"><button data-view="detection">检测</button><button data-view="rgb">原图</button><button data-view="depth">深度</button></span></h2>
+      <div class="screen">
+        <div id="waiting"><i data-icon="lens"></i><span id="waitText"></span></div>
+        <img id="photo" hidden alt="仿真相机画面"><svg id="boxes"></svg>
+      </div>
+      <dl><div><dt>Grounding DINO</dt><dd id="target"></dd></div><div><dt>置信度</dt><dd id="score"></dd></div></dl>
+    </article>
+    <article class="decision"><h2><i data-icon="branch"></i>单步决策<small id="jev">Jev</small></h2>
+      <div id="choices"></div>
+      <dl><div><dt>Jev 建议</dt><dd id="suggest"></dd></div><div><dt>执行意图</dt><dd id="execute"></dd></div><div><dt>推理用时</dt><dd id="latency"></dd></div></dl>
+    </article>
+    <article class="timeline"><h2><i data-icon="wave"></i><span id="historyTitle"></span><small id="clock"></small></h2><div id="events"></div></article>
+  </div>
+</main>
+<dialog><form method="dialog"><h2>任务数据<button>关闭</button></h2></form><pre></pre></dialog>
+</body>
+</html>

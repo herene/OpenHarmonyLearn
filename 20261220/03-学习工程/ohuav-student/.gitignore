@@ -1,0 +1,81 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local credentials
+.env
+.env.*
+# 旧版个人 SSH 凭据目录
+/keys/
+
+# 上游运行产物、模型缓存和运行状态
+/artifacts/
+*.pid
+*.lock
+!uv.lock
+*.log
+
+# 本地凭据与第三方参考检出（不作为课程运行依赖）
+/.aws
+
+# 本机编辑器配置
+/.vscode/
+
+# Stage 2 由生成器创建的仿真运行产物；源配置和生成器入库
+/tools/stage2/models/
+/tools/stage2/worlds/
+
+# Stage 4 场景由 generate_world.py 生成
+/stage4/framework/street.sdf
+
+/houmo/build/
+/houmo/deploy/
+
+/houmo/models/
+/houmo/deps/
+/.board-work/
+/.cache/board-work/
+
+# PC 上的共享资源入口由外层 uav_lesson 课程包提供，可能是目录或软链接。
+# SDK、模型、场景和设备工具不属于学员源码仓库。
+/resources
+
+# 第三方 ROS/colcon 工作区只保留源码，生成目录不得提交。
+/thirdparty/**/build/
+/thirdparty/**/install/
+/thirdparty/**/log/
+
+# Office 打开文件时生成的临时锁文件
+manual/~$*
+
+# 个人 SSH 凭据由各学员独立管理。
+/config/ssh/*
+!/config/ssh/README.md
+
+# 仅跟踪本期课堂共用的 SSH 密钥，忽略备份和本机配置。
+/config/local.json
+/config/group.key*
+!/config/group.key
+/config/ohuav_ed25519*
+
+.DS_Store
+/.cache/
+/.tools/
+*.bak
+
+# Stage 1: distribute exercises, keep developer solutions local
+/tools/stage1/*_answer.py
+
+# Stage 3: local teacher references only
+/tools/stage3/control_answer.py
+/tools/stage3/flight_reference.py
+
+# Optional instructor checkout. Never distribute with student files.
+/reference/

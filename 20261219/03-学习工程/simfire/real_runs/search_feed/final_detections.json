@@ -1,0 +1,2407 @@
+{
+  "feed": "search_feed",
+  "source_video": "F:\\work\\video_prase\\search_feed.mp4",
+  "media_info": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_s": 19.9,
+    "sample_fps": 5.0,
+    "sample_count": 100
+  },
+  "model": {
+    "name": "GroundingDINO-tiny-360p",
+    "provider": "ohos-xh2a-tcim-lite",
+    "board": "D board 10.77.0.14:8710 (XH2A NPU)",
+    "prompt": "person.",
+    "server_threshold": 0.2,
+    "display_score_min": 0.25,
+    "input": "center zoom crop x640..1280,y360..720 of1920x1080 (640x360, native canvas; enlarges tiny person ~3x vs full-frame)",
+    "selection": "center-zoom pass + IoU temporal track (allow2-sample gap); keep longest track (>=5 samples); low-confidence isolated false positives discarded"
+  },
+  "coordinate_system": "2D pixel xyxy in original1920x1080 frame only (mapped back from center zoom by +640,+360); no 3D/map/WGS84 positions",
+  "tracking": {
+    "tracks_total": 4,
+    "longest_track_len": 86,
+    "discarded_tracks_lens": [
+      1,
+      1,
+      1
+    ]
+  },
+  "frames": [
+    {
+      "k": 0,
+      "time_s": 0.0,
+      "source_frame": 0,
+      "elapsed_ms": 289.3,
+      "detections": []
+    },
+    {
+      "k": 1,
+      "time_s": 0.2,
+      "source_frame": 6,
+      "elapsed_ms": 203.0,
+      "detections": []
+    },
+    {
+      "k": 2,
+      "time_s": 0.4,
+      "source_frame": 12,
+      "elapsed_ms": 239.2,
+      "detections": []
+    },
+    {
+      "k": 3,
+      "time_s": 0.6,
+      "source_frame": 18,
+      "elapsed_ms": 208.4,
+      "detections": []
+    },
+    {
+      "k": 4,
+      "time_s": 0.8,
+      "source_frame": 24,
+      "elapsed_ms": 294.1,
+      "detections": []
+    },
+    {
+      "k": 5,
+      "time_s": 1.0,
+      "source_frame": 30,
+      "elapsed_ms": 221.3,
+      "detections": []
+    },
+    {
+      "k": 6,
+      "time_s": 1.2,
+      "source_frame": 36,
+      "elapsed_ms": 215.3,
+      "detections": []
+    },
+    {
+      "k": 7,
+      "time_s": 1.4,
+      "source_frame": 42,
+      "elapsed_ms": 201.6,
+      "detections": []
+    },
+    {
+      "k": 8,
+      "time_s": 1.6,
+      "source_frame": 48,
+      "elapsed_ms": 217.9,
+      "detections": []
+    },
+    {
+      "k": 9,
+      "time_s": 1.8,
+      "source_frame": 54,
+      "elapsed_ms": 233.1,
+      "detections": []
+    },
+    {
+      "k": 10,
+      "time_s": 2.0,
+      "source_frame": 60,
+      "elapsed_ms": 202.8,
+      "detections": []
+    },
+    {
+      "k": 11,
+      "time_s": 2.2,
+      "source_frame": 66,
+      "elapsed_ms": 200.1,
+      "detections": []
+    },
+    {
+      "k": 12,
+      "time_s": 2.4,
+      "source_frame": 72,
+      "elapsed_ms": 268.5,
+      "detections": []
+    },
+    {
+      "k": 13,
+      "time_s": 2.6,
+      "source_frame": 78,
+      "elapsed_ms": 209.5,
+      "detections": []
+    },
+    {
+      "k": 14,
+      "time_s": 2.8,
+      "source_frame": 84,
+      "elapsed_ms": 219.5,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.4066,
+          "bbox_xyxy": [
+            953.72,
+            524.61,
+            963.78,
+            540.44
+          ],
+          "bbox_zoom_xyxy": [
+            313.72,
+            164.61,
+            323.78,
+            180.44
+          ]
+        }
+      ]
+    },
+    {
+      "k": 15,
+      "time_s": 3.0,
+      "source_frame": 90,
+      "elapsed_ms": 203.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3814,
+          "bbox_xyxy": [
+            954.38,
+            524.55,
+            964.06,
+            540.33
+          ],
+          "bbox_zoom_xyxy": [
+            314.38,
+            164.55,
+            324.06,
+            180.33
+          ]
+        }
+      ]
+    },
+    {
+      "k": 16,
+      "time_s": 3.2,
+      "source_frame": 96,
+      "elapsed_ms": 208.6,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3558,
+          "bbox_xyxy": [
+            954.4,
+            524.55,
+            964.04,
+            540.51
+          ],
+          "bbox_zoom_xyxy": [
+            314.4,
+            164.55,
+            324.04,
+            180.51
+          ]
+        }
+      ]
+    },
+    {
+      "k": 17,
+      "time_s": 3.4,
+      "source_frame": 102,
+      "elapsed_ms": 212.5,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3804,
+          "bbox_xyxy": [
+            954.65,
+            524.28,
+            963.79,
+            539.19
+          ],
+          "bbox_zoom_xyxy": [
+            314.65,
+            164.28,
+            323.79,
+            179.19
+          ]
+        }
+      ]
+    },
+    {
+      "k": 18,
+      "time_s": 3.6,
+      "source_frame": 108,
+      "elapsed_ms": 229.1,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3858,
+          "bbox_xyxy": [
+            954.62,
+            524.48,
+            963.82,
+            539.0
+          ],
+          "bbox_zoom_xyxy": [
+            314.62,
+            164.48,
+            323.82,
+            179.0
+          ]
+        }
+      ]
+    },
+    {
+      "k": 19,
+      "time_s": 3.8,
+      "source_frame": 114,
+      "elapsed_ms": 200.8,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3576,
+          "bbox_xyxy": [
+            954.69,
+            524.45,
+            963.12,
+            538.49
+          ],
+          "bbox_zoom_xyxy": [
+            314.69,
+            164.45,
+            323.12,
+            178.49
+          ]
+        }
+      ]
+    },
+    {
+      "k": 20,
+      "time_s": 4.0,
+      "source_frame": 120,
+      "elapsed_ms": 213.3,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3569,
+          "bbox_xyxy": [
+            954.39,
+            524.16,
+            963.11,
+            538.26
+          ],
+          "bbox_zoom_xyxy": [
+            314.39,
+            164.16,
+            323.11,
+            178.26
+          ]
+        }
+      ]
+    },
+    {
+      "k": 21,
+      "time_s": 4.2,
+      "source_frame": 126,
+      "elapsed_ms": 258.1,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3458,
+          "bbox_xyxy": [
+            954.32,
+            523.56,
+            963.18,
+            538.86
+          ],
+          "bbox_zoom_xyxy": [
+            314.32,
+            163.56,
+            323.18,
+            178.86
+          ]
+        }
+      ]
+    },
+    {
+      "k": 22,
+      "time_s": 4.4,
+      "source_frame": 132,
+      "elapsed_ms": 220.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.2932,
+          "bbox_xyxy": [
+            954.0,
+            523.52,
+            963.5,
+            537.85
+          ],
+          "bbox_zoom_xyxy": [
+            314.0,
+            163.52,
+            323.5,
+            177.85
+          ]
+        }
+      ]
+    },
+    {
+      "k": 23,
+      "time_s": 4.6,
+      "source_frame": 138,
+      "elapsed_ms": 226.5,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3172,
+          "bbox_xyxy": [
+            953.41,
+            523.5,
+            963.47,
+            537.52
+          ],
+          "bbox_zoom_xyxy": [
+            313.41,
+            163.5,
+            323.47,
+            177.52
+          ]
+        }
+      ]
+    },
+    {
+      "k": 24,
+      "time_s": 4.8,
+      "source_frame": 144,
+      "elapsed_ms": 230.7,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3482,
+          "bbox_xyxy": [
+            953.88,
+            523.35,
+            963.31,
+            537.49
+          ],
+          "bbox_zoom_xyxy": [
+            313.88,
+            163.35,
+            323.31,
+            177.49
+          ]
+        }
+      ]
+    },
+    {
+      "k": 25,
+      "time_s": 5.0,
+      "source_frame": 150,
+      "elapsed_ms": 223.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3987,
+          "bbox_xyxy": [
+            953.46,
+            523.38,
+            963.41,
+            538.69
+          ],
+          "bbox_zoom_xyxy": [
+            313.46,
+            163.38,
+            323.41,
+            178.69
+          ]
+        }
+      ]
+    },
+    {
+      "k": 26,
+      "time_s": 5.2,
+      "source_frame": 156,
+      "elapsed_ms": 225.5,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3918,
+          "bbox_xyxy": [
+            953.94,
+            522.81,
+            963.25,
+            538.91
+          ],
+          "bbox_zoom_xyxy": [
+            313.94,
+            162.81,
+            323.25,
+            178.91
+          ]
+        }
+      ]
+    },
+    {
+      "k": 27,
+      "time_s": 5.4,
+      "source_frame": 162,
+      "elapsed_ms": 204.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3889,
+          "bbox_xyxy": [
+            953.72,
+            522.71,
+            963.47,
+            538.66
+          ],
+          "bbox_zoom_xyxy": [
+            313.72,
+            162.71,
+            323.47,
+            178.66
+          ]
+        }
+      ]
+    },
+    {
+      "k": 28,
+      "time_s": 5.6,
+      "source_frame": 168,
+      "elapsed_ms": 230.1,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3414,
+          "bbox_xyxy": [
+            953.33,
+            522.88,
+            963.86,
+            538.13
+          ],
+          "bbox_zoom_xyxy": [
+            313.33,
+            162.88,
+            323.86,
+            178.13
+          ]
+        }
+      ]
+    },
+    {
+      "k": 29,
+      "time_s": 5.8,
+      "source_frame": 174,
+      "elapsed_ms": 258.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.358,
+          "bbox_xyxy": [
+            953.29,
+            521.64,
+            963.9,
+            537.79
+          ],
+          "bbox_zoom_xyxy": [
+            313.29,
+            161.64,
+            323.9,
+            177.79
+          ]
+        }
+      ]
+    },
+    {
+      "k": 30,
+      "time_s": 6.0,
+      "source_frame": 180,
+      "elapsed_ms": 217.4,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5066,
+          "bbox_xyxy": [
+            953.21,
+            521.61,
+            963.35,
+            537.82
+          ],
+          "bbox_zoom_xyxy": [
+            313.21,
+            161.61,
+            323.35,
+            177.82
+          ]
+        }
+      ]
+    },
+    {
+      "k": 31,
+      "time_s": 6.2,
+      "source_frame": 186,
+      "elapsed_ms": 198.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.4096,
+          "bbox_xyxy": [
+            953.13,
+            521.13,
+            963.43,
+            537.96
+          ],
+          "bbox_zoom_xyxy": [
+            313.13,
+            161.13,
+            323.43,
+            177.96
+          ]
+        }
+      ]
+    },
+    {
+      "k": 32,
+      "time_s": 6.4,
+      "source_frame": 192,
+      "elapsed_ms": 228.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.473,
+          "bbox_xyxy": [
+            952.61,
+            521.02,
+            963.64,
+            538.06
+          ],
+          "bbox_zoom_xyxy": [
+            312.61,
+            161.02,
+            323.64,
+            178.06
+          ]
+        }
+      ]
+    },
+    {
+      "k": 33,
+      "time_s": 6.6,
+      "source_frame": 198,
+      "elapsed_ms": 202.1,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.4674,
+          "bbox_xyxy": [
+            952.89,
+            521.31,
+            963.67,
+            539.01
+          ],
+          "bbox_zoom_xyxy": [
+            312.89,
+            161.31,
+            323.67,
+            179.01
+          ]
+        }
+      ]
+    },
+    {
+      "k": 34,
+      "time_s": 6.8,
+      "source_frame": 204,
+      "elapsed_ms": 225.7,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.4808,
+          "bbox_xyxy": [
+            953.41,
+            520.97,
+            963.78,
+            538.47
+          ],
+          "bbox_zoom_xyxy": [
+            313.41,
+            160.97,
+            323.78,
+            178.47
+          ]
+        }
+      ]
+    },
+    {
+      "k": 35,
+      "time_s": 7.0,
+      "source_frame": 210,
+      "elapsed_ms": 230.3,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5446,
+          "bbox_xyxy": [
+            953.41,
+            520.69,
+            963.78,
+            538.39
+          ],
+          "bbox_zoom_xyxy": [
+            313.41,
+            160.69,
+            323.78,
+            178.39
+          ]
+        }
+      ]
+    },
+    {
+      "k": 36,
+      "time_s": 7.2,
+      "source_frame": 216,
+      "elapsed_ms": 246.8,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5659,
+          "bbox_xyxy": [
+            953.56,
+            520.25,
+            963.62,
+            537.95
+          ],
+          "bbox_zoom_xyxy": [
+            313.56,
+            160.25,
+            323.62,
+            177.95
+          ]
+        }
+      ]
+    },
+    {
+      "k": 37,
+      "time_s": 7.4,
+      "source_frame": 222,
+      "elapsed_ms": 241.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.4531,
+          "bbox_xyxy": [
+            952.57,
+            520.32,
+            963.99,
+            537.53
+          ],
+          "bbox_zoom_xyxy": [
+            312.57,
+            160.32,
+            323.99,
+            177.53
+          ]
+        }
+      ]
+    },
+    {
+      "k": 38,
+      "time_s": 7.6,
+      "source_frame": 228,
+      "elapsed_ms": 250.4,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.3476,
+          "bbox_xyxy": [
+            953.19,
+            520.21,
+            964.31,
+            537.81
+          ],
+          "bbox_zoom_xyxy": [
+            313.19,
+            160.21,
+            324.31,
+            177.81
+          ]
+        }
+      ]
+    },
+    {
+      "k": 39,
+      "time_s": 7.8,
+      "source_frame": 234,
+      "elapsed_ms": 206.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5015,
+          "bbox_xyxy": [
+            953.16,
+            519.94,
+            964.02,
+            537.74
+          ],
+          "bbox_zoom_xyxy": [
+            313.16,
+            159.94,
+            324.02,
+            177.74
+          ]
+        }
+      ]
+    },
+    {
+      "k": 40,
+      "time_s": 8.0,
+      "source_frame": 240,
+      "elapsed_ms": 200.4,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5029,
+          "bbox_xyxy": [
+            952.5,
+            519.99,
+            964.38,
+            537.86
+          ],
+          "bbox_zoom_xyxy": [
+            312.5,
+            159.99,
+            324.38,
+            177.86
+          ]
+        }
+      ]
+    },
+    {
+      "k": 41,
+      "time_s": 8.2,
+      "source_frame": 246,
+      "elapsed_ms": 198.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.4349,
+          "bbox_xyxy": [
+            952.26,
+            518.95,
+            964.31,
+            537.67
+          ],
+          "bbox_zoom_xyxy": [
+            312.26,
+            158.95,
+            324.31,
+            177.67
+          ]
+        }
+      ]
+    },
+    {
+      "k": 42,
+      "time_s": 8.4,
+      "source_frame": 252,
+      "elapsed_ms": 204.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5319,
+          "bbox_xyxy": [
+            952.8,
+            519.48,
+            965.63,
+            555.78
+          ],
+          "bbox_zoom_xyxy": [
+            312.8,
+            159.48,
+            325.63,
+            195.78
+          ]
+        }
+      ]
+    },
+    {
+      "k": 43,
+      "time_s": 8.6,
+      "source_frame": 258,
+      "elapsed_ms": 220.3,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.4582,
+          "bbox_xyxy": [
+            952.83,
+            518.71,
+            965.61,
+            557.25
+          ],
+          "bbox_zoom_xyxy": [
+            312.83,
+            158.71,
+            325.61,
+            197.25
+          ]
+        }
+      ]
+    },
+    {
+      "k": 44,
+      "time_s": 8.8,
+      "source_frame": 264,
+      "elapsed_ms": 239.4,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.4862,
+          "bbox_xyxy": [
+            952.35,
+            518.41,
+            965.46,
+            556.67
+          ],
+          "bbox_zoom_xyxy": [
+            312.35,
+            158.41,
+            325.46,
+            196.67
+          ]
+        }
+      ]
+    },
+    {
+      "k": 45,
+      "time_s": 9.0,
+      "source_frame": 270,
+      "elapsed_ms": 214.1,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.45,
+          "bbox_xyxy": [
+            952.43,
+            518.14,
+            966.01,
+            556.06
+          ],
+          "bbox_zoom_xyxy": [
+            312.43,
+            158.14,
+            326.01,
+            196.06
+          ]
+        }
+      ]
+    },
+    {
+      "k": 46,
+      "time_s": 9.2,
+      "source_frame": 276,
+      "elapsed_ms": 284.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.4607,
+          "bbox_xyxy": [
+            952.15,
+            517.46,
+            966.6,
+            555.34
+          ],
+          "bbox_zoom_xyxy": [
+            312.15,
+            157.46,
+            326.6,
+            195.34
+          ]
+        }
+      ]
+    },
+    {
+      "k": 47,
+      "time_s": 9.4,
+      "source_frame": 282,
+      "elapsed_ms": 230.7,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5986,
+          "bbox_xyxy": [
+            951.73,
+            517.36,
+            966.39,
+            557.37
+          ],
+          "bbox_zoom_xyxy": [
+            311.73,
+            157.36,
+            326.39,
+            197.37
+          ]
+        }
+      ]
+    },
+    {
+      "k": 48,
+      "time_s": 9.6,
+      "source_frame": 288,
+      "elapsed_ms": 202.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5423,
+          "bbox_xyxy": [
+            951.63,
+            517.18,
+            965.87,
+            557.55
+          ],
+          "bbox_zoom_xyxy": [
+            311.63,
+            157.18,
+            325.87,
+            197.55
+          ]
+        }
+      ]
+    },
+    {
+      "k": 49,
+      "time_s": 9.8,
+      "source_frame": 294,
+      "elapsed_ms": 198.2,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5889,
+          "bbox_xyxy": [
+            951.79,
+            517.14,
+            966.65,
+            556.89
+          ],
+          "bbox_zoom_xyxy": [
+            311.79,
+            157.14,
+            326.65,
+            196.89
+          ]
+        }
+      ]
+    },
+    {
+      "k": 50,
+      "time_s": 10.0,
+      "source_frame": 300,
+      "elapsed_ms": 233.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5279,
+          "bbox_xyxy": [
+            951.79,
+            517.25,
+            966.65,
+            556.78
+          ],
+          "bbox_zoom_xyxy": [
+            311.79,
+            157.25,
+            326.65,
+            196.78
+          ]
+        }
+      ]
+    },
+    {
+      "k": 51,
+      "time_s": 10.2,
+      "source_frame": 306,
+      "elapsed_ms": 207.4,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5261,
+          "bbox_xyxy": [
+            951.46,
+            516.52,
+            966.67,
+            556.97
+          ],
+          "bbox_zoom_xyxy": [
+            311.46,
+            156.52,
+            326.67,
+            196.97
+          ]
+        }
+      ]
+    },
+    {
+      "k": 52,
+      "time_s": 10.4,
+      "source_frame": 312,
+      "elapsed_ms": 198.8,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5414,
+          "bbox_xyxy": [
+            951.55,
+            516.39,
+            966.58,
+            557.11
+          ],
+          "bbox_zoom_xyxy": [
+            311.55,
+            156.39,
+            326.58,
+            197.11
+          ]
+        }
+      ]
+    },
+    {
+      "k": 53,
+      "time_s": 10.6,
+      "source_frame": 318,
+      "elapsed_ms": 205.8,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5894,
+          "bbox_xyxy": [
+            951.48,
+            515.62,
+            966.95,
+            557.35
+          ],
+          "bbox_zoom_xyxy": [
+            311.48,
+            155.62,
+            326.95,
+            197.35
+          ]
+        }
+      ]
+    },
+    {
+      "k": 54,
+      "time_s": 10.8,
+      "source_frame": 324,
+      "elapsed_ms": 270.7,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6487,
+          "bbox_xyxy": [
+            951.83,
+            515.63,
+            965.36,
+            557.51
+          ],
+          "bbox_zoom_xyxy": [
+            311.83,
+            155.63,
+            325.36,
+            197.51
+          ]
+        }
+      ]
+    },
+    {
+      "k": 55,
+      "time_s": 11.0,
+      "source_frame": 330,
+      "elapsed_ms": 242.8,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6563,
+          "bbox_xyxy": [
+            951.9,
+            515.64,
+            965.28,
+            558.03
+          ],
+          "bbox_zoom_xyxy": [
+            311.9,
+            155.64,
+            325.28,
+            198.03
+          ]
+        }
+      ]
+    },
+    {
+      "k": 56,
+      "time_s": 11.2,
+      "source_frame": 336,
+      "elapsed_ms": 235.1,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6387,
+          "bbox_xyxy": [
+            951.82,
+            514.89,
+            965.05,
+            558.08
+          ],
+          "bbox_zoom_xyxy": [
+            311.82,
+            154.89,
+            325.05,
+            198.08
+          ]
+        }
+      ]
+    },
+    {
+      "k": 57,
+      "time_s": 11.4,
+      "source_frame": 342,
+      "elapsed_ms": 204.2,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6314,
+          "bbox_xyxy": [
+            951.61,
+            514.7,
+            964.96,
+            558.8
+          ],
+          "bbox_zoom_xyxy": [
+            311.61,
+            154.7,
+            324.96,
+            198.8
+          ]
+        }
+      ]
+    },
+    {
+      "k": 58,
+      "time_s": 11.6,
+      "source_frame": 348,
+      "elapsed_ms": 205.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.573,
+          "bbox_xyxy": [
+            951.02,
+            514.13,
+            965.23,
+            558.84
+          ],
+          "bbox_zoom_xyxy": [
+            311.02,
+            154.13,
+            325.23,
+            198.84
+          ]
+        }
+      ]
+    },
+    {
+      "k": 59,
+      "time_s": 11.8,
+      "source_frame": 354,
+      "elapsed_ms": 233.4,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6166,
+          "bbox_xyxy": [
+            950.75,
+            513.39,
+            965.5,
+            559.4
+          ],
+          "bbox_zoom_xyxy": [
+            310.75,
+            153.39,
+            325.5,
+            199.4
+          ]
+        }
+      ]
+    },
+    {
+      "k": 60,
+      "time_s": 12.0,
+      "source_frame": 360,
+      "elapsed_ms": 205.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6684,
+          "bbox_xyxy": [
+            949.98,
+            513.19,
+            965.65,
+            558.54
+          ],
+          "bbox_zoom_xyxy": [
+            309.98,
+            153.19,
+            325.65,
+            198.54
+          ]
+        }
+      ]
+    },
+    {
+      "k": 61,
+      "time_s": 12.2,
+      "source_frame": 366,
+      "elapsed_ms": 202.7,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6918,
+          "bbox_xyxy": [
+            950.0,
+            512.56,
+            965.62,
+            558.83
+          ],
+          "bbox_zoom_xyxy": [
+            310.0,
+            152.56,
+            325.62,
+            198.83
+          ]
+        }
+      ]
+    },
+    {
+      "k": 62,
+      "time_s": 12.4,
+      "source_frame": 372,
+      "elapsed_ms": 221.6,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6813,
+          "bbox_xyxy": [
+            949.95,
+            511.19,
+            965.68,
+            559.31
+          ],
+          "bbox_zoom_xyxy": [
+            309.95,
+            151.19,
+            325.68,
+            199.31
+          ]
+        }
+      ]
+    },
+    {
+      "k": 63,
+      "time_s": 12.6,
+      "source_frame": 378,
+      "elapsed_ms": 222.4,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5534,
+          "bbox_xyxy": [
+            949.84,
+            510.69,
+            965.79,
+            559.82
+          ],
+          "bbox_zoom_xyxy": [
+            309.84,
+            150.69,
+            325.79,
+            199.82
+          ]
+        }
+      ]
+    },
+    {
+      "k": 64,
+      "time_s": 12.8,
+      "source_frame": 384,
+      "elapsed_ms": 223.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6052,
+          "bbox_xyxy": [
+            949.75,
+            510.25,
+            965.88,
+            559.38
+          ],
+          "bbox_zoom_xyxy": [
+            309.75,
+            150.25,
+            325.88,
+            199.38
+          ]
+        }
+      ]
+    },
+    {
+      "k": 65,
+      "time_s": 13.0,
+      "source_frame": 390,
+      "elapsed_ms": 206.6,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6325,
+          "bbox_xyxy": [
+            949.94,
+            509.96,
+            966.63,
+            560.9
+          ],
+          "bbox_zoom_xyxy": [
+            309.94,
+            149.96,
+            326.63,
+            200.9
+          ]
+        }
+      ]
+    },
+    {
+      "k": 66,
+      "time_s": 13.2,
+      "source_frame": 396,
+      "elapsed_ms": 201.6,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5995,
+          "bbox_xyxy": [
+            949.2,
+            509.19,
+            966.42,
+            560.43
+          ],
+          "bbox_zoom_xyxy": [
+            309.2,
+            149.19,
+            326.42,
+            200.43
+          ]
+        }
+      ]
+    },
+    {
+      "k": 67,
+      "time_s": 13.4,
+      "source_frame": 402,
+      "elapsed_ms": 226.4,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5925,
+          "bbox_xyxy": [
+            949.32,
+            508.75,
+            966.3,
+            561.4
+          ],
+          "bbox_zoom_xyxy": [
+            309.32,
+            148.75,
+            326.3,
+            201.4
+          ]
+        }
+      ]
+    },
+    {
+      "k": 68,
+      "time_s": 13.6,
+      "source_frame": 408,
+      "elapsed_ms": 209.3,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6199,
+          "bbox_xyxy": [
+            949.06,
+            509.17,
+            965.94,
+            561.69
+          ],
+          "bbox_zoom_xyxy": [
+            309.06,
+            149.17,
+            325.94,
+            201.69
+          ]
+        }
+      ]
+    },
+    {
+      "k": 69,
+      "time_s": 13.8,
+      "source_frame": 414,
+      "elapsed_ms": 200.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6833,
+          "bbox_xyxy": [
+            948.97,
+            508.56,
+            965.41,
+            562.3
+          ],
+          "bbox_zoom_xyxy": [
+            308.97,
+            148.56,
+            325.41,
+            202.3
+          ]
+        }
+      ]
+    },
+    {
+      "k": 70,
+      "time_s": 14.0,
+      "source_frame": 420,
+      "elapsed_ms": 201.3,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.7495,
+          "bbox_xyxy": [
+            948.37,
+            506.73,
+            966.01,
+            563.6
+          ],
+          "bbox_zoom_xyxy": [
+            308.37,
+            146.73,
+            326.01,
+            203.6
+          ]
+        }
+      ]
+    },
+    {
+      "k": 71,
+      "time_s": 14.2,
+      "source_frame": 426,
+      "elapsed_ms": 200.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.8213,
+          "bbox_xyxy": [
+            948.4,
+            506.84,
+            965.97,
+            563.14
+          ],
+          "bbox_zoom_xyxy": [
+            308.4,
+            146.84,
+            325.97,
+            203.14
+          ]
+        }
+      ]
+    },
+    {
+      "k": 72,
+      "time_s": 14.4,
+      "source_frame": 432,
+      "elapsed_ms": 239.3,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.7815,
+          "bbox_xyxy": [
+            948.98,
+            505.24,
+            966.65,
+            562.98
+          ],
+          "bbox_zoom_xyxy": [
+            308.98,
+            145.24,
+            326.65,
+            202.98
+          ]
+        }
+      ]
+    },
+    {
+      "k": 73,
+      "time_s": 14.6,
+      "source_frame": 438,
+      "elapsed_ms": 219.6,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5604,
+          "bbox_xyxy": [
+            949.2,
+            504.91,
+            967.05,
+            563.14
+          ],
+          "bbox_zoom_xyxy": [
+            309.2,
+            144.91,
+            327.05,
+            203.14
+          ]
+        }
+      ]
+    },
+    {
+      "k": 74,
+      "time_s": 14.8,
+      "source_frame": 444,
+      "elapsed_ms": 205.5,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.5011,
+          "bbox_xyxy": [
+            949.24,
+            504.78,
+            967.95,
+            561.69
+          ],
+          "bbox_zoom_xyxy": [
+            309.24,
+            144.78,
+            327.95,
+            201.69
+          ]
+        }
+      ]
+    },
+    {
+      "k": 75,
+      "time_s": 15.0,
+      "source_frame": 450,
+      "elapsed_ms": 210.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.7254,
+          "bbox_xyxy": [
+            949.25,
+            504.32,
+            968.25,
+            562.85
+          ],
+          "bbox_zoom_xyxy": [
+            309.25,
+            144.32,
+            328.25,
+            202.85
+          ]
+        }
+      ]
+    },
+    {
+      "k": 76,
+      "time_s": 15.2,
+      "source_frame": 456,
+      "elapsed_ms": 258.5,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6669,
+          "bbox_xyxy": [
+            949.28,
+            503.24,
+            969.16,
+            564.46
+          ],
+          "bbox_zoom_xyxy": [
+            309.28,
+            143.24,
+            329.16,
+            204.46
+          ]
+        }
+      ]
+    },
+    {
+      "k": 77,
+      "time_s": 15.4,
+      "source_frame": 462,
+      "elapsed_ms": 227.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.6224,
+          "bbox_xyxy": [
+            949.41,
+            502.98,
+            969.03,
+            564.54
+          ],
+          "bbox_zoom_xyxy": [
+            309.41,
+            142.98,
+            329.03,
+            204.54
+          ]
+        }
+      ]
+    },
+    {
+      "k": 78,
+      "time_s": 15.6,
+      "source_frame": 468,
+      "elapsed_ms": 227.6,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.7411,
+          "bbox_xyxy": [
+            949.5,
+            501.66,
+            969.56,
+            565.51
+          ],
+          "bbox_zoom_xyxy": [
+            309.5,
+            141.66,
+            329.56,
+            205.51
+          ]
+        }
+      ]
+    },
+    {
+      "k": 79,
+      "time_s": 15.8,
+      "source_frame": 474,
+      "elapsed_ms": 250.4,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.813,
+          "bbox_xyxy": [
+            950.32,
+            501.04,
+            970.31,
+            565.42
+          ],
+          "bbox_zoom_xyxy": [
+            310.32,
+            141.04,
+            330.31,
+            205.42
+          ]
+        }
+      ]
+    },
+    {
+      "k": 80,
+      "time_s": 16.0,
+      "source_frame": 480,
+      "elapsed_ms": 249.2,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.856,
+          "bbox_xyxy": [
+            951.16,
+            500.62,
+            971.96,
+            567.77
+          ],
+          "bbox_zoom_xyxy": [
+            311.16,
+            140.62,
+            331.96,
+            207.77
+          ]
+        }
+      ]
+    },
+    {
+      "k": 81,
+      "time_s": 16.2,
+      "source_frame": 486,
+      "elapsed_ms": 202.6,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.8888,
+          "bbox_xyxy": [
+            951.13,
+            500.36,
+            973.87,
+            568.39
+          ],
+          "bbox_zoom_xyxy": [
+            311.13,
+            140.36,
+            333.87,
+            208.39
+          ]
+        }
+      ]
+    },
+    {
+      "k": 82,
+      "time_s": 16.4,
+      "source_frame": 492,
+      "elapsed_ms": 200.6,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.8693,
+          "bbox_xyxy": [
+            951.67,
+            500.23,
+            973.96,
+            570.63
+          ],
+          "bbox_zoom_xyxy": [
+            311.67,
+            140.23,
+            333.96,
+            210.63
+          ]
+        }
+      ]
+    },
+    {
+      "k": 83,
+      "time_s": 16.6,
+      "source_frame": 498,
+      "elapsed_ms": 223.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9058,
+          "bbox_xyxy": [
+            951.86,
+            500.67,
+            976.27,
+            571.95
+          ],
+          "bbox_zoom_xyxy": [
+            311.86,
+            140.67,
+            336.27,
+            211.95
+          ]
+        }
+      ]
+    },
+    {
+      "k": 84,
+      "time_s": 16.8,
+      "source_frame": 504,
+      "elapsed_ms": 204.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9199,
+          "bbox_xyxy": [
+            952.91,
+            499.37,
+            978.96,
+            572.89
+          ],
+          "bbox_zoom_xyxy": [
+            312.91,
+            139.37,
+            338.96,
+            212.89
+          ]
+        }
+      ]
+    },
+    {
+      "k": 85,
+      "time_s": 17.0,
+      "source_frame": 510,
+      "elapsed_ms": 200.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9115,
+          "bbox_xyxy": [
+            953.31,
+            498.74,
+            979.81,
+            574.23
+          ],
+          "bbox_zoom_xyxy": [
+            313.31,
+            138.74,
+            339.81,
+            214.23
+          ]
+        }
+      ]
+    },
+    {
+      "k": 86,
+      "time_s": 17.2,
+      "source_frame": 516,
+      "elapsed_ms": 210.2,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9131,
+          "bbox_xyxy": [
+            953.46,
+            497.5,
+            981.54,
+            576.17
+          ],
+          "bbox_zoom_xyxy": [
+            313.46,
+            137.5,
+            341.54,
+            216.17
+          ]
+        }
+      ]
+    },
+    {
+      "k": 87,
+      "time_s": 17.4,
+      "source_frame": 522,
+      "elapsed_ms": 201.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9118,
+          "bbox_xyxy": [
+            954.65,
+            496.78,
+            982.85,
+            578.65
+          ],
+          "bbox_zoom_xyxy": [
+            314.65,
+            136.78,
+            342.85,
+            218.65
+          ]
+        }
+      ]
+    },
+    {
+      "k": 88,
+      "time_s": 17.6,
+      "source_frame": 528,
+      "elapsed_ms": 298.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9026,
+          "bbox_xyxy": [
+            954.23,
+            496.1,
+            983.27,
+            579.68
+          ],
+          "bbox_zoom_xyxy": [
+            314.23,
+            136.1,
+            343.27,
+            219.68
+          ]
+        }
+      ]
+    },
+    {
+      "k": 89,
+      "time_s": 17.8,
+      "source_frame": 534,
+      "elapsed_ms": 237.6,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9132,
+          "bbox_xyxy": [
+            953.7,
+            495.09,
+            983.8,
+            581.4
+          ],
+          "bbox_zoom_xyxy": [
+            313.7,
+            135.09,
+            343.8,
+            221.4
+          ]
+        }
+      ]
+    },
+    {
+      "k": 90,
+      "time_s": 18.0,
+      "source_frame": 540,
+      "elapsed_ms": 204.7,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9113,
+          "bbox_xyxy": [
+            953.3,
+            493.64,
+            984.2,
+            584.25
+          ],
+          "bbox_zoom_xyxy": [
+            313.3,
+            133.64,
+            344.2,
+            224.25
+          ]
+        }
+      ]
+    },
+    {
+      "k": 91,
+      "time_s": 18.2,
+      "source_frame": 546,
+      "elapsed_ms": 233.0,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9053,
+          "bbox_xyxy": [
+            952.45,
+            493.02,
+            985.05,
+            585.4
+          ],
+          "bbox_zoom_xyxy": [
+            312.45,
+            133.02,
+            345.05,
+            225.4
+          ]
+        }
+      ]
+    },
+    {
+      "k": 92,
+      "time_s": 18.4,
+      "source_frame": 552,
+      "elapsed_ms": 222.5,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9208,
+          "bbox_xyxy": [
+            952.45,
+            491.92,
+            985.05,
+            585.26
+          ],
+          "bbox_zoom_xyxy": [
+            312.45,
+            131.92,
+            345.05,
+            225.26
+          ]
+        }
+      ]
+    },
+    {
+      "k": 93,
+      "time_s": 18.6,
+      "source_frame": 558,
+      "elapsed_ms": 231.2,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9289,
+          "bbox_xyxy": [
+            951.5,
+            491.04,
+            986.0,
+            588.96
+          ],
+          "bbox_zoom_xyxy": [
+            311.5,
+            131.04,
+            346.0,
+            228.96
+          ]
+        }
+      ]
+    },
+    {
+      "k": 94,
+      "time_s": 18.8,
+      "source_frame": 564,
+      "elapsed_ms": 209.9,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9215,
+          "bbox_xyxy": [
+            951.76,
+            489.38,
+            985.74,
+            592.03
+          ],
+          "bbox_zoom_xyxy": [
+            311.76,
+            129.38,
+            345.74,
+            232.03
+          ]
+        }
+      ]
+    },
+    {
+      "k": 95,
+      "time_s": 19.0,
+      "source_frame": 570,
+      "elapsed_ms": 233.1,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9183,
+          "bbox_xyxy": [
+            951.05,
+            488.32,
+            986.45,
+            594.14
+          ],
+          "bbox_zoom_xyxy": [
+            311.05,
+            128.32,
+            346.45,
+            234.14
+          ]
+        }
+      ]
+    },
+    {
+      "k": 96,
+      "time_s": 19.2,
+      "source_frame": 576,
+      "elapsed_ms": 257.3,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9329,
+          "bbox_xyxy": [
+            950.72,
+            486.04,
+            986.78,
+            594.32
+          ],
+          "bbox_zoom_xyxy": [
+            310.72,
+            126.04,
+            346.78,
+            234.32
+          ]
+        }
+      ]
+    },
+    {
+      "k": 97,
+      "time_s": 19.4,
+      "source_frame": 582,
+      "elapsed_ms": 222.8,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9284,
+          "bbox_xyxy": [
+            950.29,
+            484.19,
+            987.21,
+            597.22
+          ],
+          "bbox_zoom_xyxy": [
+            310.29,
+            124.19,
+            347.21,
+            237.22
+          ]
+        }
+      ]
+    },
+    {
+      "k": 98,
+      "time_s": 19.6,
+      "source_frame": 588,
+      "elapsed_ms": 217.1,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9215,
+          "bbox_xyxy": [
+            948.31,
+            480.67,
+            986.69,
+            600.03
+          ],
+          "bbox_zoom_xyxy": [
+            308.31,
+            120.67,
+            346.69,
+            240.03
+          ]
+        }
+      ]
+    },
+    {
+      "k": 99,
+      "time_s": 19.8,
+      "source_frame": 594,
+      "elapsed_ms": 200.8,
+      "detections": [
+        {
+          "label": "person",
+          "raw_label": "person",
+          "score": 0.9313,
+          "bbox_xyxy": [
+            946.02,
+            478.65,
+            986.48,
+            602.75
+          ],
+          "bbox_zoom_xyxy": [
+            306.02,
+            118.65,
+            346.48,
+            242.75
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event_id": "person-1",
+      "label": "person",
+      "detected_frames": 86,
+      "total_samples": 100,
+      "first_time_s": 2.8,
+      "last_time_s": 19.8,
+      "mean_conf": 0.617,
+      "min_conf": 0.293,
+      "max_conf": 0.933,
+      "mean_bbox_xyxy": [
+        951.8,
+        510.8,
+        969.2,
+        558.3
+      ]
+    }
+  ],
+  "model_elapsed_ms": {
+    "samples": [
+      289.3,
+      203.0,
+      239.2,
+      208.4,
+      294.1,
+      221.3,
+      215.3,
+      201.6,
+      217.9,
+      233.1,
+      202.8,
+      200.1,
+      268.5,
+      209.5,
+      219.5,
+      203.0,
+      208.6,
+      212.5,
+      229.1,
+      200.8,
+      213.3,
+      258.1,
+      220.9,
+      226.5,
+      230.7,
+      223.0,
+      225.5,
+      204.9,
+      230.1,
+      258.0,
+      217.4,
+      198.9,
+      228.0,
+      202.1,
+      225.7,
+      230.3,
+      246.8,
+      241.9,
+      250.4,
+      206.9,
+      200.4,
+      198.0,
+      204.9,
+      220.3,
+      239.4,
+      214.1,
+      284.0,
+      230.7,
+      202.9,
+      198.2,
+      233.9,
+      207.4,
+      198.8,
+      205.8,
+      270.7,
+      242.8,
+      235.1,
+      204.2,
+      205.0,
+      233.4,
+      205.0,
+      202.7,
+      221.6,
+      222.4,
+      223.0,
+      206.6,
+      201.6,
+      226.4,
+      209.3,
+      200.9,
+      201.3,
+      200.9,
+      239.3,
+      219.6,
+      205.5,
+      210.9,
+      258.5,
+      227.0,
+      227.6,
+      250.4,
+      249.2,
+      202.6,
+      200.6,
+      223.9,
+      204.0,
+      200.9,
+      210.2,
+      201.0,
+      298.0,
+      237.6,
+      204.7,
+      233.0,
+      222.5,
+      231.2,
+      209.9,
+      233.1,
+      257.3,
+      222.8,
+      217.1,
+      200.8
+    ],
+    "mean": 222.7,
+    "p95": 268.5
+  }
+}

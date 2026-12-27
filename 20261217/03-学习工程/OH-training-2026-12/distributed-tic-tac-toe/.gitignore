@@ -1,0 +1,9 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+/.hvigor
+/.signing
+.DS_Store
+/build
+/entry/build

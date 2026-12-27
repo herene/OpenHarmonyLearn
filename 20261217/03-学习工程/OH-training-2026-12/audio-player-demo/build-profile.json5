@@ -1,0 +1,50 @@
+{
+  "app": {
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compileSdkVersion": 23,
+        "targetSdkVersion": 23,
+        "compatibleSdkVersion": 13,
+        "runtimeOS": "OpenHarmony"
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "release"
+      }
+    ],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "material": {
+          "certpath": "C:/Users/63558/.ohos/config/openharmony/default_audio-player-demo_vXnL57QG6leKRwpyA8gGHx6PIActrop4ibweV1qrEHc=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "xxxx",
+          "profile": "C:/Users/63558/.ohos/config/openharmony/default_audio-player-demo_vXnL57QG6leKRwpyA8gGHx6PIActrop4ibweV1qrEHc=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:/Users/63558/.ohos/config/openharmony/default_audio-player-demo_vXnL57QG6leKRwpyA8gGHx6PIActrop4ibweV1qrEHc=.p12",
+          "storePassword": "xxxx"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

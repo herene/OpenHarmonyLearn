@@ -1,0 +1,17 @@
+local.properties
+oh_modules/
+**/oh_modules/
+.hvigor/
+**/build/
+.idea/
+*.p12
+*.p7b
+signing-local/
+__pycache__/
+*.pyc
+bridge/apps.local.json
+bridge/token.local
+model.local.json
+deepseek.local.key
+deepseek.local.json
+reports/

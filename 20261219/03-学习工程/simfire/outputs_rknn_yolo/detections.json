@@ -1,0 +1,600 @@
+{
+  "backend": {
+    "name": "rknn_yolo",
+    "available": true,
+    "description": "Vendor RKNN YOLOv5s on RK3588 NPU; COCO person only, NO fire/smoke class.",
+    "partial": true,
+    "frame_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "prompt": null,
+  "threshold": null,
+  "frame_count": 12,
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.2471,
+          "bbox_xyxy": [
+            441.0,
+            127.0,
+            498.0,
+            249.0
+          ],
+          "raw_label": "person",
+          "frame": 0,
+          "map_xyz": [
+            2.197432209625312,
+            2.537940194279871,
+            0.8989933290303858
+          ],
+          "ground_xy": [
+            2.197432209625312,
+            2.537940194279871
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1692,
+          "cluster_depth_m": [
+            7.961443867889893,
+            8.461443867889894
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.899,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 29.95918
+    },
+    {
+      "frame": 1,
+      "time_s": 0.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.3061,
+          "bbox_xyxy": [
+            441.0,
+            126.0,
+            499.0,
+            249.0
+          ],
+          "raw_label": "person",
+          "frame": 1,
+          "map_xyz": [
+            2.1978751003987504,
+            2.537896529847492,
+            0.9047381639863458
+          ],
+          "ground_xy": [
+            2.1978751003987504,
+            2.537896529847492
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1701,
+          "cluster_depth_m": [
+            7.958833442420251,
+            8.45883344242025
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.905,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 30.02762
+    },
+    {
+      "frame": 2,
+      "time_s": 1.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.2617,
+          "bbox_xyxy": [
+            441.0,
+            128.0,
+            498.0,
+            247.0
+          ],
+          "raw_label": "person",
+          "frame": 2,
+          "map_xyz": [
+            2.197643226234491,
+            2.538588036125174,
+            0.8993818009450553
+          ],
+          "ground_xy": [
+            2.197643226234491,
+            2.538588036125174
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1662,
+          "cluster_depth_m": [
+            7.9639159569320555,
+            8.463915956932055
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.899,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 30.29826
+    },
+    {
+      "frame": 3,
+      "time_s": 1.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.3928,
+          "bbox_xyxy": [
+            441.0,
+            127.0,
+            498.0,
+            248.0
+          ],
+          "raw_label": "person",
+          "frame": 3,
+          "map_xyz": [
+            2.1976082742143497,
+            2.538012515466267,
+            0.8989638883360119
+          ],
+          "ground_xy": [
+            2.1976082742143497,
+            2.538012515466267
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1686,
+          "cluster_depth_m": [
+            7.964083358828876,
+            8.464083358828876
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.899,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 30.95088
+    },
+    {
+      "frame": 4,
+      "time_s": 2.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.2304,
+          "bbox_xyxy": [
+            444.0,
+            123.0,
+            497.0,
+            246.0
+          ],
+          "raw_label": "person",
+          "frame": 4,
+          "map_xyz": [
+            2.1970249775619735,
+            2.5393639662436076,
+            0.9241698727363179
+          ],
+          "ground_xy": [
+            2.1970249775619735,
+            2.5393639662436076
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1680,
+          "cluster_depth_m": [
+            7.959321450468279,
+            8.459321450468279
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.924,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 30.34872
+    },
+    {
+      "frame": 5,
+      "time_s": 2.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.2299,
+          "bbox_xyxy": [
+            441.0,
+            124.0,
+            498.0,
+            249.0
+          ],
+          "raw_label": "person",
+          "frame": 5,
+          "map_xyz": [
+            2.197294248111337,
+            2.5376309797028513,
+            0.9082806530800681
+          ],
+          "ground_xy": [
+            2.197294248111337,
+            2.5376309797028513
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1712,
+          "cluster_depth_m": [
+            7.963337080338119,
+            8.46333708033812
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.908,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 30.78556
+    },
+    {
+      "frame": 6,
+      "time_s": 3.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.2355,
+          "bbox_xyxy": [
+            441.0,
+            127.0,
+            498.0,
+            247.0
+          ],
+          "raw_label": "person",
+          "frame": 6,
+          "map_xyz": [
+            2.1975077858130327,
+            2.5386865900583007,
+            0.9044489671344333
+          ],
+          "ground_xy": [
+            2.1975077858130327,
+            2.5386865900583007
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1678,
+          "cluster_depth_m": [
+            7.958508177940708,
+            8.458508177940708
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.904,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 30.11284
+    },
+    {
+      "frame": 7,
+      "time_s": 3.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.3445,
+          "bbox_xyxy": [
+            441.0,
+            126.0,
+            498.0,
+            249.0
+          ],
+          "raw_label": "person",
+          "frame": 7,
+          "map_xyz": [
+            2.1975787146061956,
+            2.537905402512289,
+            0.9018497714142655
+          ],
+          "ground_xy": [
+            2.1975787146061956,
+            2.537905402512289
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1697,
+          "cluster_depth_m": [
+            7.956697966075249,
+            8.45669796607525
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.902,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        },
+        {
+          "label": "person",
+          "score": 0.1956,
+          "bbox_xyxy": [
+            20.0,
+            0.0,
+            640.0,
+            50.0
+          ],
+          "raw_label": "person",
+          "frame": 7,
+          "map_xyz": null,
+          "ground_xy": null,
+          "position_source": "none",
+          "point_count": 0,
+          "cluster_depth_m": null,
+          "localization_quality": "unknown",
+          "geo": null,
+          "track_id": 2,
+          "event_id": "EV-02"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 30.87886
+    },
+    {
+      "frame": 8,
+      "time_s": 4.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.3197,
+          "bbox_xyxy": [
+            441.0,
+            126.0,
+            498.0,
+            248.0
+          ],
+          "raw_label": "person",
+          "frame": 8,
+          "map_xyz": [
+            2.197877589377477,
+            2.5386256162123453,
+            0.9060744673457662
+          ],
+          "ground_xy": [
+            2.197877589377477,
+            2.5386256162123453
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1691,
+          "cluster_depth_m": [
+            7.957096523847649,
+            8.45709652384765
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.906,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 31.57108
+    },
+    {
+      "frame": 9,
+      "time_s": 4.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.2607,
+          "bbox_xyxy": [
+            441.0,
+            127.0,
+            498.0,
+            249.0
+          ],
+          "raw_label": "person",
+          "frame": 9,
+          "map_xyz": [
+            2.198009725362327,
+            2.5378392133718415,
+            0.8967809153634683
+          ],
+          "ground_xy": [
+            2.198009725362327,
+            2.5378392133718415
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1689,
+          "cluster_depth_m": [
+            7.96346473611997,
+            8.46346473611997
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.897,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 29.54668
+    },
+    {
+      "frame": 10,
+      "time_s": 5.0,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.2254,
+          "bbox_xyxy": [
+            444.0,
+            123.0,
+            498.0,
+            246.0
+          ],
+          "raw_label": "person",
+          "frame": 10,
+          "map_xyz": [
+            2.197565431830009,
+            2.539300052169102,
+            0.9236727958414425
+          ],
+          "ground_xy": [
+            2.197565431830009,
+            2.539300052169102
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1683,
+          "cluster_depth_m": [
+            7.95741308844931,
+            8.45741308844931
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.924,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 29.5152
+    },
+    {
+      "frame": 11,
+      "time_s": 5.5,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.2303,
+          "bbox_xyxy": [
+            444.0,
+            123.0,
+            498.0,
+            246.0
+          ],
+          "raw_label": "person",
+          "frame": 11,
+          "map_xyz": [
+            2.1976919206776793,
+            2.5391799797277965,
+            0.9239239868537724
+          ],
+          "ground_xy": [
+            2.1976919206776793,
+            2.5391799797277965
+          ],
+          "position_source": "pointcloud_bbox_depth_cluster_centroid",
+          "point_count": 1683,
+          "cluster_depth_m": [
+            7.956339588922644,
+            8.456339588922644
+          ],
+          "localization_quality": "good",
+          "geo": {
+            "lat": 31.2304388,
+            "lon": 121.4737241,
+            "alt_m": 0.924,
+            "status": "simulated_anchor"
+          },
+          "track_id": 1,
+          "event_id": "EV-01"
+        }
+      ],
+      "ignored_detections": [],
+      "suppressed_detections": [],
+      "elapsed_ms": null,
+      "rknn_avg_ms_50loops": 30.59412
+    }
+  ]
+}

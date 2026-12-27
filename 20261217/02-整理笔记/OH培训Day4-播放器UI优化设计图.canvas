@@ -1,0 +1,306 @@
+{
+  "nodes": [
+    {
+      "id": "n_root",
+      "type": "text",
+      "text": "# Day 4 播放器 UI 优化\n**Apple Music 风格 · 第61页五项扩展 · 设计图 + HAP**",
+      "x": -640,
+      "y": -840,
+      "width": 760,
+      "height": 100,
+      "color": "6"
+    },
+    {
+      "id": "n_ui",
+      "type": "text",
+      "text": "## 1 · UI 视觉与层级",
+      "x": -1170,
+      "y": -680,
+      "width": 320,
+      "height": 55,
+      "color": "4"
+    },
+    {
+      "id": "n_ui_detail",
+      "type": "text",
+      "text": "- 纯黑基底 + 封面环境光晕\n- 大封面、干净字级、inset grouped 卡片\n- 单一 Apple Music 红强调色\n- 毛玻璃底部播放器坞\n- 系统栏深色、触控目标 ≥ 44vp\n- 跨设备 / 定时为次级紧凑分组",
+      "x": -1170,
+      "y": -600,
+      "width": 320,
+      "height": 220,
+      "color": "4"
+    },
+    {
+      "id": "n_modes",
+      "type": "text",
+      "text": "## 2 · 播放模式",
+      "x": -810,
+      "y": -680,
+      "width": 320,
+      "height": 55,
+      "color": "5"
+    },
+    {
+      "id": "n_modes_detail",
+      "type": "text",
+      "text": "- 顺序播放\n- 单曲循环\n- 随机播放\n- 模式胶囊点击循环切换\n- 歌曲结束按所选模式自动处理\n- 手动下一首不受单曲循环限制",
+      "x": -810,
+      "y": -600,
+      "width": 320,
+      "height": 220,
+      "color": "5"
+    },
+    {
+      "id": "n_seek",
+      "type": "text",
+      "text": "## 3 · 拖动进度",
+      "x": -450,
+      "y": -680,
+      "width": 320,
+      "height": 55,
+      "color": "5"
+    },
+    {
+      "id": "n_seek_detail",
+      "type": "text",
+      "text": "- Slider 可拖动、可点按定位\n- Begin / Moving 只做本地预览\n- End / Click 才触发 seek\n- 同步 currentTime 与父页面时间\n- 释放后播放位置立即更新",
+      "x": -450,
+      "y": -600,
+      "width": 320,
+      "height": 220,
+      "color": "5"
+    },
+    {
+      "id": "n_fav",
+      "type": "text",
+      "text": "## 4 · 收藏持久化",
+      "x": -90,
+      "y": -680,
+      "width": 320,
+      "height": 55,
+      "color": "2"
+    },
+    {
+      "id": "n_fav_detail",
+      "type": "text",
+      "text": "- 封面与队列双入口 ♥ / ♡\n- 以 filePath 作为歌曲键\n- FavoriteStore 写入 Preferences\n- 强制停止后重新打开仍保留\n- 队列页头显示已收藏数量",
+      "x": -90,
+      "y": -600,
+      "width": 320,
+      "height": 220,
+      "color": "2"
+    },
+    {
+      "id": "n_sleep",
+      "type": "text",
+      "text": "## 5 · 睡眠定时",
+      "x": 270,
+      "y": -680,
+      "width": 320,
+      "height": 55,
+      "color": "3"
+    },
+    {
+      "id": "n_sleep_detail",
+      "type": "text",
+      "text": "- 15 / 30 / 60 分钟预设\n- 按 deadline 每秒刷新剩余\n- 顶部与卡片双处显示\n- 到点自动暂停播放\n- 可随时关闭定时",
+      "x": 270,
+      "y": -600,
+      "width": 320,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "n_device",
+      "type": "text",
+      "text": "## 跨设备状态（UI 润色）",
+      "x": 630,
+      "y": -680,
+      "width": 320,
+      "height": 55,
+      "color": "1"
+    },
+    {
+      "id": "n_device_detail",
+      "type": "text",
+      "text": "- 显示已绑定可用数量\n- 显示待发现设备数量\n- 发现 / 停止 / 设备列表 / 快速接续\n- 未绑定设备时禁用快速接续\n- 设备弹窗与提示统一中文化",
+      "x": 630,
+      "y": -600,
+      "width": 320,
+      "height": 220,
+      "color": "1"
+    },
+    {
+      "id": "n_impl",
+      "type": "text",
+      "text": "**实现映射**\n- `PlayerHome.ets`：Apple 主舞台、状态编排、收藏、定时、设备计数、冷/热接续入口\n- `PlayerModel.ts`：playNext / seek / 等待 AVPlayer 就绪 / 当前索引同步\n- `ProgressBar.ets`：细进度条、拖动预览与 seek 回调\n- `ControlBar.ets`：自绘播控图标、模式切换与 Dock 收藏\n- `SongList.ets`：inset grouped 队列、当前状态、行内收藏\n- `MusicStyle.ets`：纯 UI 设计令牌\n- `FavoriteStore.ts`：Preferences 读写",
+      "x": -1170,
+      "y": -330,
+      "width": 750,
+      "height": 200,
+      "color": "2"
+    },
+    {
+      "id": "n_verify",
+      "type": "text",
+      "text": "**验证记录**\n- Hvigor：`BUILD SUCCESSFUL`\n- HAP：安装成功（设备 510101...ac00）\n- UI：Apple Music 风格实机验证\n- 收藏：强制停止后重开，♥ 仍保留\n- 进度：点击与拖动均可定位，时间同步\n- 模式：顺序、单曲循环、随机均已验证\n- 定时：15 分钟倒计时、关闭操作已验证\n- 接续：冷启动(2,15s) / 热启动(3,20s) 均恢复播放",
+      "x": -380,
+      "y": -330,
+      "width": 620,
+      "height": 200,
+      "color": "3"
+    },
+    {
+      "id": "n_principles",
+      "type": "text",
+      "text": "**设计原则**\n- 以 Apple Music 为参照：近黑基底、单一红强调、内容先行\n- 当前歌曲优先，播放控制始终可见\n- 跨设备接续独立成卡，与本地播放清晰区分\n- 状态在各分区内保持一致，避免歧义\n- 新增功能不遮挡原有跨设备流程",
+      "x": -1170,
+      "y": -100,
+      "width": 750,
+      "height": 150,
+      "color": "5"
+    },
+    {
+      "id": "n_shot_title",
+      "type": "text",
+      "text": "**Apple Music 风格实机截图**",
+      "x": 1020,
+      "y": -760,
+      "width": 700,
+      "height": 50,
+      "color": "4"
+    },
+    {
+      "id": "n_shot_top",
+      "type": "file",
+      "file": "附件/播放器UI-顶部与进度.jpeg",
+      "x": 1020,
+      "y": -690,
+      "width": 340,
+      "height": 544
+    },
+    {
+      "id": "n_shot_bottom",
+      "type": "file",
+      "file": "附件/播放器UI-设备与定时.jpeg",
+      "x": 1380,
+      "y": -690,
+      "width": 340,
+      "height": 544
+    },
+    {
+      "id": "n_shot_top_caption",
+      "type": "text",
+      "text": "上半屏：当前歌曲 / 收藏 / 进度",
+      "x": 1020,
+      "y": -130,
+      "width": 340,
+      "height": 50
+    },
+    {
+      "id": "n_shot_bottom_caption",
+      "type": "text",
+      "text": "下半屏：队列 / 跨设备 / 睡眠定时",
+      "x": 1380,
+      "y": -130,
+      "width": 340,
+      "height": 50
+    },
+    {
+      "id": "n_deliver",
+      "type": "text",
+      "text": "**交付物**\n- HAP：`entry-default-signed.hap`\n- 本设计图：`OH培训Day4-播放器UI优化设计图.canvas`\n- 实机截图：`附件/播放器UI-*.jpeg`",
+      "x": 1020,
+      "y": 70,
+      "width": 700,
+      "height": 120,
+      "color": "6"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_root_ui",
+      "fromNode": "n_root",
+      "fromSide": "bottom",
+      "toNode": "n_ui",
+      "toSide": "top"
+    },
+    {
+      "id": "e_root_modes",
+      "fromNode": "n_root",
+      "fromSide": "bottom",
+      "toNode": "n_modes",
+      "toSide": "top"
+    },
+    {
+      "id": "e_root_seek",
+      "fromNode": "n_root",
+      "fromSide": "bottom",
+      "toNode": "n_seek",
+      "toSide": "top"
+    },
+    {
+      "id": "e_root_fav",
+      "fromNode": "n_root",
+      "fromSide": "bottom",
+      "toNode": "n_fav",
+      "toSide": "top"
+    },
+    {
+      "id": "e_root_sleep",
+      "fromNode": "n_root",
+      "fromSide": "bottom",
+      "toNode": "n_sleep",
+      "toSide": "top"
+    },
+    {
+      "id": "e_root_device",
+      "fromNode": "n_root",
+      "fromSide": "bottom",
+      "toNode": "n_device",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ui_detail",
+      "fromNode": "n_ui",
+      "fromSide": "bottom",
+      "toNode": "n_ui_detail",
+      "toSide": "top"
+    },
+    {
+      "id": "e_modes_detail",
+      "fromNode": "n_modes",
+      "fromSide": "bottom",
+      "toNode": "n_modes_detail",
+      "toSide": "top"
+    },
+    {
+      "id": "e_seek_detail",
+      "fromNode": "n_seek",
+      "fromSide": "bottom",
+      "toNode": "n_seek_detail",
+      "toSide": "top"
+    },
+    {
+      "id": "e_fav_detail",
+      "fromNode": "n_fav",
+      "fromSide": "bottom",
+      "toNode": "n_fav_detail",
+      "toSide": "top"
+    },
+    {
+      "id": "e_sleep_detail",
+      "fromNode": "n_sleep",
+      "fromSide": "bottom",
+      "toNode": "n_sleep_detail",
+      "toSide": "top"
+    },
+    {
+      "id": "e_device_detail",
+      "fromNode": "n_device",
+      "fromSide": "bottom",
+      "toNode": "n_device_detail",
+      "toSide": "top"
+    }
+  ]
+}

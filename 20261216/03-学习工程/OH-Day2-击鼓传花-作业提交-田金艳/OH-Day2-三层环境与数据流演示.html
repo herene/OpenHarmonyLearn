@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OH Day2 · 三层环境与数据流动画演示</title>
+<style>
+  :root{
+    --bg:#eef2f9; --card:#ffffff; --ink:#1e293b; --muted:#64748b;
+    --line:#dbe3f0; --win:#3b82f6; --host:#8b5cf6; --vm:#10b981;
+    --bridge:#f59e0b; --flow:#ef4444; --accent:#0ea5e9;
+    --shadow:0 8px 28px rgba(30,41,59,.10);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:linear-gradient(135deg,#eef2f9,#e3ebf7);
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:var(--ink);}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 20px 60px;}
+  header h1{font-size:25px;margin:0 0 6px;letter-spacing:.5px;}
+  header p{margin:0 0 18px;color:var(--muted);font-size:14px;}
+  .lead{background:#fff8e8;border:1px solid #ffe0a3;border-left:5px solid var(--bridge);
+    border-radius:12px;padding:12px 16px;font-size:13.5px;color:#7a5a12;margin-bottom:18px;line-height:1.7;}
+  .lead b{color:#5c4200;}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+    padding:9px 16px;font-size:14px;cursor:pointer;transition:.2s;font-weight:600;}
+  .tab:hover{border-color:var(--accent);color:var(--accent);}
+  .tab.on{background:linear-gradient(135deg,var(--accent),#6366f1);color:#fff;border-color:transparent;
+    box-shadow:0 6px 18px rgba(14,165,233,.35);}
+
+  .scene{display:none;grid-template-columns:1fr 340px;gap:18px;align-items:stretch;}
+  .scene.on{display:grid;}
+  .stage{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:14px;position:relative;min-height:500px;}
+  .stage svg{width:100%;height:auto;display:block;}
+  .side{display:flex;flex-direction:column;gap:12px;}
+  .card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px;}
+  .stepno{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:1px;}
+  .steptitle{font-size:19px;margin:6px 0 10px;}
+  .steptext{font-size:14.5px;line-height:1.85;color:#334155;min-height:130px;}
+  .tip{background:#f0f9ff;border-left:4px solid var(--accent);border-radius:8px;
+    padding:10px 12px;font-size:13px;color:#075985;line-height:1.6;margin-top:10px;}
+  .ctrl{display:flex;align-items:center;gap:10px;margin-top:4px;}
+  button.nav{flex:1;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;}
+  button.prev{background:#eef2f7;color:#475569;}
+  button.next{background:linear-gradient(135deg,var(--accent),#6366f1);color:#fff;}
+  button.nav:disabled{opacity:.4;cursor:not-allowed;}
+  button.auto{width:100%;margin-top:8px;border:1px dashed var(--host);background:#faf5ff;color:var(--host);
+    border-radius:10px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;}
+  .dots{display:flex;gap:7px;justify-content:center;margin:12px 0 2px;}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.25s;}
+  .dot.on{background:var(--accent);transform:scale(1.35);}
+
+  /* SVG 元素样式 */
+  .node{transition:opacity .45s, transform .3s;}
+  .box{fill:#fff;stroke-width:2.5;}
+  .card-win{fill:#eff6ff;stroke:var(--win);}
+  .card-host{fill:#f5f3ff;stroke:var(--host);}
+  .card-vm{fill:#ecfdf5;stroke:var(--vm);}
+  .card-bridge{fill:#fffbeb;stroke:var(--bridge);}
+  .lbl{font-size:15px;font-weight:700;fill:#1e293b;}
+  .sub{font-size:11.5px;fill:var(--muted);}
+  .ico{font-size:26px;}
+  .node.active .box{stroke-width:4;filter:drop-shadow(0 0 9px rgba(14,165,233,.55));}
+  .node.dim{opacity:.28;}
+  .wire{stroke:#cbd5e1;stroke-width:3;fill:none;transition:opacity .4s;}
+  .wire-lbl{font-size:12px;fill:#64748b;font-weight:600;}
+  .flowpath{fill:none;stroke:var(--flow);stroke-width:3.5;stroke-dasharray:9 6;
+    animation:dash 1s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-15;}}
+  .packet{filter:drop-shadow(0 0 4px #ef4444);}
+  .badge{font-size:12px;font-weight:700;}
+  .fade{transition:opacity .5s;}
+  @media(max-width:960px){
+    .scene.on{grid-template-columns:1fr;}
+    .side{min-height:auto;}
+    .steptext{min-height:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>三层环境 &amp; 数据包旅行 · 动画演示</h1>
+    <p>OpenHarmony Day2 · 给"网桥小白"的可视化讲解 · 点顶部标签切换场景，用"下一步"逐帧看</p>
+  </header>
+  <div class="lead">
+    <b>先记住一句话：</b>真正的实验发生在一台远程 <b>Linux 宿主机</b>里——它"变"出两台 <b>OH 虚拟机</b>，再用一个叫<b>网桥</b>的东西把两台机连起来；你手上的 <b>Windows 笔记本</b>只是遥控器和监视器。下面每个场景都用生活比喻讲，遇到术语会立刻用大白话解释。
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <!-- ============ 场景1：认识三层环境 ============ -->
+  <section class="scene" id="scene-env">
+    <div class="stage">
+      <svg viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#94a3b8"/>
+          </marker>
+        </defs>
+        <!-- Windows -->
+        <g class="node" data-node="win">
+          <rect class="box card-win" x="40" y="110" width="210" height="170" rx="16"/>
+          <text class="ico" x="145" y="160" text-anchor="middle">💻</text>
+          <text class="lbl" x="145" y="200" text-anchor="middle">Windows 笔记本</text>
+          <text class="sub" x="145" y="224" text-anchor="middle">你手上这台 · 遥控器+监视器</text>
+          <text class="sub" x="145" y="246" text-anchor="middle">PowerShell / Royal TS</text>
+        </g>
+        <!-- Host -->
+        <g class="node" data-node="host">
+          <rect class="box card-host" x="345" y="70" width="210" height="250" rx="16"/>
+          <text class="ico" x="450" y="122" text-anchor="middle">🖥️</text>
+          <text class="lbl" x="450" y="162" text-anchor="middle">Linux 宿主机</text>
+          <text class="sub" x="450" y="188" text-anchor="middle">远程机房 · 真正的主力</text>
+          <text class="sub" x="450" y="214" text-anchor="middle">编译系统 / 建网络</text>
+          <text class="sub" x="450" y="238" text-anchor="middle">跑 QEMU / 装应用</text>
+          <text class="badge" x="450" y="280" text-anchor="middle" fill="#7c3aed">进到 ~/eduoh 干活</text>
+        </g>
+        <!-- VMs -->
+        <g class="node" data-node="vm">
+          <rect class="box card-vm" x="640" y="55" width="230" height="280" rx="16"/>
+          <text class="ico" x="755" y="100" text-anchor="middle">📱</text>
+          <text class="lbl" x="755" y="134" text-anchor="middle">OH 虚拟机 ×2</text>
+          <text class="sub" x="755" y="158" text-anchor="middle">宿主机"变"出来的两台电脑</text>
+          <rect class="box card-vm" x="665" y="180" width="180" height="55" rx="10"/>
+          <text class="sub" x="755" y="212" text-anchor="middle">设备 A · 10.77.0.11</text>
+          <rect class="box card-vm" x="665" y="248" width="180" height="55" rx="10"/>
+          <text class="sub" x="755" y="280" text-anchor="middle">设备 B · 10.77.0.12</text>
+        </g>
+        <!-- wires -->
+        <line class="wire" data-node="w1" x1="250" y1="195" x2="345" y2="195" marker-end="url(#ar)"/>
+        <text class="wire-lbl" data-node="w1" x="297" y="184" text-anchor="middle">SSH 远程</text>
+        <line class="wire" data-node="w2" x1="555" y1="195" x2="640" y2="195" marker-end="url(#ar)"/>
+        <text class="wire-lbl" data-node="w2" x="597" y="184" text-anchor="middle">虚拟出来</text>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="card">
+        <div class="stepno" id="env-no"></div>
+        <div class="steptitle" id="env-title"></div>
+        <div class="steptext" id="env-text"></div>
+        <div class="tip" id="env-tip"></div>
+        <div class="dots" id="env-dots"></div>
+        <div class="ctrl">
+          <button class="nav prev" id="env-prev">← 上一步</button>
+          <button class="nav next" id="env-next">下一步 →</button>
+        </div>
+        <button class="auto" id="env-auto">▶ 自动播放</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景2：网络怎么搭起来 ============ -->
+  <section class="scene" id="scene-net">
+    <div class="stage">
+      <svg viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#94a3b8"/>
+          </marker>
+        </defs>
+        <!-- 两个房间 -->
+        <g class="node fade" data-node="roomA" data-from="0">
+          <rect class="box card-vm" x="40" y="45" width="190" height="95" rx="12"/>
+          <text class="lbl" x="135" y="80" text-anchor="middle">房间 A</text>
+          <text class="sub" x="135" y="104" text-anchor="middle">只有 lo 回环口</text>
+          <text class="sub" x="135" y="124" text-anchor="middle">看不见别人</text>
+        </g>
+        <g class="node fade" data-node="roomB" data-from="0">
+          <rect class="box card-vm" x="40" y="300" width="190" height="95" rx="12"/>
+          <text class="lbl" x="135" y="335" text-anchor="middle">房间 B</text>
+          <text class="sub" x="135" y="359" text-anchor="middle">只有 lo 回环口</text>
+          <text class="sub" x="135" y="379" text-anchor="middle">看不见别人</text>
+        </g>
+        <!-- veth 直连网线 -->
+        <path class="wire" data-node="veth" data-from="1" id="vethLine"
+              d="M230,92 C330,92 330,347 230,347" stroke="#3b82f6" stroke-width="4" marker-end="url(#ar2)"/>
+        <text class="wire-lbl" data-node="veth" data-from="1" x="285" y="220" text-anchor="middle" fill="#2563eb">veth 网线</text>
+        <!-- 网桥 -->
+        <g class="node fade" data-node="bridge" data-from="2">
+          <rect class="box card-bridge" x="360" y="150" width="180" height="140" rx="16"/>
+          <text class="ico" x="450" y="200" text-anchor="middle">🔌</text>
+          <text class="lbl" x="450" y="240" text-anchor="middle">网桥 = 插线板</text>
+          <text class="sub" x="450" y="264" text-anchor="middle">（交换机）谁都往它插</text>
+        </g>
+        <!-- 接到网桥的两根线 -->
+        <path class="wire" data-node="link" data-from="2" d="M230,92 C300,92 300,180 360,180" stroke="#f59e0b" stroke-width="4"/>
+        <path class="wire" data-node="link" data-from="2" d="M230,347 C300,347 300,260 360,260" stroke="#f59e0b" stroke-width="4"/>
+        <!-- 换成 VM + TAP -->
+        <g class="node fade" data-node="vm" data-from="3">
+          <rect class="box card-vm" x="40" y="45" width="190" height="95" rx="12"/>
+          <text class="lbl" x="135" y="82" text-anchor="middle">OH 虚拟机 A</text>
+          <text class="sub" x="135" y="108" text-anchor="middle">eth0 · 10.77.0.11</text>
+          <rect class="box card-vm" x="40" y="300" width="190" height="95" rx="12"/>
+          <text class="lbl" x="135" y="337" text-anchor="middle">OH 虚拟机 B</text>
+          <text class="sub" x="135" y="363" text-anchor="middle">eth0 · 10.77.0.12</text>
+        </g>
+        <text class="badge" data-node="tap" data-from="3" x="300" y="175" text-anchor="middle" fill="#059669">TAP 网线口</text>
+        <text class="badge" data-node="tap" data-from="3" x="300" y="268" text-anchor="middle" fill="#059669">TAP 网线口</text>
+        <!-- dnsmasq 保安 -->
+        <g class="node fade" data-node="dhcp" data-from="4">
+          <rect class="box card-host" x="600" y="150" width="240" height="140" rx="16"/>
+          <text class="ico" x="720" y="198" text-anchor="middle">👮</text>
+          <text class="lbl" x="720" y="238" text-anchor="middle">dnsmasq 保安</text>
+          <text class="sub" x="720" y="262" text-anchor="middle">发门牌号(IP)：.11 / .12</text>
+        </g>
+        <path class="wire" data-node="dhcp" data-from="4" d="M540,220 C570,220 570,220 600,220" stroke="#8b5cf6" stroke-width="4" marker-end="url(#ar2)"/>
+        <text class="badge" data-node="done" data-from="5" x="450" y="330" text-anchor="middle" fill="#059669" font-size="15">✅ 同一插线板上，两台机互通了</text>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="card">
+        <div class="stepno" id="net-no"></div>
+        <div class="steptitle" id="net-title"></div>
+        <div class="steptext" id="net-text"></div>
+        <div class="tip" id="net-tip"></div>
+        <div class="dots" id="net-dots"></div>
+        <div class="ctrl">
+          <button class="nav prev" id="net-prev">← 上一步</button>
+          <button class="nav next" id="net-next">下一步 →</button>
+        </div>
+        <button class="auto" id="net-auto">▶ 自动播放</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景3：一个 ping 包的旅行 ============ -->
+  <section class="scene" id="scene-ping">
+    <div class="stage">
+      <svg viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg">
+        <!-- VM A -->
+        <g class="node" data-node="a">
+          <rect class="box card-vm" x="40" y="150" width="180" height="120" rx="14"/>
+          <text class="ico" x="130" y="195" text-anchor="middle">📱</text>
+          <text class="lbl" x="130" y="228" text-anchor="middle">设备 A</text>
+          <text class="sub" x="130" y="250" text-anchor="middle">10.77.0.11</text>
+        </g>
+        <!-- VM B -->
+        <g class="node" data-node="b">
+          <rect class="box card-vm" x="680" y="150" width="180" height="120" rx="14"/>
+          <text class="ico" x="770" y="195" text-anchor="middle">📱</text>
+          <text class="lbl" x="770" y="228" text-anchor="middle">设备 B</text>
+          <text class="sub" x="770" y="250" text-anchor="middle">10.77.0.12</text>
+        </g>
+        <!-- TAP -->
+        <g class="node" data-node="tap">
+          <rect class="box card-bridge" x="250" y="185" width="90" height="50" rx="9"/>
+          <text class="sub" x="295" y="216" text-anchor="middle">TAP-A</text>
+          <rect class="box card-bridge" x="560" y="185" width="90" height="50" rx="9"/>
+          <text class="sub" x="605" y="216" text-anchor="middle">TAP-B</text>
+        </g>
+        <!-- 网桥 -->
+        <g class="node" data-node="bridge">
+          <rect class="box card-bridge" x="375" y="130" width="150" height="160" rx="14"/>
+          <text class="ico" x="450" y="185" text-anchor="middle">🔌</text>
+          <text class="lbl" x="450" y="225" text-anchor="middle">网桥</text>
+          <text class="sub" x="450" y="250" text-anchor="middle">登记表 FDB</text>
+        </g>
+        <!-- 去的路径 -->
+        <path id="pOut" class="wire" data-node="path" d="M220,210 L250,210 M340,210 L375,210 M525,210 L560,210 M650,210 L680,210"/>
+        <path id="flowOut" class="flowpath" data-node="flowout" style="opacity:0"
+              d="M220,210 C300,210 340,210 450,210 C560,210 600,210 680,210"/>
+        <circle class="packet" r="7" fill="#ef4444" data-step="1" style="display:none">
+          <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#flowOut"/></animateMotion>
+        </circle>
+        <!-- 回的路径 -->
+        <path id="flowBack" class="flowpath" data-node="flowback" style="opacity:0;stroke:#10b981"
+              d="M680,240 C600,240 560,240 450,240 C340,240 300,240 220,240"/>
+        <circle class="packet" r="7" fill="#10b981" data-step="4" style="display:none">
+          <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#flowBack"/></animateMotion>
+        </circle>
+        <!-- ARP / FDB 注释 -->
+        <text class="badge" data-node="arp" data-from="0" x="130" y="120" text-anchor="middle" fill="#2563eb">📒 ARP 通讯录</text>
+        <text class="badge" data-node="fdb" data-from="2" x="450" y="110" text-anchor="middle" fill="#b45309">📋 查登记表</text>
+        <text class="badge" data-node="ok" data-from="4" x="770" y="120" text-anchor="middle" fill="#059669">✅ 收到！</text>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="card">
+        <div class="stepno" id="ping-no"></div>
+        <div class="steptitle" id="ping-title"></div>
+        <div class="steptext" id="ping-text"></div>
+        <div class="tip" id="ping-tip"></div>
+        <div class="dots" id="ping-dots"></div>
+        <div class="ctrl">
+          <button class="nav prev" id="ping-prev">← 上一步</button>
+          <button class="nav next" id="ping-next">下一步 →</button>
+        </div>
+        <button class="auto" id="ping-auto">▶ 自动播放</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景4：你怎么看和操控 ============ -->
+  <section class="scene" id="scene-remote">
+    <div class="stage">
+      <svg viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#94a3b8"/>
+          </marker>
+        </defs>
+        <!-- Windows -->
+        <g class="node" data-node="win">
+          <rect class="box card-win" x="35" y="130" width="200" height="180" rx="15"/>
+          <text class="ico" x="135" y="185" text-anchor="middle">💻</text>
+          <text class="lbl" x="135" y="225" text-anchor="middle">Windows 笔记本</text>
+          <text class="sub" x="135" y="250" text-anchor="middle">你的眼睛和手</text>
+        </g>
+        <!-- Host -->
+        <g class="node" data-node="host">
+          <rect class="box card-host" x="340" y="60" width="210" height="320" rx="15"/>
+          <text class="ico" x="445" y="110" text-anchor="middle">🖥️</text>
+          <text class="lbl" x="445" y="150" text-anchor="middle">Linux 宿主机</text>
+          <text class="sub" x="445" y="176" text-anchor="middle">5901/5902 端口（画面）</text>
+          <text class="sub" x="445" y="200" text-anchor="middle">55555 端口（装应用）</text>
+          <text class="sub" x="445" y="224" text-anchor="middle">700x 端口（日志）</text>
+          <rect class="box card-host" x="365" y="255" width="160" height="90" rx="10"/>
+          <text class="badge" x="445" y="295" text-anchor="middle" fill="#7c3aed">QEMU</text>
+          <text class="sub" x="445" y="320" text-anchor="middle">跑着两台虚拟机</text>
+        </g>
+        <!-- VMs -->
+        <g class="node" data-node="vm">
+          <rect class="box card-vm" x="660" y="90" width="200" height="110" rx="13"/>
+          <text class="lbl" x="760" y="135" text-anchor="middle">OH 虚拟机 A</text>
+          <text class="sub" x="760" y="160" text-anchor="middle">VNC 5901</text>
+          <rect class="box card-vm" x="660" y="255" width="200" height="110" rx="13"/>
+          <text class="lbl" x="760" y="300" text-anchor="middle">OH 虚拟机 B</text>
+          <text class="sub" x="760" y="325" text-anchor="middle">VNC 5902</text>
+        </g>
+        <!-- SSH 管道 -->
+        <path class="wire" data-node="ssh" data-from="0" d="M235,200 C280,200 295,200 340,200" stroke="#0ea5e9" stroke-width="6" marker-end="url(#ar4)"/>
+        <text class="badge" data-node="ssh" data-from="0" x="287" y="185" text-anchor="middle" fill="#0284c7">SSH 加密管道</text>
+        <!-- VNC -->
+        <path class="wire" data-node="vnc" data-from="1" d="M550,180 C610,160 620,145 660,145" stroke="#8b5cf6" stroke-width="4" marker-end="url(#ar4)"/>
+        <path class="wire" data-node="vnc" data-from="1" d="M550,235 C610,270 620,310 660,310" stroke="#8b5cf6" stroke-width="4" marker-end="url(#ar4)"/>
+        <text class="badge" data-node="vnc" data-from="1" x="610" y="205" text-anchor="middle" fill="#7c3aed">VNC 看画面</text>
+        <!-- HDC -->
+        <path class="wire" data-node="hdc" data-from="3" d="M550,290 C610,220 620,180 660,180" stroke="#10b981" stroke-width="4" stroke-dasharray="6 5" marker-end="url(#ar4)"/>
+        <text class="badge" data-node="hdc" data-from="3" x="615" y="245" text-anchor="middle" fill="#059669">HDC 装应用</text>
+        <!-- Royal TS -->
+        <text class="badge" data-node="royal" data-from="2" x="135" y="95" text-anchor="middle" fill="#0284c7">🖼️ Royal TS：看两台桌面</text>
+        <text class="badge" data-node="ports" data-from="4" x="450" y="415" text-anchor="middle" fill="#b45309">三端口别混：590x 看画面 · 55555 装应用 · 700x 看日志</text>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="card">
+        <div class="stepno" id="remote-no"></div>
+        <div class="steptitle" id="remote-title"></div>
+        <div class="steptext" id="remote-text"></div>
+        <div class="tip" id="remote-tip"></div>
+        <div class="dots" id="remote-dots"></div>
+        <div class="ctrl">
+          <button class="nav prev" id="remote-prev">← 上一步</button>
+          <button class="nav next" id="remote-next">下一步 →</button>
+        </div>
+        <button class="auto" id="remote-auto">▶ 自动播放</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景5：击鼓传花数据流 ============ -->
+  <section class="scene" id="scene-flower">
+    <div class="stage">
+      <svg viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#94a3b8"/>
+          </marker>
+        </defs>
+        <!-- 服务端 -->
+        <g class="node" data-node="server">
+          <rect class="box card-host" x="340" y="45" width="220" height="180" rx="15"/>
+          <text class="ico" x="450" y="95" text-anchor="middle">📖</text>
+          <text class="lbl" x="450" y="135" text-anchor="middle">传花服务（裁判）</text>
+          <text class="sub" x="450" y="160" text-anchor="middle">一本账本记着：</text>
+          <text class="sub" x="450" y="182" text-anchor="middle">名单 / 持花人 / 轮次 / 局号</text>
+        </g>
+        <!-- 客户端 A / B -->
+        <g class="node" data-node="ca">
+          <rect class="box card-vm" x="40" y="120" width="200" height="140" rx="14"/>
+          <text class="ico" x="140" y="170" text-anchor="middle">📱</text>
+          <text class="lbl" x="140" y="210" text-anchor="middle">设备 A 客户端</text>
+          <text class="badge" data-node="flowerA" data-from="2" x="140" y="238" text-anchor="middle" fill="#db2777">🌸 我持花，可点击</text>
+        </g>
+        <g class="node" data-node="cb">
+          <rect class="box card-vm" x="660" y="120" width="200" height="140" rx="14"/>
+          <text class="ico" x="760" y="170" text-anchor="middle">📱</text>
+          <text class="lbl" x="760" y="210" text-anchor="middle">设备 B 客户端</text>
+          <text class="badge" data-node="waitB" data-from="2" x="760" y="238" text-anchor="middle" fill="#64748b">⏳ 等待接收</text>
+        </g>
+        <!-- GET /state 双向 -->
+        <path class="wire" data-node="get" data-from="1" d="M240,160 C290,150 300,120 340,120" stroke="#0ea5e9" stroke-width="3.5" marker-end="url(#ar5)"/>
+        <path class="wire" data-node="get" data-from="1" d="M340,160 C300,170 290,190 240,190" stroke="#0ea5e9" stroke-width="3.5" stroke-dasharray="6 5" marker-end="url(#ar5)"/>
+        <text class="badge" data-node="get" data-from="1" x="292" y="105" text-anchor="middle" fill="#0284c7">GET /state</text>
+        <!-- POST /pass -->
+        <path class="flowpath" data-node="post" id="flowerPost" style="opacity:0"
+              d="M240,235 C300,260 300,210 340,205"/>
+        <circle class="packet" r="7" fill="#ef4444" data-step="3" style="display:none">
+          <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#flowerPost"/></animateMotion>
+        </circle>
+        <text class="badge" data-node="post" data-from="3" x="292" y="278" text-anchor="middle" fill="#dc2626">POST /pass</text>
+        <!-- 更新后 B 持花 -->
+        <text class="badge" data-node="next" data-from="4" x="760" y="300" text-anchor="middle" fill="#db2777">🌸 轮到 B，A 变等待</text>
+        <text class="badge" data-node="note" data-from="5" x="450" y="330" text-anchor="middle" fill="#b45309">⚠️ 不走软总线，就是普通 HTTP，靠 IP 认人</text>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="card">
+        <div class="stepno" id="flower-no"></div>
+        <div class="steptitle" id="flower-title"></div>
+        <div class="steptext" id="flower-text"></div>
+        <div class="tip" id="flower-tip"></div>
+        <div class="dots" id="flower-dots"></div>
+        <div class="ctrl">
+          <button class="nav prev" id="flower-prev">← 上一步</button>
+          <button class="nav next" id="flower-next">下一步 →</button>
+        </div>
+        <button class="auto" id="flower-auto">▶ 自动播放</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const scenes = {
+  env:{
+    name:"🗺️ 1 · 认识三层环境",
+    steps:[
+      {title:"① 先看 Windows 笔记本",text:"这是你手上这台电脑。它其实不算真正的“实验机”，只干两件事：用命令远程操控、用远程桌面看画面。就像你坐在控制室里按按钮。",tip:"记住：笔记本本身不编译、不跑虚拟机，它只是遥控器和显示器。",focus:["win"]},
+      {title:"② 真正的机房：Linux 宿主机",text:"这是一台远程的 Linux 电脑，才是全天真正干活的主力。编译系统、搭建网络、运行两台虚拟机、装应用，全都发生在它里面。你要 SSH 登录进去，进到 ~/eduoh 目录工作。",tip:"SSH = 一条加密的“远程控制线”，让你在自己的笔记本上操作远处那台机器。",focus:["host"]},
+      {title:"③ 机房里“变”出的两台电脑",text:"OpenHarmony 虚拟机不是两台真机器，而是宿主机用 QEMU 软件“变”出来的两台虚拟电脑。它们各自跑着 OH 系统，传花 App 就装在它们里面。每层有独立的 IP：.11 和 .12。",tip:"QEMU = 能在电脑里“模拟出另一台电脑”的软件，虚拟机就是它造出来的。",focus:["vm"]},
+      {title:"④ 三层的关系，连起来看",text:"关系就一句话：你的笔记本 ——（SSH 远程）—— 宿主机 ——（虚拟出来）—— 两台 OH 虚拟机。你隔着一层在操控它们，所以才容易绕晕。后面几幕专门讲中间那层网络怎么搭。",tip:"先分清“谁在哪一层”，后面看数据流就不乱了。",focus:["win","host","vm"]}
+    ]
+  },
+  net:{
+    name:"🔌 2 · 网桥是怎么搭起来的",
+    steps:[
+      {title:"① 一开始：两个密封的小房间",text:"想象两个完全隔开的小房间（Network Namespace），每个房间里只有自己的“回环口 lo”。它们互相看不见、也联系不上，就像两间隔音房。",tip:"Namespace = 隔离出来的独立小环境，网络上是互不相干的。",focus:["roomA","roomB"]},
+      {title:"② 先用一根网线直连",text:"拖一根网线（veth）一头插 A、一头插 B，两边就能说话了。veth 是一对“连体网线”：从这头进，必从那头出。但缺点很明显——只能连两台，加第三台就没辙了。",tip:"veth = 一对虚拟网线，永远成对出现。",focus:["veth"]},
+      {title:"③ 换成“插线板”：网桥登场",text:"网桥就像家里用的多孔插线板（专业叫交换机）。谁想联网，就把自己的网线插到它上面，它负责把数据准确转到目标设备。这样想插几台插几台，解决了直连的局限。",tip:"这是全场最重要的比喻：网桥 = 插线板/交换机，专门把多台设备连到一起。",focus:["bridge","link"]},
+      {title:"④ 换成真虚拟机，网线口叫 TAP",text:"真正实验时，把“小房间”换成两台 OH 虚拟机，插在网桥上的网线口叫 TAP。虚拟机觉得自己有一张真网卡（eth0），其实这张网卡的“另一头”就插在网桥上——它并不知道自己活在电脑里。",tip:"TAP = 虚拟机插到网桥上的那根“网线口”。",focus:["vm","tap"]},
+      {title:"⑤ 发门牌号的保安：dnsmasq",text:"光插上还不够，得有地址才能送快递。dnsmasq 像门口的保安，谁插上来就给它发一个固定门牌号：A 是 10.77.0.11，B 是 10.77.0.12。这样大家才知道数据该往哪儿送。",tip:" dhcp = 自动发 IP 地址的服务；这里把 IP 和设备的 MAC 地址绑死，保证每次都是同一个号。",focus:["dhcp"]},
+      {title:"⑥ 搭好了！",text:"现在两台虚拟机各有门牌号、又都插在同一个网桥上，就像插在同一个插线板上的两台电脑——可以互相通信了。下一幕看一个数据包具体怎么“走过去”。",tip:"一句话总结：网桥把设备连起来，dnsmasq 给设备发地址。",focus:["vm","bridge","dhcp"]}
+    ]
+  },
+  ping:{
+    name:"📦 3 · 一个数据包的旅行",
+    steps:[
+      {title:"① 出发前：先查通讯录",text:"A 想给 B 发消息，得先知道 B 的具体地址。它翻自己的“通讯录”（ARP 表），查出 B 的 IP 对应的物理地址（MAC）。就像寄快递前先查收件人的详细地址。",tip:"ARP = 用 IP 查 MAC 的“通讯录”；MAC 是设备网卡的出厂编号。",focus:["a","arp"]},
+      {title:"② 数据包从 A 出发，钻进网线",text:"数据打包好，从 A 的 eth0 网卡送出，钻进 TAP-A 这根“网线”，朝着网桥前进（红色小球就是它在移动）。",tip:"eth0 = 虚拟机里的网卡；TAP 是它连到外界的那根线。",focus:["a","tap","flowout"]},
+      {title:"③ 网桥查登记表，决定往哪送",text:"数据包到了网桥。网桥翻自己的“登记表”（FDB），看这个收件人 MAC 在哪根线上，于是决定：从 TAP-B 那个口送出去。网桥只认 MAC，不关心 IP。",tip:"网桥干的活就叫“二层转发”——照着 MAC 地址表，把数据从正确的口丢出去。",focus:["bridge","fdb","flowout"]},
+      {title:"④ 到达 B！",text:"数据从 TAP-B 出来，被 B 的网卡收到——B 收到啦！这时候 B 屏幕上就看到了 A 发来的 ping 回显。一个数据包从 A 到 B 的单向旅程走完了。",tip:"看动画里小红球从 A 一路滚到 B，这就是数据真实走的路。",focus:["b","flowout"]},
+      {title:"⑤ 别忘了回程：双向都通才算通",text:"B 还要回一个包给 A（绿色小球），一去一回都成功，才叫真正“网络互通”。所以实验里要求你在两台设备上互相 ping 对方——只测一边不算数。",tip:"只看到 DHCP 分了 IP 不代表能通信；双向 ping 通才是硬证据。",focus:["flowback","a","b"]}
+    ]
+  },
+  remote:{
+    name:"🖥️ 4 · 你怎么看和操控",
+    steps:[
+      {title:"① 先开一条 SSH 加密管道",text:"你在笔记本上敲 ssh 命令，等于开了一条加密管道，把远程宿主机的命令行“搬”到自己面前。之后你敲的每一条命令，其实都在远处那台 Linux 上执行。",tip:"这条管道要一直开着，后面的画面转发都依赖它。",focus:["win","host","ssh"]},
+      {title:"② 把虚拟机的画面“搬”到本地",text:"两台虚拟机的画面在宿主机的 5901、5902 端口上。SSH 管道把这俩端口转发到你笔记本本地，于是你本机的 127.0.0.1:5901 就“等于”了远方的虚拟机画面。",tip:"端口转发 = 把远端的门牌，映射成你本地的门牌。",focus:["ssh","vnc","vm"]},
+      {title:"③ 用 Royal TS 看两块屏幕",text:"Royal TS 是个远程桌面工具，连上 5901/5902 就能同时看到两台虚拟机的桌面。就像隔着玻璃看机房里的两块屏幕，你可以在里面点按钮、解锁、开计算器。",tip:"它内置 VNC 功能，不用额外装插件。",focus:["royal","vm"]},
+      {title:"④ 装应用走的是另一条道：HDC",text:"看画面用 VNC，装应用则用 HDC 工具，它走的是 IP:55555 这个“后门”，能把 HAP 安装包直接塞进虚拟机并启动 App。所以它跟画面那套完全不是一回事。",tip:"HDC = 华为设备连接工具，专门给 OH 设备装应用、传文件、看日志。",focus:["hdc","host","vm"]},
+      {title:"⑤ 三个端口千万别搞混",text:"最后记牢三个互不相关的端口：590x 是看画面的 VNC，55555 是装应用的 HDC，700x 是看启动日志的串口。它们各管各的，串台了就会连不上。",tip:"这就是课件里最容易踩的坑之一：把 VNC 端口当 HDC 端口用。",focus:["ports","host"]}
+    ]
+  },
+  flower:{
+    name:"🌸 5 · 击鼓传花的数据流",
+    steps:[
+      {title:"① 先认识“裁判”：传花服务",text:"宿主机上跑着一个 Python 服务，它像裁判，手里拿一本账本，记着四样东西：有哪些设备、现在花在谁手上、传到第几轮、这是哪一局。所有设备都听它的。",tip:"状态只存在这个服务里——所以服务一重启，就是新的一局。",focus:["server"]},
+      {title:"② 设备不停问：花在谁手上？",text:"每台客户端定时（约每秒）问裁判一句：“现在花在谁手上？”（GET /state）。裁判回一张小纸条，上面写着持花人、轮次、局号。设备拿到纸条才知道自己该干嘛。",tip:"这叫“轮询”——隔一小会儿就去问一次，刷新状态。",focus:["get","ca","cb","server"]},
+      {title:"③ 按纸条决定显示什么",text:"设备看纸条：如果“持花人”是我，就显示🌸并允许点击；否则显示“等待接收”，按钮变灰。所以两台设备装的是同一个 App，界面却不一样——因为各自收到的“我”不同。",tip:"“我”= 请求来源的 IP。裁判靠 IP 认出你是谁。",focus:["flowerA","waitB"]},
+      {title:"④ 你一点，就通知裁判",text:"你点“传花”，设备就发一个 POST /pass 给裁判，附带“局号”和“轮次”。带上这两个数是防止你手滑连点两次——裁判发现轮次过期就会拒绝旧请求。",tip:"请求里带 session + round，就是课件反复强调的“防重复点击”。",focus:["post","ca"]},
+      {title:"⑤ 裁判改账本，轮到下一台",text:"裁判核对：确实是你、轮次也对，于是把花记到下一台名下，轮次加 1。等设备下次再来问，就看到新结果——轮到 B 持花，A 变回等待。花朵就这样一台台传下去。",tip:"传到名单最后一台会自动回到第一台，形成循环。",focus:["server","cb","next"]},
+      {title:"⑥ 注意：它跟软总线不是一回事",text:"重点来了：击鼓传花走的是普通 HTTP 请求，靠 IP 认设备；而之前那个“分布式计算器”走的是系统原生的分布式软总线、要配对信任。两条完全不同的技术路线，别混为一谈。",tip:"这也是课件第 46 页和第 68 页的对比点。",focus:["note","server","ca","cb"]}
+    ]
+  }
+};
+
+let current="env", idx=0, timers={};
+const tabs=document.getElementById("tabs");
+Object.keys(scenes).forEach(k=>{
+  const b=document.createElement("button");
+  b.className="tab";b.textContent=scenes[k].name;b.dataset.k=k;
+  b.onclick=()=>switchScene(k);tabs.appendChild(b);
+});
+
+function switchScene(k){
+  current=k;idx=0;stopAuto();
+  document.querySelectorAll(".scene").forEach(s=>s.classList.remove("on"));
+  document.getElementById("scene-"+k).classList.add("on");
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.k===k));
+  render();
+}
+function render(){
+  const s=scenes[current], step=s.steps[idx], sec=document.getElementById("scene-"+current);
+  const f=step.focus||[];
+  // 统一处理：可见性 + 高亮，避免淡入与变暗互相覆盖
+  const all=new Set();
+  sec.querySelectorAll("[data-node]").forEach(n=>all.add(n));
+  sec.querySelectorAll("[data-from]").forEach(n=>all.add(n));
+  all.forEach(n=>{
+    const from = n.hasAttribute("data-from") ? +n.dataset.from : 0;
+    const visible = idx>=from;
+    const node = n.dataset.node || "";
+    const isFlow = ["flowout","flowback","post"].includes(node);
+    const focused = f.includes(node);
+    let op;
+    if(isFlow) op = (visible && focused) ? 1 : 0;
+    else if(!visible) op = 0;
+    else if(node && f.length>0 && !focused) op = 0.28;
+    else op = 1;
+    n.style.opacity = op;
+    if(node) n.classList.toggle("active", visible && focused);
+  });
+  // 粒子
+  sec.querySelectorAll(".packet").forEach(p=>{
+    p.style.display = (+p.dataset.step===idx) ? "" : "none";
+  });
+  // 文字
+  document.getElementById(current+"-no").textContent=`第 ${idx+1} / ${s.steps.length} 步`;
+  document.getElementById(current+"-title").textContent=step.title;
+  document.getElementById(current+"-text").textContent=step.text;
+  document.getElementById(current+"-tip").textContent="💡 "+step.tip;
+  // 圆点
+  const dots=document.getElementById(current+"-dots");
+  dots.innerHTML="";
+  s.steps.forEach((_,i)=>{
+    const d=document.createElement("div");d.className="dot"+(i===idx?" on":"");dots.appendChild(d);
+  });
+  // 按钮
+  document.getElementById(current+"-prev").disabled=idx===0;
+  const nb=document.getElementById(current+"-next");
+  nb.textContent=idx===s.steps.length-1?"↻ 重播":"下一步 →";
+}
+Object.keys(scenes).forEach(k=>{
+  document.getElementById(k+"-prev").onclick=()=>{if(idx>0){idx--;render();}};
+  document.getElementById(k+"-next").onclick=()=>{
+    if(idx<scenes[k].steps.length-1) idx++; else idx=0; render();
+  };
+  document.getElementById(k+"-auto").onclick=()=>toggleAuto(k);
+});
+function stopAuto(){Object.keys(timers).forEach(k=>{clearInterval(timers[k]);delete timers[k];});
+  Object.keys(scenes).forEach(k=>document.getElementById(k+"-auto").textContent="▶ 自动播放");}
+function toggleAuto(k){
+  if(timers[k]){stopAuto();return;}
+  stopAuto();
+  document.getElementById(k+"-auto").textContent="⏸ 暂停";
+  timers[k]=setInterval(()=>{
+    if(current!==k){stopAuto();return;}
+    idx = idx<scenes[k].steps.length-1 ? idx+1 : 0; render();
+  },2600);
+}
+switchScene("env");
+</script>
+</body>
+</html>

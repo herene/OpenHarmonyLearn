@@ -1,0 +1,68 @@
+{
+  "text": {
+    "status": 200,
+    "elapsed_s": 2.22,
+    "response": {
+      "id": "1505fab7-ede1-4f3a-8271-a332ed38b2cf",
+      "object": "chat.completion",
+      "created": 1797665950,
+      "model": "deepseek-flash",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "DEEPSEEK_FLASH_READY"
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 22,
+        "completion_tokens": 9,
+        "total_tokens": 31,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 22
+      },
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+    }
+  },
+  "vision": {
+    "status": 200,
+    "elapsed_s": 1.044,
+    "image_path": "F:\\work\\OpenHarmony\\20261219\\OpenHarmony_ClawMate\\reports\\final-task1-c.jpeg",
+    "image_bytes": 31963,
+    "response": {
+      "id": "c34e551b-9acb-4ed6-a002-3f75bb019a43",
+      "object": "chat.completion",
+      "created": 1797665952,
+      "model": "deepseek-flash",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "没有 SIM 卡 11% 15:17\n标题\n今天 15:17 未分类\n最终验收：手机 Agent 实验完成\n清单\n样式\n相册"
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 674,
+        "completion_tokens": 38,
+        "total_tokens": 712,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 674
+      },
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+    }
+  }
+}

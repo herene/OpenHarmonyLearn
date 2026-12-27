@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>板端系统监测</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #171e26;
+    --panel-2: #1d2733;
+    --border: #2a3644;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --accent: #4da3ff;
+    --ok: #3fb950;
+    --warn: #d29922;
+    --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  header {
+    padding: 18px 24px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+  header h1 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+  header p { margin: 0; color: var(--muted); font-size: 12px; }
+  main { padding: 18px 24px 32px; max-width: 1280px; margin: 0 auto; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .card .label { color: var(--muted); font-size: 12px; }
+  .card .value { font-size: 26px; font-weight: 600; letter-spacing: .5px; margin-top: 2px; }
+  .card .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .bar { height: 6px; border-radius: 3px; background: #26303c; margin-top: 8px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .panel h2 {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel .body { padding: 12px 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 5px 4px; text-align: left; font-size: 13px; border-bottom: 1px solid #222c37; }
+  th { color: var(--muted); font-weight: normal; width: 46%; }
+  tr:last-child th, tr:last-child td { border-bottom: none; }
+  td.mono { font-family: Consolas, "Courier New", monospace; }
+  .chart {
+    width: 100%;
+    height: 170px;
+    display: block;
+    background: var(--panel-2);
+    border-radius: 6px;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .empty { color: var(--muted); padding: 14px 0; }
+  footer { padding: 14px 24px 28px; color: var(--muted); font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>板端系统监测</h1>
+  <p>数据来自板上 /proc 与 /sys，由 main.py 采样并内联生成</p>
+</header>
+<main>
+  <section class="cards">
+    <div class="card">
+      <div class="label">CPU 占用</div>
+      <div class="value">0.4%</div>
+      <div class="sub">8 个逻辑核</div>
+      <div class="bar"><i style="width:0.4%"></i></div>
+    </div>
+    <div class="card">
+      <div class="label">内存占用</div>
+      <div class="value">14.0%</div>
+      <div class="sub">1.1 GB / 7.7 GB</div>
+      <div class="bar"><i style="width:14.0%"></i></div>
+    </div>
+    <div class="card">
+      <div class="label">最高温度</div>
+      <div class="value">37.9 °C</div>
+      <div class="sub">soc-thermal</div>
+    </div>
+    <div class="card">
+      <div class="label">磁盘已用</div>
+      <div class="value">1.9%</div>
+      <div class="sub">2.0 GB / 104.2 GB（/data）</div>
+      <div class="bar"><i style="width:1.9%"></i></div>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <div class="label">系统运行时间</div>
+      <div class="value" style="font-size:20px">0:37:48</div>
+      <div class="sub">自上次启动</div>
+    </div>
+    <div class="card">
+      <div class="label">平均负载 1 / 5 / 15 分钟</div>
+      <div class="value" style="font-size:20px">0.42 / 0.66 / 0.59</div>
+      <div class="sub">/proc/loadavg</div>
+    </div>
+    <div class="card">
+      <div class="label">交换分区</div>
+      <div class="value" style="font-size:20px">0.0%</div>
+      <div class="bar"><i style="width:0.0%"></i></div>
+      <div class="sub">0 KB / 1024.0 MB</div>
+    </div>
+    <div class="card">
+      <div class="label">采样间隔</div>
+      <div class="value" style="font-size:20px">2.50 秒</div>
+      <div class="sub">样本数：6</div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>CPU 与内存趋势</h2>
+      <div class="body">
+        <svg class="chart" id="lineChart" viewBox="0 0 600 170" preserveAspectRatio="none" aria-label="CPU 与内存趋势"></svg>
+        <div class="legend">
+          <span><i style="background:#4da3ff"></i>CPU %</span>
+          <span><i style="background:#3fb950"></i>内存 %</span>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>温度趋势</h2>
+      <div class="body">
+        <svg class="chart" id="tempChart" viewBox="0 0 600 170" preserveAspectRatio="none" aria-label="温度趋势"></svg>
+        <div class="legend">
+          <span><i style="background:#d29922"></i>最高温度 °C</span>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>设备信息</h2>
+      <div class="body">
+        <table>
+<tr><th>主机名</th><td>localhost</td></tr>
+<tr><th>系统</th><td>Linux-6.6.101-aarch64-with-libc</td></tr>
+<tr><th>内核</th><td>6.6.101</td></tr>
+<tr><th>架构</th><td>aarch64</td></tr>
+<tr><th>处理器</th><td>-</td></tr>
+<tr><th>逻辑核数</th><td>8</td></tr>
+<tr><th>采样时间</th><td>2026-12-15 16:04:37</td></tr>
+<tr><th>采样间隔</th><td>2.50 秒（6 个样本）</td></tr>
+<tr><th>系统运行时间</th><td>0:37:48</td></tr>
+<tr><th>平均负载 1/5/15 分钟</th><td>0.42 / 0.66 / 0.59</td></tr>
+<tr><th>网络接口</th><td>wlan0</td></tr>
+<tr><th>接收 / 发送</th><td>909.4 KB / 57.4 KB</td></tr>
+<tr><th>数据目录</th><td>/data</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>温度传感器</h2>
+      <div class="body">
+        <table>
+          <thead><tr><th style="width:46%">类型</th><th style="width:27%">分区</th><th>温度</th></tr></thead>
+          <tbody>
+<tr><td>soc-thermal</td><td>thermal_zone0</td><td class="mono">37.9 °C</td></tr>
+<tr><td>bigcore0-thermal</td><td>thermal_zone1</td><td class="mono">37.9 °C</td></tr>
+<tr><td>bigcore1-thermal</td><td>thermal_zone2</td><td class="mono">37.9 °C</td></tr>
+<tr><td>littlecore-thermal</td><td>thermal_zone3</td><td class="mono">37.9 °C</td></tr>
+<tr><td>center-thermal</td><td>thermal_zone4</td><td class="mono">37.9 °C</td></tr>
+<tr><td>gpu-thermal</td><td>thermal_zone5</td><td class="mono">37.9 °C</td></tr>
+<tr><td>npu-thermal</td><td>thermal_zone6</td><td class="mono">37.9 °C</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>内存占用 Top 8 进程</h2>
+      <div class="body">
+        <table>
+          <thead><tr><th style="width:18%">PID</th><th style="width:44%">进程名</th><th>RSS</th></tr></thead>
+          <tbody>
+<tr><td class="mono">364</td><td>appspawn</td><td class="mono">308.7 MB</td></tr>
+<tr><td class="mono">1753</td><td>m.ohos.systemui</td><td class="mono">295.9 MB</td></tr>
+<tr><td class="mono">1866</td><td>m.ohos.launcher</td><td class="mono">295.0 MB</td></tr>
+<tr><td class="mono">1878</td><td>edialibrarydata</td><td class="mono">153.5 MB</td></tr>
+<tr><td class="mono">781</td><td>foundation</td><td class="mono">152.1 MB</td></tr>
+<tr><td class="mono">783</td><td>render_service</td><td class="mono">145.9 MB</td></tr>
+<tr><td class="mono">2106</td><td>nwebspawn</td><td class="mono">127.8 MB</td></tr>
+<tr><td class="mono">823</td><td>media_service</td><td class="mono">99.6 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>逻辑核累计计数（jiffies）</h2>
+      <div class="body">
+        <table>
+          <thead><tr><th style="width:26%">CPU</th><th style="width:37%">idle</th><th>total</th></tr></thead>
+          <tbody>
+<tr><td>cpu0</td><td class="mono">217.8 MB</td><td class="mono">219.8 MB</td></tr>
+<tr><td>cpu1</td><td class="mono">218.4 MB</td><td class="mono">220.3 MB</td></tr>
+<tr><td>cpu2</td><td class="mono">218.6 MB</td><td class="mono">220.3 MB</td></tr>
+<tr><td>cpu3</td><td class="mono">218.5 MB</td><td class="mono">220.3 MB</td></tr>
+<tr><td>cpu4</td><td class="mono">218.5 MB</td><td class="mono">220.6 MB</td></tr>
+<tr><td>cpu5</td><td class="mono">218.5 MB</td><td class="mono">220.6 MB</td></tr>
+<tr><td>cpu6</td><td class="mono">221.6 MB</td><td class="mono">221.6 MB</td></tr>
+<tr><td>cpu7</td><td class="mono">221.6 MB</td><td class="mono">221.6 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>采样数据已完整内联在本页中，页面离线可用</footer>
+
+<script>
+(function () {
+  "use strict";
+  var samples = [{"epoch":1797321874.880168,"t":0,"cpu":{"cpu":{"idle":1793668,"total":1805398},"cpu0":{"idle":222831,"total":224801},"cpu1":{"idle":223433,"total":225295},"cpu2":{"idle":223590,"total":225307},"cpu3":{"idle":223524,"total":225333},"cpu4":{"idle":223526,"total":225696},"cpu5":{"idle":223476,"total":225674},"cpu6":{"idle":226641,"total":226641},"cpu7":{"idle":226641,"total":226641}},"meminfo":{"MemTotal":8023468,"MemFree":5728396,"MemAvailable":6902988,"Buffers":123496,"Cached":836156,"SwapCached":0,"Active":235428,"Inactive":1242548,"Active(anon)":576,"Inactive(anon)":599964,"Active(file)":234852,"Inactive(file)":642584,"Active(purg)":0,"Inactive(purg)":0,"Pined(purg)":0,"Unevictable":40856,"Mlocked":0,"SwapTotal":1048572,"SwapFree":1048572,"Dirty":24,"Writeback":0,"AnonPages":559420,"Mapped":554732,"Shmem":81988,"KReclaimable":376856,"Slab":485904,"SReclaimable":376856,"SUnreclaim":109048,"KernelStack":19648,"PageTables":21688,"SecPageTables":0,"NFS_Unstable":0,"Bounce":0,"WritebackTmp":0,"CommitLimit":5060304,"Committed_AS":8446648,"VmallocTotal":257687552,"VmallocUsed":54456,"VmallocChunk":0,"Percpu":1600,"CmaTotal":8192,"CmaFree":0},"thermal":[{"name":"thermal_zone0","type":"soc-thermal","temp":37.923},{"name":"thermal_zone1","type":"bigcore0-thermal","temp":38.846},{"name":"thermal_zone2","type":"bigcore1-thermal","temp":38.846},{"name":"thermal_zone3","type":"littlecore-thermal","temp":38.846},{"name":"thermal_zone4","type":"center-thermal","temp":38.846},{"name":"thermal_zone5","type":"gpu-thermal","temp":37.923},{"name":"thermal_zone6","type":"npu-thermal","temp":37.923}],"disk":{"path":"/data","total":111856812032,"used":2097147904,"free":109759664128,"percent":1.8748504144745766},"net":{"interface":"wlan0","rx_bytes":930307,"tx_bytes":58735,"rx_packets":11226,"tx_packets":405},"uptime":2266.45,"loadavg":[0.45,0.67,0.6]},{"epoch":1797321875.380342,"t":500,"cpu":{"cpu":{"idle":1794066,"total":1805798},"cpu0":{"idle":222880,"total":224850},"cpu1":{"idle":223483,"total":225345},"cpu2":{"idle":223640,"total":225357},"cpu3":{"idle":223574,"total":225383},"cpu4":{"idle":223575,"total":225745},"cpu5":{"idle":223526,"total":225724},"cpu6":{"idle":226691,"total":226691},"cpu7":{"idle":226691,"total":226691}},"meminfo":{"MemTotal":8023468,"MemFree":5728564,"MemAvailable":6903536,"Buffers":123496,"Cached":836320,"SwapCached":0,"Active":235480,"Inactive":1243020,"Active(anon)":580,"Inactive(anon)":600108,"Active(file)":234900,"Inactive(file)":642912,"Active(purg)":0,"Inactive(purg)":0,"Pined(purg)":0,"Unevictable":40856,"Mlocked":0,"SwapTotal":1048572,"SwapFree":1048572,"Dirty":148,"Writeback":0,"AnonPages":559616,"Mapped":555128,"Shmem":81988,"KReclaimable":376860,"Slab":485908,"SReclaimable":376860,"SUnreclaim":109048,"KernelStack":19664,"PageTables":21680,"SecPageTables":0,"NFS_Unstable":0,"Bounce":0,"WritebackTmp":0,"CommitLimit":5060304,"Committed_AS":8446648,"VmallocTotal":257687552,"VmallocUsed":54456,"VmallocChunk":0,"Percpu":1600,"CmaTotal":8192,"CmaFree":0},"thermal":[{"name":"thermal_zone0","type":"soc-thermal","temp":37.923},{"name":"thermal_zone1","type":"bigcore0-thermal","temp":37.923},{"name":"thermal_zone2","type":"bigcore1-thermal","temp":37.923},{"name":"thermal_zone3","type":"littlecore-thermal","temp":37.923},{"name":"thermal_zone4","type":"center-thermal","temp":37.923},{"name":"thermal_zone5","type":"gpu-thermal","temp":37.923},{"name":"thermal_zone6","type":"npu-thermal","temp":37.923}],"disk":{"path":"/data","total":111856812032,"used":2097147904,"free":109759664128,"percent":1.8748504144745766},"net":{"interface":"wlan0","rx_bytes":930385,"tx_bytes":58735,"rx_packets":11227,"tx_packets":405},"uptime":2266.95,"loadavg":[0.42,0.66,0.59]},{"epoch":1797321875.8803053,"t":1000,"cpu":{"cpu":{"idle":1794463,"total":1806196},"cpu0":{"idle":222930,"total":224900},"cpu1":{"idle":223532,"total":225394},"cpu2":{"idle":223689,"total":225406},"cpu3":{"idle":223623,"total":225432},"cpu4":{"idle":223625,"total":225795},"cpu5":{"idle":223576,"total":225774},"cpu6":{"idle":226741,"total":226741},"cpu7":{"idle":226741,"total":226741}},"meminfo":{"MemTotal":8023468,"MemFree":5728564,"MemAvailable":6903536,"Buffers":123496,"Cached":836320,"SwapCached":0,"Active":235480,"Inactive":1243020,"Active(anon)":580,"Inactive(anon)":600108,"Active(file)":234900,"Inactive(file)":642912,"Active(purg)":0,"Inactive(purg)":0,"Pined(purg)":0,"Unevictable":40856,"Mlocked":0,"SwapTotal":1048572,"SwapFree":1048572,"Dirty":148,"Writeback":0,"AnonPages":559616,"Mapped":555128,"Shmem":81988,"KReclaimable":376860,"Slab":485908,"SReclaimable":376860,"SUnreclaim":109048,"KernelStack":19664,"PageTables":21680,"SecPageTables":0,"NFS_Unstable":0,"Bounce":0,"WritebackTmp":0,"CommitLimit":5060304,"Committed_AS":8446648,"VmallocTotal":257687552,"VmallocUsed":54456,"VmallocChunk":0,"Percpu":1600,"CmaTotal":8192,"CmaFree":0},"thermal":[{"name":"thermal_zone0","type":"soc-thermal","temp":37.923},{"name":"thermal_zone1","type":"bigcore0-thermal","temp":37.923},{"name":"thermal_zone2","type":"bigcore1-thermal","temp":37.923},{"name":"thermal_zone3","type":"littlecore-thermal","temp":37.923},{"name":"thermal_zone4","type":"center-thermal","temp":37.923},{"name":"thermal_zone5","type":"gpu-thermal","temp":37.923},{"name":"thermal_zone6","type":"npu-thermal","temp":37.923}],"disk":{"path":"/data","total":111856812032,"used":2097147904,"free":109759664128,"percent":1.8748504144745766},"net":{"interface":"wlan0","rx_bytes":930927,"tx_bytes":58735,"rx_packets":11232,"tx_packets":405},"uptime":2267.45,"loadavg":[0.42,0.66,0.59]},{"epoch":1797321876.3803134,"t":1500,"cpu":{"cpu":{"idle":1794860,"total":1806594},"cpu0":{"idle":222979,"total":224949},"cpu1":{"idle":223582,"total":225444},"cpu2":{"idle":223738,"total":225456},"cpu3":{"idle":223673,"total":225482},"cpu4":{"idle":223675,"total":225845},"cpu5":{"idle":223625,"total":225823},"cpu6":{"idle":226791,"total":226791},"cpu7":{"idle":226791,"total":226791}},"meminfo":{"MemTotal":8023468,"MemFree":5728564,"MemAvailable":6903536,"Buffers":123496,"Cached":836320,"SwapCached":0,"Active":235480,"Inactive":1243020,"Active(anon)":580,"Inactive(anon)":600108,"Active(file)":234900,"Inactive(file)":642912,"Active(purg)":0,"Inactive(purg)":0,"Pined(purg)":0,"Unevictable":40856,"Mlocked":0,"SwapTotal":1048572,"SwapFree":1048572,"Dirty":148,"Writeback":0,"AnonPages":559620,"Mapped":555128,"Shmem":81988,"KReclaimable":376860,"Slab":485908,"SReclaimable":376860,"SUnreclaim":109048,"KernelStack":19664,"PageTables":21680,"SecPageTables":0,"NFS_Unstable":0,"Bounce":0,"WritebackTmp":0,"CommitLimit":5060304,"Committed_AS":8446648,"VmallocTotal":257687552,"VmallocUsed":54456,"VmallocChunk":0,"Percpu":1600,"CmaTotal":8192,"CmaFree":0},"thermal":[{"name":"thermal_zone0","type":"soc-thermal","temp":37.923},{"name":"thermal_zone1","type":"bigcore0-thermal","temp":37.923},{"name":"thermal_zone2","type":"bigcore1-thermal","temp":37.923},{"name":"thermal_zone3","type":"littlecore-thermal","temp":37.923},{"name":"thermal_zone4","type":"center-thermal","temp":37.923},{"name":"thermal_zone5","type":"gpu-thermal","temp":37.923},{"name":"thermal_zone6","type":"npu-thermal","temp":37.923}],"disk":{"path":"/data","total":111856812032,"used":2097147904,"free":109759664128,"percent":1.8748504144745766},"net":{"interface":"wlan0","rx_bytes":931005,"tx_bytes":58735,"rx_packets":11233,"tx_packets":405},"uptime":2267.95,"loadavg":[0.42,0.66,0.59]},{"epoch":1797321876.8804128,"t":2000,"cpu":{"cpu":{"idle":1795258,"total":1806993},"cpu0":{"idle":223029,"total":224999},"cpu1":{"idle":223632,"total":225494},"cpu2":{"idle":223788,"total":225506},"cpu3":{"idle":223723,"total":225532},"cpu4":{"idle":223724,"total":225894},"cpu5":{"idle":223674,"total":225872},"cpu6":{"idle":226842,"total":226842},"cpu7":{"idle":226842,"total":226842}},"meminfo":{"MemTotal":8023468,"MemFree":5728564,"MemAvailable":6903536,"Buffers":123496,"Cached":836320,"SwapCached":0,"Active":235480,"Inactive":1243020,"Active(anon)":580,"Inactive(anon)":600108,"Active(file)":234900,"Inactive(file)":642912,"Active(purg)":0,"Inactive(purg)":0,"Pined(purg)":0,"Unevictable":40856,"Mlocked":0,"SwapTotal":1048572,"SwapFree":1048572,"Dirty":148,"Writeback":0,"AnonPages":559620,"Mapped":555128,"Shmem":81988,"KReclaimable":376860,"Slab":485908,"SReclaimable":376860,"SUnreclaim":109048,"KernelStack":19664,"PageTables":21680,"SecPageTables":0,"NFS_Unstable":0,"Bounce":0,"WritebackTmp":0,"CommitLimit":5060304,"Committed_AS":8438416,"VmallocTotal":257687552,"VmallocUsed":54456,"VmallocChunk":0,"Percpu":1600,"CmaTotal":8192,"CmaFree":0},"thermal":[{"name":"thermal_zone0","type":"soc-thermal","temp":37.923},{"name":"thermal_zone1","type":"bigcore0-thermal","temp":37.923},{"name":"thermal_zone2","type":"bigcore1-thermal","temp":37.923},{"name":"thermal_zone3","type":"littlecore-thermal","temp":37.923},{"name":"thermal_zone4","type":"center-thermal","temp":37.923},{"name":"thermal_zone5","type":"gpu-thermal","temp":37.923},{"name":"thermal_zone6","type":"npu-thermal","temp":37.923}],"disk":{"path":"/data","total":111856812032,"used":2097147904,"free":109759664128,"percent":1.8748504144745766},"net":{"interface":"wlan0","rx_bytes":931155,"tx_bytes":58735,"rx_packets":11236,"tx_packets":405},"uptime":2268.45,"loadavg":[0.42,0.66,0.59]},{"epoch":1797321877.3803854,"t":2500,"cpu":{"cpu":{"idle":1795652,"total":1807390},"cpu0":{"idle":223078,"total":225048},"cpu1":{"idle":223681,"total":225544},"cpu2":{"idle":223835,"total":225555},"cpu3":{"idle":223772,"total":225581},"cpu4":{"idle":223774,"total":225944},"cpu5":{"idle":223724,"total":225923},"cpu6":{"idle":226892,"total":226892},"cpu7":{"idle":226892,"total":226892}},"meminfo":{"MemTotal":8023468,"MemFree":5727784,"MemAvailable":6902756,"Buffers":123496,"Cached":836320,"SwapCached":0,"Active":235476,"Inactive":1243104,"Active(anon)":576,"Inactive(anon)":600192,"Active(file)":234900,"Inactive(file)":642912,"Active(purg)":0,"Inactive(purg)":0,"Pined(purg)":0,"Unevictable":40856,"Mlocked":0,"SwapTotal":1048572,"SwapFree":1048572,"Dirty":148,"Writeback":0,"AnonPages":559484,"Mapped":555120,"Shmem":81988,"KReclaimable":376860,"Slab":485908,"SReclaimable":376860,"SUnreclaim":109048,"KernelStack":19632,"PageTables":21628,"SecPageTables":0,"NFS_Unstable":0,"Bounce":0,"WritebackTmp":0,"CommitLimit":5060304,"Committed_AS":8438416,"VmallocTotal":257687552,"VmallocUsed":54456,"VmallocChunk":0,"Percpu":1600,"CmaTotal":8192,"CmaFree":0},"thermal":[{"name":"thermal_zone0","type":"soc-thermal","temp":37.923},{"name":"thermal_zone1","type":"bigcore0-thermal","temp":37.923},{"name":"thermal_zone2","type":"bigcore1-thermal","temp":37.923},{"name":"thermal_zone3","type":"littlecore-thermal","temp":37.923},{"name":"thermal_zone4","type":"center-thermal","temp":37.923},{"name":"thermal_zone5","type":"gpu-thermal","temp":37.923},{"name":"thermal_zone6","type":"npu-thermal","temp":37.923}],"disk":{"path":"/data","total":111856812032,"used":2097147904,"free":109759664128,"percent":1.8748504144745766},"net":{"interface":"wlan0","rx_bytes":931247,"tx_bytes":58735,"rx_packets":11238,"tx_packets":405},"uptime":2268.95,"loadavg":[0.42,0.66,0.59],"processes":[{"pid":364,"name":"appspawn","vmRss":316084},{"pid":1753,"name":"m.ohos.systemui","vmRss":302960},{"pid":1866,"name":"m.ohos.launcher","vmRss":302076},{"pid":1878,"name":"edialibrarydata","vmRss":157232},{"pid":781,"name":"foundation","vmRss":155780},{"pid":783,"name":"render_service","vmRss":149384},{"pid":2106,"name":"nwebspawn","vmRss":130860},{"pid":823,"name":"media_service","vmRss":102004}]}];
+
+  function cpuPct(a, b) {
+    if (!a || !b) return 0;
+    var dt = b.total - a.total;
+    if (dt <= 0) return 0;
+    var p = (1 - (b.idle - a.idle) / dt) * 100;
+    return Math.max(0, Math.min(100, p));
+  }
+  function memPct(s) {
+    var total = s.meminfo.MemTotal || 0;
+    var avail = s.meminfo.MemAvailable || 0;
+    if (!total) return 0;
+    return Math.max(0, Math.min(100, (total - avail) / total * 100));
+  }
+  function maxTemp(s) {
+    var m = 0;
+    (s.thermal || []).forEach(function (z) { if (z.temp > m) m = z.temp; });
+    return m;
+  }
+
+  var series = samples.map(function (s, i) {
+    var prev = i > 0 ? samples[i - 1] : s;
+    return {
+      t: s.t,
+      cpu: cpuPct(prev.cpu ? prev.cpu.cpu : s.cpu.cpu, s.cpu.cpu),
+      mem: memPct(s),
+      temp: maxTemp(s)
+    };
+  });
+
+  var NS = "http://www.w3.org/2000/svg";
+  function drawLine(svgId, keys, opts) {
+    var svg = document.getElementById(svgId);
+    if (!svg) return;
+    var W = 600, H = 170, padL = 40, padR = 10, padT = 12, padB = 22;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var minY = opts.min, maxY = opts.max;
+    var count = series.length;
+    var xs = count > 1 ? Math.max(1, count - 1) : 1;
+
+    var frag = document.createDocumentFragment();
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH * g / 4;
+      var gv = maxY - (maxY - minY) * g / 4;
+      var line = document.createElementNS(NS, "line");
+      line.setAttribute("x1", padL); line.setAttribute("y1", gy.toFixed(1));
+      line.setAttribute("x2", W - padR); line.setAttribute("y2", gy.toFixed(1));
+      line.setAttribute("stroke", "#26303c"); line.setAttribute("stroke-width", "1");
+      frag.appendChild(line);
+      var label = document.createElementNS(NS, "text");
+      label.setAttribute("x", padL - 6); label.setAttribute("y", (gy + 3).toFixed(1));
+      label.setAttribute("fill", "#8b98a5"); label.setAttribute("font-size", "9");
+      label.setAttribute("text-anchor", "end");
+      label.textContent = gv.toFixed(0);
+      frag.appendChild(label);
+    }
+    keys.forEach(function (key) {
+      var pts = series.map(function (p, i) {
+        var x = padL + (count > 1 ? plotW * i / xs : plotW / 2);
+        var v = Math.max(minY, Math.min(maxY, p[key]));
+        var y = padT + plotH * (1 - (v - minY) / (maxY - minY));
+        return x.toFixed(1) + "," + y.toFixed(1);
+      }).join(" ");
+      var poly = document.createElementNS(NS, "polyline");
+      poly.setAttribute("points", pts);
+      poly.setAttribute("fill", "none");
+      poly.setAttribute("stroke", opts.colors[key]);
+      poly.setAttribute("stroke-width", "2");
+      poly.setAttribute("stroke-linejoin", "round");
+      frag.appendChild(poly);
+    });
+    svg.innerHTML = "";
+    svg.appendChild(frag);
+  }
+
+  drawLine("lineChart", ["cpu", "mem"],
+    { min: 0, max: 100, colors: { cpu: "#4da3ff", mem: "#3fb950" } });
+  var tMax = 100;
+  series.forEach(function (p) { if (p.temp * 1.1 > tMax) tMax = p.temp * 1.1; });
+  drawLine("tempChart", ["temp"],
+    { min: 0, max: tMax, colors: { temp: "#d29922" } });
+})();
+</script>
+</body>
+</html>

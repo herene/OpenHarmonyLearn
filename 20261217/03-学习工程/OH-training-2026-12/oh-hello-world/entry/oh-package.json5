@@ -1,0 +1,6 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Hello World 入口模块",
+  "dependencies": {}
+}

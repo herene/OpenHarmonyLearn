@@ -1,0 +1,17 @@
+{
+  "source": "F:\\work\\video_prase\\fire_feed.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "frames": 446,
+  "duration_s": 14.866666666666667,
+  "sample_indices": [
+    0,
+    74,
+    148,
+    223,
+    297,
+    371,
+    444
+  ]
+}

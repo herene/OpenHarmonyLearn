@@ -1,0 +1,861 @@
+diff --git a/Server/BUILD.gn b/Server/BUILD.gn
+index 1b199d5..f51a10b 100644
+--- a/Server/BUILD.gn
++++ b/Server/BUILD.gn
+@@ -44,6 +44,9 @@ ohos_executable("ohscrcpy_server") {
+     "av_codec:native_media_codecbase",
+     "media_foundation:native_media_core",
+     "graphic_surface:surface",
++    "graphic_2d:librender_service_base",
++    "image_framework:image_native",
++    "init:libbegetutil",
+     "window_manager:libdm",
+     "c_utils:utils",
+   ]
+diff --git a/Server/include/capture_wrapper.h b/Server/include/capture_wrapper.h
+index ecb39e5..ec2617f 100644
+--- a/Server/include/capture_wrapper.h
++++ b/Server/include/capture_wrapper.h
+@@ -22,6 +22,8 @@
+ #include <memory>
+ #include <string>
+ #include <functional>
++#include <atomic>
++#include <thread>
+ 
+ // OpenHarmony屏幕捕获C-API头文件
+ #include <native_avscreen_capture.h>
+@@ -38,6 +40,8 @@ struct CaptureConfig {
+     int32_t bitrate;
+     uint64_t displayId;
+     std::string codec;  // "h264" or "h265"
++    int32_t encodedWidth = 0;
++    int32_t encodedHeight = 0;
+ };
+ 
+ /**
+@@ -62,7 +66,7 @@ public:
+     CaptureWrapper();
+     ~CaptureWrapper();
+     
+-    ErrorCode Create();
++    ErrorCode Create(bool useSnapshot = false);
+     ErrorCode Init(const CaptureConfig& config);
+     ErrorCode StartWithSurface(OHNativeWindow* surface);
+     ErrorCode Stop();
+@@ -74,6 +78,7 @@ public:
+     
+     bool IsReady() const;
+     bool IsCapturing() const;
++    const std::string& GetLastError() const { return last_error_; }
+     
+     OH_AVScreenCapture* GetCapture() const { return capture_; }
+     const CaptureConfig& GetConfig() const { return config_; }
+@@ -84,6 +89,8 @@ private:
+     
+     void HandleError(int32_t errorCode);
+     void HandleStateChange(OH_AVScreenCaptureStateCode stateCode);
++    bool WriteSnapshot();
++    void SnapshotLoop();
+     
+     OH_AVScreenCapture* capture_;
+     CaptureConfig config_;
+@@ -93,8 +100,14 @@ private:
+     
+     bool is_created_;
+     bool is_capturing_;
++    bool use_snapshot_ = false;
++    OHNativeWindow* snapshot_surface_ = nullptr;
++    std::thread snapshot_thread_;
++    std::atomic<bool> snapshot_running_{false};
++    std::string last_error_;
++    bool snapshot_layout_logged_ = false;
+ };
+ 
+ } // namespace OHScrcpy
+ 
+-#endif // OHSCRCPY_CAPTURE_WRAPPER_H
+\ No newline at end of file
++#endif // OHSCRCPY_CAPTURE_WRAPPER_H
+diff --git a/Server/include/codec_wrapper.h b/Server/include/codec_wrapper.h
+index 5c76b39..8ef8b38 100644
+--- a/Server/include/codec_wrapper.h
++++ b/Server/include/codec_wrapper.h
+@@ -38,6 +38,7 @@ struct CodecConfig {
+     int32_t fps;
+     int32_t bitrate;
+     std::string codec;  // "h264" or "h265"
++    bool nv12Input = false;
+ };
+ 
+ /**
+@@ -105,4 +106,4 @@ private:
+ 
+ } // namespace OHScrcpy
+ 
+-#endif // OHSCRCPY_CODEC_WRAPPER_H
+\ No newline at end of file
++#endif // OHSCRCPY_CODEC_WRAPPER_H
+diff --git a/Server/include/nv12_copy.h b/Server/include/nv12_copy.h
+new file mode 100644
+index 0000000..205dfae
+--- /dev/null
++++ b/Server/include/nv12_copy.h
+@@ -0,0 +1,76 @@
++#ifndef OHSCRCPY_NV12_COPY_H
++#define OHSCRCPY_NV12_COPY_H
++
++#include "pixel_copy.h"
++#include <algorithm>
++#include <cstddef>
++
++namespace OHScrcpy {
++// RoboPi DRM rows align to 64 bytes; its MPP encoder derives strides from width.
++// Use matching allocation/coded dimensions and crop the padding after decoding.
++inline int SnapshotEncodedWidth(int width) { return (width + 63) / 64 * 64; }
++inline int SnapshotEncodedHeight(int height) { return (height + 15) / 16 * 16; }
++
++inline void ReadRgb(const uint8_t* p, SourcePixels format, int& r, int& g, int& b)
++{
++    if (format == SourcePixels::RGB565) {
++        uint16_t value;
++        std::memcpy(&value, p, sizeof(value));
++        r = ((value >> 11) & 31) * 255 / 31;
++        g = ((value >> 5) & 63) * 255 / 63;
++        b = (value & 31) * 255 / 31;
++    } else {
++        r = p[format == SourcePixels::BGRA ? 2 : 0];
++        g = p[1];
++        b = p[format == SourcePixels::BGRA ? 0 : 2];
++    }
++}
++
++// BT.601 limited-range NV12: Y followed by interleaved U,V, averaged over 2x2.
++// Padding is black. No RGB resizing is needed to satisfy the hardware stride.
++inline bool CopyToNv12(const uint8_t* source, int sourceStride, SourcePixels format,
++    int width, int height, uint8_t* destination, size_t capacity,
++    int destinationStride, int encodedWidth, int encodedHeight)
++{
++    const int bytes = format == SourcePixels::RGB565 ? 2 : format == SourcePixels::RGB ? 3 : 4;
++    if (!source || !destination || width <= 0 || height <= 0 ||
++        encodedWidth < width || encodedHeight < height || encodedWidth % 2 || encodedHeight % 2 ||
++        sourceStride < width * bytes || destinationStride < encodedWidth) {
++        return false;
++    }
++    const size_t ySize = static_cast<size_t>(destinationStride) * encodedHeight;
++    if (capacity < ySize + ySize / 2) {
++        return false;
++    }
++    std::memset(destination, 16, ySize);
++    auto* uv = destination + ySize;
++    std::memset(uv, 128, ySize / 2);
++    for (int y = 0; y < height; y += 2) {
++        for (int x = 0; x < width; x += 2) {
++            int sumR = 0, sumG = 0, sumB = 0;
++            for (int dy = 0; dy < 2; ++dy) {
++                const int sy = std::min(y + dy, height - 1);
++                const auto* row = source + static_cast<size_t>(sy) * sourceStride;
++                for (int dx = 0; dx < 2; ++dx) {
++                    const int sx = std::min(x + dx, width - 1);
++                    int r, g, b;
++                    ReadRgb(row + sx * bytes, format, r, g, b);
++                    sumR += r; sumG += g; sumB += b;
++                    if (y + dy < height && x + dx < width) {
++                        destination[static_cast<size_t>(y + dy) * destinationStride + x + dx] =
++                            static_cast<uint8_t>(((66 * r + 129 * g + 25 * b + 128) >> 8) + 16);
++                    }
++                }
++            }
++            // Bias before division keeps negative coefficients well-defined in C++.
++            const int u = (-38 * sumR - 74 * sumG + 112 * sumB + 4 * 128 * 256 + 512) / 1024;
++            const int v = (112 * sumR - 94 * sumG - 18 * sumB + 4 * 128 * 256 + 512) / 1024;
++            const size_t offset = static_cast<size_t>(y / 2) * destinationStride + x;
++            uv[offset] = static_cast<uint8_t>(u);
++            uv[offset + 1] = static_cast<uint8_t>(v);
++        }
++    }
++    return true;
++}
++}
++#endif
+diff --git a/Server/include/pixel_copy.h b/Server/include/pixel_copy.h
+new file mode 100644
+index 0000000..cdb6793
+--- /dev/null
++++ b/Server/include/pixel_copy.h
+@@ -0,0 +1,45 @@
++#ifndef OHSCRCPY_PIXEL_COPY_H
++#define OHSCRCPY_PIXEL_COPY_H
++
++#include <cstdint>
++#include <cstring>
++
++namespace OHScrcpy {
++enum class SourcePixels { RGBA, BGRA, RGB, RGB565 };
++
++inline bool CopyToRgba(const uint8_t* source, int sourceStride, uint8_t* destination,
++    int destinationStride, int width, int height, SourcePixels format)
++{
++    const int sourceBytes = format == SourcePixels::RGB565 ? 2 : format == SourcePixels::RGB ? 3 : 4;
++    if (!source || !destination || width <= 0 || height <= 0 ||
++        sourceStride < width * sourceBytes || destinationStride < width * 4) {
++        return false;
++    }
++    for (int y = 0; y < height; ++y) {
++        const auto* src = source + static_cast<size_t>(y) * sourceStride;
++        auto* dst = destination + static_cast<size_t>(y) * destinationStride;
++        if (format == SourcePixels::RGBA) {
++            std::memcpy(dst, src, static_cast<size_t>(width) * 4);
++            continue;
++        }
++        for (int x = 0; x < width; ++x) {
++            if (format == SourcePixels::BGRA) {
++                dst[0] = src[2]; dst[1] = src[1]; dst[2] = src[0]; dst[3] = src[3];
++            } else if (format == SourcePixels::RGB) {
++                dst[0] = src[0]; dst[1] = src[1]; dst[2] = src[2]; dst[3] = 255;
++            } else {
++                uint16_t pixel;
++                std::memcpy(&pixel, src, sizeof(pixel));
++                dst[0] = static_cast<uint8_t>(((pixel >> 11) & 31) * 255 / 31);
++                dst[1] = static_cast<uint8_t>(((pixel >> 5) & 63) * 255 / 63);
++                dst[2] = static_cast<uint8_t>((pixel & 31) * 255 / 31);
++                dst[3] = 255;
++            }
++            src += sourceBytes;
++            dst += 4;
++        }
++    }
++    return true;
++}
++}
++#endif
+diff --git a/Server/src/capture_wrapper.cpp b/Server/src/capture_wrapper.cpp
+index a59e6f8..0f6f38b 100644
+--- a/Server/src/capture_wrapper.cpp
++++ b/Server/src/capture_wrapper.cpp
+@@ -16,6 +16,16 @@
+ #include "capture_wrapper.h"
+ #include "error_codes.h"
+ #include "logger.h"
++#include "nv12_copy.h"
++
++#include <chrono>
++#include <poll.h>
++#include <unistd.h>
++#include <display_manager.h>
++#include <external_window.h>
++#include <native_buffer.h>
++#include <parameters.h>
++#include <pixel_map.h>
+ 
+ const std::string LOG_TAG = "Capture";
+ 
+@@ -31,12 +41,20 @@ CaptureWrapper::~CaptureWrapper() {
+     Destroy();
+ }
+ 
+-ErrorCode CaptureWrapper::Create() {
++ErrorCode CaptureWrapper::Create(bool useSnapshot) {
+     if (is_created_) {
+         LOG_INFO(LOG_TAG, "ScreenCapturer has been initialized");
+         return ErrorCode::SUCCESS;
+     }
+     
++    use_snapshot_ = useSnapshot;
++    last_error_.clear();
++    snapshot_layout_logged_ = false;
++    if (use_snapshot_) {
++        is_created_ = true;
++        LOG_INFO(LOG_TAG, "Virtual default screen: using OH6.1 screenshots as NV12 encoder Surface input (snapshot-v3)");
++        return ErrorCode::SUCCESS;
++    }
+     LOG_INFO(LOG_TAG, "Initializing ScreenCapturer...");
+     
+     capture_ = OH_AVScreenCapture_Create();
+@@ -56,6 +74,14 @@ ErrorCode CaptureWrapper::Init(const CaptureConfig& config) {
+     }
+     
+     config_ = config;
++    if (use_snapshot_) {
++        if (OHOS::system::GetParameter("const.security.developermode.state", "false") != "true") {
++            last_error_ = "Developer mode is required for screenshot capture";
++            LOG_ERROR(LOG_TAG, last_error_);
++            return ErrorCode::CAPTURE_INIT_FAILED;
++        }
++        return ErrorCode::SUCCESS;
++    }
+     
+     OH_VideoCaptureInfo videoCapInfo = {
+         .videoFrameWidth = config.width,
+@@ -105,6 +131,31 @@ ErrorCode CaptureWrapper::Init(const CaptureConfig& config) {
+ }
+ 
+ ErrorCode CaptureWrapper::StartWithSurface(OHNativeWindow* surface) {
++    if (use_snapshot_ && is_created_ && surface) {
++        snapshot_surface_ = surface;
++        const uint64_t usage = NATIVEBUFFER_USAGE_CPU_WRITE | NATIVEBUFFER_USAGE_CPU_READ |
++            NATIVEBUFFER_USAGE_MEM_DMA;
++        if (OH_NativeWindow_NativeWindowHandleOpt(surface, SET_BUFFER_GEOMETRY,
++                config_.encodedWidth, config_.encodedHeight) != 0 ||
++            OH_NativeWindow_NativeWindowHandleOpt(surface, SET_FORMAT, NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP) != 0 ||
++            OH_NativeWindow_NativeWindowHandleOpt(surface, SET_USAGE, usage) != 0 ||
++            OH_NativeWindow_NativeWindowHandleOpt(surface, SET_TIMEOUT, 1000) != 0) {
++            last_error_ = "Cannot configure encoder input Surface for screenshot pixels";
++            LOG_ERROR(LOG_TAG, last_error_);
++            return ErrorCode::CAPTURE_START_FAILED;
++        }
++        if (!WriteSnapshot()) {
++            return ErrorCode::CAPTURE_START_FAILED;
++        }
++        is_capturing_ = true;
++        snapshot_running_ = true;
++        snapshot_thread_ = std::thread(&CaptureWrapper::SnapshotLoop, this);
++        LOG_INFO(LOG_TAG, "Screenshot capture started: display=" + std::to_string(config_.displayId) +
++            ", size=" + std::to_string(config_.width) + "x" + std::to_string(config_.height) +
++            ", encoded=" + std::to_string(config_.encodedWidth) + "x" +
++            std::to_string(config_.encodedHeight) + ", input=NV12");
++        return ErrorCode::SUCCESS;
++    }
+     if (!is_created_ || capture_ == nullptr) {
+         LOG_ERROR(LOG_TAG, "ScreenCapturer has not been initialized");
+         return ErrorCode::CAPTURE_CREATE_FAILED;
+@@ -117,6 +168,7 @@ ErrorCode CaptureWrapper::StartWithSurface(OHNativeWindow* surface) {
+     
+     int32_t ret = OH_AVScreenCapture_StartScreenCaptureWithSurface(capture_, surface);
+     if (ret != 0) {
++        last_error_ = "OH_AVScreenCapture_StartScreenCaptureWithSurface failed, err=" + std::to_string(ret);
+         LOG_ERROR(LOG_TAG, "OH_AVScreenCapture_StartScreenCaptureWithSurface fail, err: " + std::to_string(ret));
+         return ErrorCode::CAPTURE_START_FAILED;
+     }
+@@ -127,6 +179,15 @@ ErrorCode CaptureWrapper::StartWithSurface(OHNativeWindow* surface) {
+ }
+ 
+ ErrorCode CaptureWrapper::Stop() {
++    if (use_snapshot_) {
++        snapshot_running_ = false;
++        if (snapshot_thread_.joinable()) {
++            snapshot_thread_.join();
++        }
++        snapshot_surface_ = nullptr;
++        is_capturing_ = false;
++        return ErrorCode::SUCCESS;
++    }
+     if (capture_ && is_capturing_) {
+         OH_AVScreenCapture_StopScreenCapture(capture_);
+         is_capturing_ = false;
+@@ -136,6 +197,9 @@ ErrorCode CaptureWrapper::Stop() {
+ }
+ 
+ ErrorCode CaptureWrapper::Destroy() {
++    if (use_snapshot_) {
++        Stop();
++    }
+     if (capture_) {
+         if (is_capturing_) {
+             Stop();
+@@ -164,13 +228,133 @@ void CaptureWrapper::SetStateCallback(StateCallback callback) {
+ }
+ 
+ bool CaptureWrapper::IsReady() const {
+-    return is_created_ && capture_ != nullptr;
++    return is_created_ && (use_snapshot_ || capture_ != nullptr);
+ }
+ 
+ bool CaptureWrapper::IsCapturing() const {
+     return is_capturing_;
+ }
+ 
++bool CaptureWrapper::WriteSnapshot() {
++    using namespace OHOS;
++    using namespace OHOS::Rosen;
++    const auto display = DisplayManager::GetInstance().GetDisplayById(config_.displayId);
++    if (!display) {
++        last_error_ = "Default display disappeared during screenshot capture";
++        LOG_ERROR(LOG_TAG, last_error_);
++        return false;
++    }
++    SnapShotConfig shot;
++    shot.displayId_ = config_.displayId;
++    shot.imageRect_ = {0, 0, display->GetWidth(), display->GetHeight()};
++    shot.imageSize_ = {config_.width, config_.height};
++    shot.rotation_ = 0;
++    DmErrorCode error = DmErrorCode::DM_OK;
++    auto pixels = DisplayManager::GetInstance().GetScreenshotwithConfig(shot, &error, false);
++    if (!pixels || pixels->GetWidth() != config_.width || pixels->GetHeight() != config_.height) {
++        last_error_ = "OH6.1 screenshot failed, display=" + std::to_string(config_.displayId) +
++            ", error=" + std::to_string(static_cast<int>(error));
++        LOG_ERROR(LOG_TAG, last_error_);
++        return false;
++    }
++    SourcePixels format;
++    switch (pixels->GetPixelFormat()) {
++        case Media::PixelFormat::RGBA_8888: format = SourcePixels::RGBA; break;
++        case Media::PixelFormat::BGRA_8888: format = SourcePixels::BGRA; break;
++        case Media::PixelFormat::RGB_888: format = SourcePixels::RGB; break;
++        case Media::PixelFormat::RGB_565: format = SourcePixels::RGB565; break;
++        default:
++            last_error_ = "Unsupported screenshot pixel format: " +
++                std::to_string(static_cast<int>(pixels->GetPixelFormat()));
++            LOG_ERROR(LOG_TAG, last_error_);
++            return false;
++    }
++    struct PendingBuffer {
++        OHNativeWindow* window;
++        OHNativeWindowBuffer* buffer = nullptr;
++        ~PendingBuffer() {
++            if (buffer) {
++                OH_NativeWindow_NativeWindowAbortBuffer(window, buffer);
++            }
++        }
++    } pending{snapshot_surface_};
++    int fenceFd = -1;
++    int ret = OH_NativeWindow_NativeWindowRequestBuffer(snapshot_surface_, &pending.buffer, &fenceFd);
++    if (ret != 0) {
++        last_error_ = "Encoder Surface RequestBuffer failed, error=" + std::to_string(ret);
++        LOG_ERROR(LOG_TAG, last_error_);
++        return false;
++    }
++    if (fenceFd >= 0) {
++        pollfd fence{fenceFd, POLLIN, 0};
++        const int ready = poll(&fence, 1, 1000);
++        close(fenceFd);
++        if (ready <= 0 || !(fence.revents & POLLIN)) {
++            last_error_ = "Encoder Surface release fence did not become ready";
++            LOG_ERROR(LOG_TAG, last_error_);
++            return false;
++        }
++    }
++    OH_NativeBuffer* buffer = nullptr;
++    void* address = nullptr;
++    if (OH_NativeBuffer_FromNativeWindowBuffer(pending.buffer, &buffer) != 0 ||
++        OH_NativeBuffer_Map(buffer, &address) != 0) {
++        last_error_ = "Cannot map encoder input Surface buffer";
++        LOG_ERROR(LOG_TAG, last_error_);
++        return false;
++    }
++    OH_NativeBuffer_Config bufferConfig{};
++    OH_NativeBuffer_GetConfig(buffer, &bufferConfig);
++    const int stride = pixels->GetRowStride() ? pixels->GetRowStride() : pixels->GetRowBytes();
++    const auto* handle = OH_NativeWindow_GetBufferHandleFromNative(pending.buffer);
++    // The board's MPP ignores BufferHandle.stride and derives it from coded width.
++    // Refuse a different layout instead of feeding shifted Y/UV rows to hardware.
++    const bool copied = handle && bufferConfig.width == config_.encodedWidth &&
++        bufferConfig.height == config_.encodedHeight && bufferConfig.stride == config_.encodedWidth &&
++        bufferConfig.format == NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP &&
++        CopyToNv12(pixels->GetPixels(), stride, format, config_.width, config_.height,
++            static_cast<uint8_t*>(address), handle->size, bufferConfig.stride,
++            config_.encodedWidth, config_.encodedHeight);
++    if (!snapshot_layout_logged_) {
++        LOG_INFO(LOG_TAG, "Snapshot pixel layout: sourceFormat=" +
++            std::to_string(static_cast<int>(pixels->GetPixelFormat())) + ", sourceStride=" +
++            std::to_string(stride) + ", NV12 stride=" + std::to_string(bufferConfig.stride) +
++            ", buffer=" + std::to_string(bufferConfig.width) + "x" + std::to_string(bufferConfig.height));
++        snapshot_layout_logged_ = true;
++    }
++    OH_NativeBuffer_Unmap(buffer);
++    if (!copied) {
++        last_error_ = "Screenshot and NV12 encoder Surface layout do not match: stride=" +
++            std::to_string(bufferConfig.stride) + ", expected=" + std::to_string(config_.encodedWidth);
++        LOG_ERROR(LOG_TAG, last_error_);
++        return false;
++    }
++    const uint64_t timestamp = std::chrono::duration_cast<std::chrono::nanoseconds>(
++        std::chrono::steady_clock::now().time_since_epoch()).count();
++    OH_NativeWindow_NativeWindowHandleOpt(snapshot_surface_, SET_UI_TIMESTAMP, timestamp);
++    ret = OH_NativeWindow_NativeWindowFlushBuffer(snapshot_surface_, pending.buffer, -1, Region{});
++    if (ret != 0) {
++        last_error_ = "Encoder Surface FlushBuffer failed, error=" + std::to_string(ret);
++        LOG_ERROR(LOG_TAG, last_error_);
++        return false;
++    }
++    pending.buffer = nullptr;
++    return true;
++}
++
++void CaptureWrapper::SnapshotLoop() {
++    const auto interval = std::chrono::microseconds(1000000 / config_.fps);
++    while (snapshot_running_) {
++        const auto deadline = std::chrono::steady_clock::now() + interval;
++        if (!WriteSnapshot()) {
++            snapshot_running_ = false;
++            HandleError(AV_SCREEN_CAPTURE_ERR_UNKNOWN);
++            return;
++        }
++        std::this_thread::sleep_until(deadline);
++    }
++}
++
+ void CaptureWrapper::OnError(OH_AVScreenCapture* capture, int32_t errorCode, void* userData) {
+     CaptureWrapper* self = static_cast<CaptureWrapper*>(userData);
+     if (self) {
+@@ -213,4 +397,4 @@ void CaptureWrapper::HandleStateChange(OH_AVScreenCaptureStateCode stateCode) {
+     }
+ }
+ 
+-} // namespace OHScrcpy
+\ No newline at end of file
++} // namespace OHScrcpy
+diff --git a/Server/src/codec_wrapper.cpp b/Server/src/codec_wrapper.cpp
+index 905596b..8aecb6c 100644
+--- a/Server/src/codec_wrapper.cpp
++++ b/Server/src/codec_wrapper.cpp
+@@ -14,6 +14,7 @@
+  */
+ 
+ #include "codec_wrapper.h"
++#include <external_window.h>
+ #include "error_codes.h"
+ #include "logger.h"
+ 
+@@ -91,7 +92,14 @@ ErrorCode CodecWrapper::Create(const CodecConfig& config) {
+     OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, config.height);
+     OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, config.fps);
+     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, config.bitrate);
+-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_RGBA);
++    OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT,
++        config.nv12Input ? AV_PIXEL_FORMAT_NV12 : AV_PIXEL_FORMAT_RGBA);
++    if (config.nv12Input) {
++        OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, 0);
++        OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, 6); // SMPTE 170M / BT.601
++        OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS, 6);
++        OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS, 6);
++    }
+     OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, OH_BitrateMode::BITRATE_MODE_VBR);
+     
+     if (config.codec == "h265") {
+@@ -124,6 +132,8 @@ ErrorCode CodecWrapper::Create(const CodecConfig& config) {
+     ret = OH_VideoEncoder_Prepare(encoder_);
+     if (ret != 0) {
+         LOG_ERROR(LOG_TAG, "OH_VideoEncoder_Prepare fail, err: " + std::to_string(ret));
++        OH_NativeWindow_DestroyNativeWindow(surface_);
++        surface_ = nullptr;
+         OH_VideoEncoder_Destroy(encoder_);
+         encoder_ = nullptr;
+         return ErrorCode::ENCODER_PREPARE_FAILED;
+@@ -179,6 +189,9 @@ ErrorCode CodecWrapper::Destroy() {
+         if (is_started_) {
+             Stop();
+         }
++        if (surface_) {
++            OH_NativeWindow_DestroyNativeWindow(surface_);
++        }
+         OH_VideoEncoder_Destroy(encoder_);
+         encoder_ = nullptr;
+         surface_ = nullptr;
+@@ -297,8 +310,11 @@ void CodecWrapper::HandleOutputBuffer(uint32_t index, OH_AVBuffer* buffer) {
+     bool isKeyframe = (info.flags & AVCODEC_BUFFER_FLAGS_SYNC_FRAME) != 0;
+     
+     if (info.size > 0) {
++        addr += info.offset;
+         ParseParameterSets(addr, info.size);
+-        output_callback_(addr, info.size, isKeyframe);
++        if (!(info.flags & AVCODEC_BUFFER_FLAGS_CODEC_DATA)) {
++            output_callback_(addr, info.size, isKeyframe);
++        }
+     }
+ }
+ 
+@@ -520,4 +536,4 @@ void CodecWrapper::printVideoCodecCapability(const std::string &codec, int32_t w
+ 
+     std::cout << "------------------------------------------------------" << std::endl;
+ }
+-} // namespace OHScrcpy
+\ No newline at end of file
++} // namespace OHScrcpy
+diff --git a/Server/src/ohscrcpy_server.cpp b/Server/src/ohscrcpy_server.cpp
+index 55f0c7f..3846c06 100644
+--- a/Server/src/ohscrcpy_server.cpp
++++ b/Server/src/ohscrcpy_server.cpp
+@@ -27,6 +27,7 @@
+ #include <memory>
+ #include <vector>
+ #include <cstring>
++#include "nv12_copy.h"
+ #include <charconv>
+ #include <unistd.h>
+ #include <sys/socket.h>
+@@ -51,6 +52,8 @@
+ #include <native_avcapability.h>
+ #include <native_buffer.h>
+ #include <display_manager.h>
++#include <screen_manager.h>
++#include <screen_info.h>
+ #include <cstring>
+ 
+ // 网络相关头文件
+@@ -74,12 +77,13 @@
+ #define PACKET_TYPE_VPS            0x00000006
+ #define PACKET_TYPE_CONFIG_DATA    0x00000007
+ #define PACKET_TYPE_LOG            0x00000008
++#define PACKET_TYPE_ERROR          0x00000009
+ 
+ // 日志文件路径前缀
+ #define LOG_FILE_PREFIX "/data/local/tmp/server_"
+ 
+ // 版本信息
+-#define VERSION "v2.3"
++#define VERSION "v2.3 OH6.1 snapshot-v3"
+ 
+ // H.264 NALU类型
+ enum H264NaluType {
+@@ -113,13 +117,12 @@ std::atomic<bool> g_streaming(false);
+ 
+ // 信号处理
+ void signal_handler(int signum) {
+-    LOG_INFO(LOG_TAG, "Received signal " + std::to_string(signum) + ", shutting down...");
+     g_running = false;
+     g_streaming = false;
+ }
+ 
+ // 屏幕信息结构
+-struct ScreenInfo {
++struct VideoScreenInfo {
+     int32_t width = DEFAULT_WIDTH;
+     int32_t height = DEFAULT_HEIGHT;
+     int32_t fps = DEFAULT_FPS;
+@@ -199,6 +202,7 @@ public:
+     }
+     
+     bool acceptClient() {
++        std::lock_guard<std::recursive_mutex> lock(send_mutex_);
+         if (client_fd_ >= 0) {
+             return true;
+         }
+@@ -231,6 +235,7 @@ public:
+     }
+     
+     bool checkConnection() {
++        std::lock_guard<std::recursive_mutex> lock(send_mutex_);
+         if (client_fd_ < 0) return false;
+         
+         // 使用MSG_PEEK检查socket是否可读
+@@ -253,6 +258,7 @@ public:
+     }
+     
+     bool sendData(const void* data, size_t size) {
++        std::lock_guard<std::recursive_mutex> lock(send_mutex_);
+         if (client_fd_ < 0) {
+             LOG_ERROR(LOG_TAG, "Invalid client fd");
+             return false;
+@@ -265,6 +271,9 @@ public:
+         
+         size_t total_sent = 0;
+         while (total_sent < size) {
++            if (!g_running) {
++                return false;
++            }
+             ssize_t sent = send(client_fd_, (const char*)data + total_sent, 
+                                size - total_sent, MSG_NOSIGNAL);
+             if (sent < 0) {
+@@ -286,6 +295,8 @@ public:
+     }
+     
+     bool sendPacket(const void* data, size_t size, uint32_t packet_type) {
++        // Encoder callbacks and the main-loop heartbeat share this TCP stream.
++        std::lock_guard<std::recursive_mutex> lock(send_mutex_);
+         // 记录发送的包类型
+         const char* type_name = "";
+         switch(packet_type) {
+@@ -314,7 +325,7 @@ public:
+         return true;
+     }
+     
+-    bool sendVideoConfig(const ScreenInfo& info) {
++    bool sendVideoConfig(const VideoScreenInfo& info) {
+         // 发送视频配置信息
+         uint32_t config_data[4];
+         config_data[0] = htonl(info.width);
+@@ -325,7 +336,8 @@ public:
+         return sendPacket(config_data, sizeof(config_data), PACKET_TYPE_CONFIG);
+     }
+     
+-    bool sendConfig(const ScreenInfo& info) {
++    bool sendConfig(const VideoScreenInfo& info) {
++        std::lock_guard<std::recursive_mutex> lock(send_mutex_);
+         std::string config_str = "SCREEN_INFO:" +
+             std::to_string(info.width) + ":" +
+             std::to_string(info.height) + ":" +
+@@ -391,6 +403,7 @@ public:
+     }
+     
+     void disconnectClient() {
++        std::lock_guard<std::recursive_mutex> lock(send_mutex_);
+         if (client_fd_ >= 0) {
+             close(client_fd_);
+             client_fd_ = -1;
+@@ -408,11 +421,15 @@ public:
+         }
+     }
+     
+-    bool hasClient() const { return client_fd_ >= 0; }
++    bool hasClient() const {
++        std::lock_guard<std::recursive_mutex> lock(send_mutex_);
++        return client_fd_ >= 0;
++    }
+     
+     auto getLastHeartbeatTime() const { return last_heartbeat_time_; }
+     
+ private:
++    mutable std::recursive_mutex send_mutex_;
+     int server_fd_;
+     int client_fd_;
+     struct sockaddr_in client_addr_;
+@@ -623,7 +640,7 @@ class OHScrcpyServer;
+ // 流传输上下文（用于管理编码数据发送）
+ struct StreamContext {
+     NetworkStreamer* streamer;
+-    ScreenInfo screen_info;
++    VideoScreenInfo screen_info;
+     std::atomic<uint64_t> frame_count{0};
+     std::atomic<bool> params_sent{false};
+     bool is_hevc = false;
+@@ -666,6 +683,7 @@ public:
+         
+         g_running = true;
+         mainLoop();
++        stop(); // Stop capture/output threads while their callback context is still alive.
+         return true;
+     }
+     
+@@ -677,7 +695,7 @@ public:
+     }
+ 
+     bool initCmdArgsFromDevice(CommandLineArgs& args) {
+-        ScreenInfo screenInfo;
++        VideoScreenInfo screenInfo;
+         getPrimaryScreenInfo(screenInfo);
+ 
+         args.width = screenInfo.width;
+@@ -860,7 +878,7 @@ public:
+         return newBitrate;
+     }
+     
+-    void applyCodecConfig(ScreenInfo& screenInfo, const StandardResolution& res, const std::string& codec) {
++    void applyCodecConfig(VideoScreenInfo& screenInfo, const StandardResolution& res, const std::string& codec) {
+         int32_t bitrate = adjustBitrateByResolution(screenInfo.bitrate, screenInfo.width, screenInfo.height,
+                                                     res.width, res.height);
+         screenInfo.width = res.width;
+@@ -869,14 +887,14 @@ public:
+         screenInfo.bitrate = bitrate;
+     }
+     
+-    void applyDefaultConfig(ScreenInfo& screenInfo) {
++    void applyDefaultConfig(VideoScreenInfo& screenInfo) {
+         screenInfo.width = 720;
+         screenInfo.height = 1280;
+         screenInfo.codec = "h264";
+         screenInfo.bitrate = DEFAULT_BITRATE;
+     }
+     
+-    bool selectCodecAndResolution(ScreenInfo& screenInfo) {
++    bool selectCodecAndResolution(VideoScreenInfo& screenInfo) {
+         bool hasHevc = checkHevcEncoderExists();
+         
+         if (hasHevc) {
+@@ -921,7 +939,7 @@ private:
+         }
+ 
+         printScreenDetailsInfo();
+-        ScreenInfo screenInfo;
++        VideoScreenInfo screenInfo;
+         if (!getPrimaryScreenInfo(screenInfo)) {
+             LOG_ERROR(LOG_TAG, "Get primary screen info fail");
+             return false;
+@@ -936,7 +954,7 @@ private:
+         return true;
+     }
+ 
+-    bool getPrimaryScreenInfo(ScreenInfo &info) {
++    bool getPrimaryScreenInfo(VideoScreenInfo &info) {
+         auto display = DisplayManager::GetInstance().GetDefaultDisplay();
+         if (display == nullptr) {
+             LOG_ERROR(LOG_TAG, "DisplayManager::GetDefaultDisplay fail");
+@@ -990,13 +1008,28 @@ private:
+     
+     bool initStreaming() {
+         LOG_INFO(LOG_TAG, "Initializing streaming modules (encoder & capturer)...");
++        capture_failed_ = false;
++        const auto display = DisplayManager::GetInstance().GetDisplayById(screen_info_.displayid);
++        const auto screen = display ? ScreenManager::GetInstance().GetScreenById(display->GetScreenId()) : nullptr;
++        const auto screenInfo = screen ? screen->GetScreenInfo() : nullptr;
++        if (!screenInfo) {
++            LOG_ERROR(LOG_TAG, "Cannot query source screen type");
++            return false;
++        }
++        const bool useSnapshot = screenInfo->GetType() == ScreenType::VIRTUAL;
+         
+         CodecConfig codecConfig;
+-        codecConfig.width = screen_info_.width;
+-        codecConfig.height = screen_info_.height;
++        codecConfig.width = useSnapshot ? SnapshotEncodedWidth(screen_info_.width) : screen_info_.width;
++        codecConfig.height = useSnapshot ? SnapshotEncodedHeight(screen_info_.height) : screen_info_.height;
+         codecConfig.fps = screen_info_.fps;
+         codecConfig.bitrate = screen_info_.bitrate;
+         codecConfig.codec = screen_info_.codec;
++        codecConfig.nv12Input = useSnapshot;
++        if (useSnapshot) {
++            LOG_INFO(LOG_TAG, "NV12 coded size=" + std::to_string(codecConfig.width) + "x" +
++                std::to_string(codecConfig.height) + "; visible size=" + std::to_string(screen_info_.width) +
++                "x" + std::to_string(screen_info_.height));
++        }
+         
+         stream_context_->streamer = &network_;
+         stream_context_->screen_info = screen_info_;
+@@ -1020,8 +1053,11 @@ private:
+         captureConfig.displayId = screen_info_.displayid;
+         captureConfig.bitrate = screen_info_.bitrate;
+         captureConfig.codec = screen_info_.codec;
++        captureConfig.encodedWidth = codecConfig.width;
++        captureConfig.encodedHeight = codecConfig.height;
+         
+-        ret = capturer_.Create();
++        capturer_.SetErrorCallback([this](int32_t) { capture_failed_ = true; });
++        ret = capturer_.Create(useSnapshot);
+         if (ret != ErrorCode::SUCCESS) {
+             LOG_ERROR(LOG_TAG, "Create screen capturer failed");
+             encoder_.Destroy();
+@@ -1223,6 +1259,10 @@ private:
+                 
+                 if (!initStreaming()) {
+                     LOG_ERROR(LOG_TAG, "initStreaming fail, disconnected.");
++                    const std::string error = capturer_.GetLastError().empty() ?
++                        "Screen capture or encoder initialization failed; inspect the device server log" :
++                        capturer_.GetLastError();
++                    network_.sendPacket(error.data(), error.size(), PACKET_TYPE_ERROR);
+                     stopStreaming();
+                     network_.disconnectClient();
+                     handshake_completed = false;
+@@ -1232,6 +1272,16 @@ private:
+                 g_streaming = true;
+                 LOG_INFO(LOG_TAG, "Streaming pipeline initialized successfully, starting transmission.");
+             }
++
++            if (capture_failed_) {
++                stopStreaming(); // Join the screenshot worker before reading its error message.
++                const std::string error = capturer_.GetLastError().empty() ?
++                    "Screen capture stopped with an error; inspect the device server log" : capturer_.GetLastError();
++                network_.sendPacket(error.data(), error.size(), PACKET_TYPE_ERROR);
++                network_.disconnectClient();
++                handshake_completed = false;
++                continue;
++            }
+             
+             // 5. 握手完成且流已初始化，进入正常数据传输
+             if (handshake_completed && g_streaming) {
+@@ -1260,7 +1310,8 @@ private:
+     
+ private:
+     int port_;
+-    ScreenInfo screen_info_;
++    std::atomic<bool> capture_failed_{false};
++    VideoScreenInfo screen_info_;
+     NetworkStreamer network_;
+     CaptureWrapper capturer_;
+     CodecWrapper encoder_;
+@@ -1441,4 +1492,4 @@ int main(int argc, char* argv[]) {
+     
+     LOG_INFO(LOG_TAG, "OHScrcpy server exit");
+     return 0;
+-}
+\ No newline at end of file
++}

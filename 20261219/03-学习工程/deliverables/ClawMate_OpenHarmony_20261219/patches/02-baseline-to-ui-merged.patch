@@ -1,0 +1,720 @@
+diff --git "a/docs/\350\277\201\347\247\273\344\270\216\351\252\214\346\224\266\350\256\260\345\275\225.md" "b/docs/\350\277\201\347\247\273\344\270\216\351\252\214\346\224\266\350\256\260\345\275\225.md"
+index 1672879..5c9ead6 100644
+--- "a/docs/\350\277\201\347\247\273\344\270\216\351\252\214\346\224\266\350\256\260\345\275\225.md"
++++ "b/docs/\350\277\201\347\247\273\344\270\216\351\252\214\346\224\266\350\256\260\345\275\225.md"
+@@ -141,3 +141,64 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Sign
+ - DSH 真实联调用的是无需工具、无需审批的文本任务；未验证需要审批/用户提问的工具任务、DSH 停止取消的完整真实场景、断网重连/重启 Host 后恢复；`input-required` 会明确显示 suspended 而不报成功。无效凭证 401 已真机验证。
+ - DSH owner Cookie 等价高风险凭证；本实验仅在热点局域网使用、不暴露公网，token 只在本地内存/被忽略的 Host 启动日志里，不写入源码、报告、聊天截图或 Git。演示结束应停止 `dsh web` 进程并清理本地 token 日志。
+ - 当前 `reports/dsh-web` 启动日志和启动的 DSH Web Host 仍在本机运行用于现场演示；重启电脑/进程后需重新获取 token。
++
++## 7. UI / Icon 改版合并验收（2026-12-19）
++
++### 7.1 来源与隔离
++
++- 改版来源（只读）：`F:\work\OpenHarmony\20261219\checkpoints\task1-working-20261219-150603\ui-work`，先读了 `UI_CHANGES.md` 与预览图 `00-overview.png`。checkpoints 全程只读，未修改或删除。
++- 集成 worktree：`F:\work\OpenHarmony\20261219\OpenHarmony_ClawMate-ui`，分支 `feature/ui-redesign`，起点为 `tasks1-2-working-20261219-1520`（`db0ebb8`）。
++- DeepSeek 实验分支 `experiment/deepseek-model`（`78fa4d3`）未改、未混入本次合并；未 push。
++- 合并前 oh-migration 工作区干净；原 `release/ClawMate-OpenHarmony-*.hap` 与 `SHA256SUMS.txt` 未覆盖。
++
++### 7.2 实际合并内容
++
++- `entry/src/main/ets/pages/Index.ets`：保留本集成 worktree 的 `db0ebb8` 全部前 277 行业务/状态/DSH/生命周期方法（文件字节级保留），仅从第 278 行 `@Builder` 起移植 UI 副本的 `statusBadge`、`appHeader`、`noticeBanner`、模式切换、`chatPage`、`notesPage`、`settingsPage`、`bottomNav`、`build()` 等展示实现。因为两份业务前缀逐字节一致，手工拼接后与改版副本的 Index 字节一致；没有整文件覆盖式用旧逻辑替换当前逻辑。
++- **真机验收发现并修复的改版缺陷**：初版合并构建（sha `E9AC…73BB`）真机运行任务时，较长的用户消息气泡右侧被裁切（“操作成功”中间字符不可见），不满足“文字不溢出”。在集成分支的 `chatPage` 用户气泡中修复：去掉消息正文与附件文字上的 `.width('100%')`（交由外层 `constraintSize({ maxWidth: '86%' })` + padding 约束换行）。修复只影响展示层，重新构建/签名为最终 HAP（sha `EDC7…2223`）。该两行修复是本次真机验收新增、原 UI_CHANGES 未记录的集成补丁。
++- `entry/src/main/resources/base/element/color.json`：`start_window_background` `#F3F5FA` → `#F5F1E8`。
++- `AppScope/resources/base/media/Icon.png`：替换为 1024×1024 新「小爪助手」应用图标（196,624 B）。
++- `entry/src/main/resources/base/media/startIcon.png`：替换为 144×144 新启动/页头图标（20,561 B）。
++- 新增 10 个改版资源：`ic_file.png`、`ic_image.png`、`ic_log.png`、`ic_log_white.png`、`ic_tab_chat_on/off.png`、`ic_tab_note_on/off.png`、`ic_tab_set_on/off.png`（名称与大小和改版清单逐项核对）。
++- **刻意未合并**：旧副本的旧业务/状态方法（由当前 `db0ebb8` 前缀保留）、`core/`、`platform/`、模型/DSH 地址或 Key、协议/超时、`module.json5`、权限、测试期望、oh-package 依赖均未改；`ui-work/tools`、`ui-work/preview`、旧交付 HAP 均未搬进 App 或提交。另未合并任何 DeepSeek 实验专用适配/埋点/报告。
++
++### 7.3 自动检查与构建归档
++
++| 检查 | 结果 |
++| --- | --- |
++| Node 纯逻辑测试 | **97/97 pass，0 fail**；日志 `docs/ui-verification/node-tests.txt` |
++| Python 原测试 | **20/20 OK**；日志 `docs/ui-verification/python-tests.txt` |
++| OH 构建 | **BUILD SUCCESSFUL**；签名 `sign-app success` |
++| 最终签名 HAP | `release/ui-verified/ClawMate-OpenHarmony-ui-verified-signed.hap`，**1,027,167 B**，SHA-256 `EDC7FBAC85F4A8E27FD01C5753989E0C765316752547EADDF41B5D4A5B492223` |
++| 最终未签名 HAP | `release/ui-verified/ClawMate-OpenHarmony-ui-verified-unsigned.hap`，987,361 B，SHA-256 `ED2DE8F44EDB68574D678C53538E6CD60620D9993F1FFEF71039B6B2A9CDBBE6` |
++| HAP 资源核对 | 12 个新图标/应用图标/启动图标在 HAP 中的字节长度、SHA-256 均与源码资源一致；`ets/modules.abc` 含“把资料交给 ClawMate”“试试这样说”“此模型支持图片”“有任务正在后台运行”“运行日志”“智能设备助手”“本地笔记”“收起日志”等新界面字符串；详见 `docs/ui-verification/hap-resource-check.txt` |
++
++归档文件均直接来自最终修复后的构建；`release/` 根部基线 HAP 未覆盖，新文件仅放在 `release/ui-verified/`。
++
++### 7.4 真机安装与页面验收（SysLong RoboPi / API 23）
++
++最终 HAP 以 `hdc install` 真机安装、冷启动成功。逐页截图见 `docs/ui-verification/screenshots/`：
++
++- `01-home.jpeg`：新应用图标、ClawMate LAB + 智能设备助手 Header、状态胶囊（就绪）、琥珀提示条、暖象牙白背景、三分段模式切换、渐变欢迎卡、带新图标的图片/文件/日志 chips、圆角输入框、青绿发送按钮、白色胶囊底部导航与 6 个新图标。文字全部在控件内，无溢出。
++- `02-notes-empty.jpeg`：本地笔记标题/副标、`0 / 50` 计数胶囊、插画式空状态卡、底部导航选中态。
++- `03-settings-top.jpeg`、`04-settings-mid.jpeg`、`05-settings-bottom.jpeg`：编号卡片 `01 模型服务`（服务地址/模型名称/仅内存 API Key/视觉 Toggle）→ `02 本机 Self-HDC` → 青绿 `保存设置` → `03 DSH 接入` → `04 公开接口启动检查`；所有字段/按钮/说明实际可见、可点，暖底色与白卡一致。
++- `06-task-running.jpeg`：任务运行中的珊瑚色 Header 状态胶囊、`运行中` 徽章、浅青处理中提示条、输入框禁用提示“任务执行中，请稍候…”、珊瑚橙停止按钮；模式分段禁用变淡。
++- `07-task-logs-expanded.jpeg`：点击日志 chip 后实际展开深蓝日志控制台，显示绿色状态点、“运行日志”、条数与真实模型/任务日志；按钮变为深色“收起日志”，可再次折叠。
++- `08-task-success.jpeg`：任务完成后绿色“已完成”徽章、白色助手卡、青绿保存笔记按钮、与用户消息完整换行的渐变气泡。
++- `09-note-persisted-cold-reopen.jpeg`：任务成功返回后，强制停止并冷重开系统备忘录，最新记录的正文完整为 `UI修复复测：手机智能体操作成功`（不是 App 自报）。
++- `10-local-note-card.jpeg`：点击成功卡片上的“保存笔记”后，本地笔记页显示计数 `1 / 50`、白卡、时间、正文、关联资料分区、青绿“继续问资料”和珊瑚描边“删除”按钮。
++- `11-dsh-success-long-message-wrap.jpeg`：修复后最终 HAP 的 DSH 长任务成功，用户长消息在渐变气泡内完整显示为两行（无裁切），助手卡显示 `已完成` 与远端原文 `UI_FIX_LONG_OK_20261219`。
++- `12-dsh-invalid-token.jpeg`：最终 HAP 用无效 token（`invalid-token-fixed-test`）提交 DSH 任务，界面显示浅珊瑚失败卡、`失败` 徽章与“DSH 认证失败（401）：launch token 无效或已过期，请从电脑端重新获取。”；不出现虚假成功，并保留另一条长消息的完整换行。
++
++### 7.5 真机回归结果
++
++- **任务一（最终修复 HAP）**：聊天发送“打开备忘录，新建一条记录，写入‘UI修复复测：手机智能体操作成功’并保存”，ClawMate 通过本机 Self-HDC 实际完成新建、正文写入、保存，16:25 左右返回 `success`；截图 08。截图 06 证明任务运行中状态、停止按钮、处理中提示；截图 07 证明深色日志可展开。独立冷重开系统备忘录，正文与要求一致并保留（截图 09）。本地笔记保存/卡片展示也可用（截图 10）。
++- **DSH 成功（最终修复 HAP）**：用本机运行中的 DSH Web Host（`10.88.100.104:3080`）有效 launch token（仅内存输入）发送“只回复 UI_FIX_LONG_OK_20261219，不要调用任何工具，并确认长用户消息可以完整换行显示。”，界面返回 `success` 与远端原文 `UI_FIX_LONG_OK_20261219`，长用户消息完整两行显示（截图 11）。
++- **DSH 无效凭证（最终修复 HAP）**：在设置页把 token 改为无效值后发送“只回复 UI_FIX_SHOULD_NOT_APPEAR，不要调用任何工具。”，界面 `failed` 展示 401 明确原因（截图 12），无假成功。
++- 复原：真机最终改为卸载测试数据后干净安装最终 UI HAP，运行默认资料问答/课堂默认 Qwen 配置，无残留 DSH 无效 token 或运行时测试数据；截图 01-05 为该最终 HAP 干净安装后的主页面。
++
++### 7.6 遗留风险 / 未验证
++
++- 真机使用默认系统字体，电脑 Pillow 预览与实机不是像素级一致；验收以实际截图的设计语言与可用性为准。超长正文的更多边界长度（极长 URL/无空格英文串）未穷举；本轮修复了实测发现的中文长任务气泡裁切。
++- AppIcon 在 HAP 内已是新图，但系统启动器/桌面是否缓存旧图标未作独立核对（系统 UI 缓存行为），不属于 App 源码回归。
++- 未接入其他会话可能新增的后续 UI 改版；本次仅合并 checkpoint `ui-work` 的指定成果与上面的长气泡换行修复。
++- 原有未验证项仍适用：无 API18 真机、Picker 实机流程未重测、DSH 审批/提问及取消未完整实测、DeepSeek 实验不合并。
+diff --git a/entry/src/main/ets/pages/Index.ets b/entry/src/main/ets/pages/Index.ets
+index 02f18f4..46ca904 100644
+--- a/entry/src/main/ets/pages/Index.ets
++++ b/entry/src/main/ets/pages/Index.ets
+@@ -276,177 +276,494 @@ struct Index {
+   }
+ 
+   @Builder
+-  private chatPage() {
++  private statusBadge(status: string) {
++    Row({ space: 5 }) {
++      Row()
++        .width(6).height(6).borderRadius(3)
++        .backgroundColor(status === 'success' ? '#1F9D63' : status === 'failed' ? '#D9533F' : status === 'running' ? '#0E8A7C' : status === 'suspended' ? '#D08A1F' : '#8192A0')
++      Text(status === 'success' ? '已完成' : status === 'failed' ? '失败' : status === 'running' ? '运行中' : status === 'suspended' ? '已暂停' : status === 'cancelled' ? '已取消' : status)
++        .fontSize(11).fontWeight(FontWeight.Medium)
++        .fontColor(status === 'success' ? '#187247' : status === 'failed' ? '#AE3B25' : status === 'running' ? '#0C6C63' : status === 'suspended' ? '#8A5A0C' : '#5A6976')
++    }
++    .padding({ left: 8, right: 9, top: 4, bottom: 4 })
++    .borderRadius(12)
++    .backgroundColor(status === 'success' ? '#E4F4EA' : status === 'failed' ? '#FCE7E1' : status === 'running' ? '#E0F2EE' : status === 'suspended' ? '#FBF0D9' : '#EEF2F4')
++  }
++
++  @Builder
++  private appHeader() {
+     Row({ space: 10 }) {
+-      Button('资料问答').backgroundColor(this.mode === 0 ? '#315CF5' : '#8893A6')
+-        .onClick((): void => { this.mode = 0; }).enabled(!this.running && !this.ioBusy)
+-      Button('设备任务').backgroundColor(this.mode === 1 ? '#315CF5' : '#8893A6')
+-        .onClick((): void => { this.mode = 1; }).enabled(!this.running && !this.ioBusy)
+-      Button('DSH').backgroundColor(this.mode === 2 ? '#315CF5' : '#8893A6')
+-        .onClick((): void => { this.mode = 2; }).enabled(!this.running && !this.ioBusy)
+-    }.width('100%')
+-    if (this.mode === 1) {
+-      Text('设备任务由 App 本机 Self-HDC 控制，需要视觉模型。后台额度到期会暂停，不承诺持续保活。')
+-        .fontSize(12).fontColor('#6B7280').width('100%')
++      Image($r('app.media.startIcon'))
++        .width(40).height(40).borderRadius(12)
++        .shadow({ radius: 10, color: '#260E5F58', offsetX: 0, offsetY: 4 })
++      Column({ space: 1 }) {
++        Row({ space: 5 }) {
++          Text('ClawMate').fontSize(21).fontWeight(FontWeight.Bold).fontColor('#13293D')
++          Text('LAB').fontSize(10).fontWeight(FontWeight.Bold).fontColor('#0B6E66').letterSpacing(1.5)
++            .padding({ left: 6, right: 6, top: 2, bottom: 2 }).backgroundColor('#DFF1EC').borderRadius(7).margin({ top: 5 })
++        }.alignItems(VerticalAlign.Center)
++        Text('智能设备助手').fontSize(10.5).fontColor('#788693').letterSpacing(1.2)
++      }.alignItems(HorizontalAlign.Start).layoutWeight(1)
++      Row({ space: 5 }) {
++        Row().width(6).height(6).borderRadius(3).backgroundColor(this.running ? '#E86347' : this.ioBusy ? '#D9911F' : '#19A38F')
++        Text(this.ioBusy ? '处理中' : this.phase).fontSize(11).fontWeight(FontWeight.Medium)
++          .fontColor(this.running ? '#A33D28' : '#3A5466').maxLines(1)
++          .textOverflow({ overflow: TextOverflow.Ellipsis }).constraintSize({ maxWidth: 108 })
++      }
++      .padding({ left: 9, right: 11, top: 7, bottom: 7 }).borderRadius(16)
++      .backgroundColor(this.running ? '#FDEEE8' : '#FFFFFF')
++      .border({ width: 1, color: this.running ? '#F5D1C5' : '#E9E0D2' })
++    }.width('100%').alignItems(VerticalAlign.Center).margin({ bottom: 10 })
++  }
++
++  @Builder
++  private noticeBanner() {
++    Row({ space: 8 }) {
++      Row().width(3).height(16).borderRadius(2).backgroundColor('#D9911F')
++      Text(this.notice).fontSize(11.5).lineHeight(17).fontColor('#6F4E0A').layoutWeight(1).maxLines(3)
++        .textOverflow({ overflow: TextOverflow.Ellipsis })
++    }.width('100%').padding({ left: 10, right: 12, top: 8, bottom: 8 })
++      .backgroundColor('#FFF5E1').borderRadius(14).border({ width: 1, color: '#F1DDB7' }).margin({ bottom: 8 })
++  }
++
++  @Builder
++  private modeChip(label: string, index: number) {
++    Row() {
++      Text(label).fontSize(13).fontWeight(this.mode === index ? FontWeight.Bold : FontWeight.Medium)
++        .fontColor(this.mode === index ? '#FFFFFF' : '#526474')
+     }
+-    if (this.mode === 2) {
+-      Text('DSH 模式：App 直接连接电脑上的 DSH Web Host，与本机模型和设备操作相互独立。')
+-        .fontSize(12).fontColor('#6B7280').width('100%')
++    .layoutWeight(1).height(44).justifyContent(FlexAlign.Center).borderRadius(14)
++    .backgroundColor(this.mode === index ? '#0E8177' : '#00000000')
++    .shadow({ radius: this.mode === index ? 8 : 0, color: '#330E8177', offsetX: 0, offsetY: 3 })
++    .opacity(!this.running && !this.ioBusy ? 1 : 0.6)
++    .onClick((): void => { this.mode = index; })
++    .enabled(!this.running && !this.ioBusy)
++  }
++
++  @Builder
++  private emptyState() {
++    Column({ space: 10 }) {
++      Image($r('app.media.startIcon')).width(72).height(72).borderRadius(22)
++        .shadow({ radius: 18, color: '#260E5F58', offsetX: 0, offsetY: 8 })
++      Text(this.mode === 0 ? '把资料交给 ClawMate' : this.mode === 1 ? '一句话，交给它操作设备' : '把任务交给电脑上的 DSH')
++        .fontSize(19).fontWeight(FontWeight.Bold).fontColor('#13293D').textAlign(TextAlign.Center).width('100%')
++      Text(this.mode === 0 ? '上传图片或文档，像问助教一样提问。\n回答来自你配置的模型服务。' :
++        this.mode === 1 ? '用一句话描述要完成的事，它会观察屏幕、执行操作并汇报结果。' :
++          'App 直接连接电脑上的 DSH Web Host，与本机模型和设备操作相互独立。')
++        .fontSize(12.5).lineHeight(20).fontColor('#5F7080').textAlign(TextAlign.Center).width('100%')
++      Column({ space: 4 }) {
++        Text('试试这样说').fontSize(10.5).fontWeight(FontWeight.Bold).fontColor('#0E8277').letterSpacing(1.5)
++        Text(this.mode === 0 ? '“帮我总结这份资料的重点，并列出 3 个复习问题。”' :
++          this.mode === 1 ? '“打开计算器，计算 12 × 34，然后告诉我结果。”' : '“把这份资料整理成提纲，保存到电脑的工作目录。”')
++          .fontSize(12.5).lineHeight(20).fontColor('#294457').textAlign(TextAlign.Center).width('100%')
++      }
++      .width('100%').padding({ left: 12, right: 12, top: 10, bottom: 10 })
++      .backgroundColor('#F7FBF9').borderRadius(14).border({ width: 1, color: '#D6EAE4' })
+     }
+-    Scroll(this.scroller) {
+-      Column({ space: 12 }) {
+-        if (this.messages.length === 0) {
+-          Text(this.mode === 2 ? '输入要交给电脑 DSH 的任务，结果显示在下方聊天中。' : '把图片和实验说明交给 ClawMate，或让它协助操作设备。').fontColor('#667085').padding(24)
+-        }
+-        ForEach(this.messages, (m: Message) => {
+-          Column({ space: 8 }) {
+-            Text(m.role === 'user' ? '你' : 'ClawMate · ' + m.status).fontSize(12).fontColor('#667085').width('100%')
+-            Text(m.text || this.phase).fontSize(16).fontColor('#182230').width('100%').copyOption(CopyOptions.LocalDevice)
+-            if (m.attachments.length > 0) {
+-              Text('资料：' + m.attachments.map((a: Attachment): string => a.name).join('、')).fontSize(12).fontColor('#667085')
+-            }
+-            if (m.role === 'assistant' && m.status === 'success') {
+-              Button('保存笔记').fontSize(12).onClick((): void => { this.saveNote(m); }).enabled(!this.running && !this.ioBusy)
++    .width('100%').padding({ left: 16, right: 16, top: 22, bottom: 18 })
++    .borderRadius(24).border({ width: 1, color: '#FFFFFF' })
++    .linearGradient({ angle: 150, colors: [['#DEF1EB', 0], ['#FBF4E8', 1]] })
++  }
++
++  @Builder
++  private chatPage() {
++    Column() {
++      Row() {
++        this.modeChip('资料问答', 0)
++        this.modeChip('设备任务', 1)
++        this.modeChip('DSH', 2)
++      }.width('100%').padding(4).backgroundColor('#ECE5D8').borderRadius(18)
++
++      Scroll(this.scroller) {
++        Column({ space: 12 }) {
++          if (this.messages.length === 0) {
++            this.emptyState()
++          }
++          ForEach(this.messages, (m: Message) => {
++            if (m.role === 'user') {
++              Column({ space: 5 }) {
++                Text('你').fontSize(10.5).fontColor('#7A8895').margin({ right: 6 })
++                Column({ space: 8 }) {
++                  Text(m.text).fontSize(15.5).fontColor('#F8FCFA').lineHeight(24).copyOption(CopyOptions.LocalDevice)
++                  if (m.attachments.length > 0) {
++                    Text('资料：' + m.attachments.map((a: Attachment): string => a.name).join('、'))
++                      .fontSize(11.5).fontColor('#B9E0D9').maxLines(2)
++                      .textOverflow({ overflow: TextOverflow.Ellipsis })
++                  }
++                }
++                .alignItems(HorizontalAlign.Start).padding({ left: 15, right: 15, top: 11, bottom: 11 })
++                .constraintSize({ maxWidth: '86%' })
++                .borderRadius({ topLeft: 20, topRight: 20, bottomLeft: 20, bottomRight: 6 })
++                .linearGradient({ angle: 135, colors: [['#193C56', 0], ['#0E6F6C', 1]] })
++                .shadow({ radius: 14, color: '#2613293D', offsetX: 0, offsetY: 5 })
++              }.width('100%').alignItems(HorizontalAlign.End)
++            } else {
++              Column({ space: 8 }) {
++                Row({ space: 7 }) {
++                  Image($r('app.media.startIcon')).width(24).height(24).borderRadius(8)
++                  Text('ClawMate').fontSize(12.5).fontWeight(FontWeight.Bold).fontColor('#173247')
++                  Blank()
++                  this.statusBadge(m.status)
++                }.width('100%').alignItems(VerticalAlign.Center)
++                Text(m.text || this.phase).fontSize(15.5).lineHeight(25)
++                  .fontColor(m.status === 'failed' ? '#7A2A1C' : '#1C3144')
++                  .width('100%').copyOption(CopyOptions.LocalDevice)
++                if (m.status === 'running') {
++                  Row({ space: 8 }) {
++                    LoadingProgress().width(18).height(18).color('#0E8A7C')
++                    Text('正在处理中，可展开日志查看实时进度').fontSize(11.5).fontColor('#0C6C63').layoutWeight(1)
++                  }.width('100%').padding({ left: 10, right: 10, top: 9, bottom: 9 })
++                    .backgroundColor('#E6F4F0').borderRadius(12)
++                }
++                if (m.attachments.length > 0) {
++                  Text('资料：' + m.attachments.map((a: Attachment): string => a.name).join('、'))
++                    .fontSize(11.5).fontColor('#748594').width('100%').maxLines(2)
++                    .textOverflow({ overflow: TextOverflow.Ellipsis })
++                }
++                if (m.role === 'assistant' && m.status === 'success') {
++                  Button('保存笔记').fontSize(12.5).fontWeight(FontWeight.Medium).fontColor('#0B6E66')
++                    .backgroundColor('#E3F2EE').height(44).borderRadius(22).padding({ left: 18, right: 18 })
++                    .onClick((): void => { this.saveNote(m); }).enabled(!this.running && !this.ioBusy)
++                }
++              }
++              .alignItems(HorizontalAlign.Start).padding(14).width('100%')
++              .backgroundColor(m.status === 'failed' ? '#FFF7F4' : m.status === 'suspended' ? '#FFFBF2' : m.status === 'cancelled' ? '#F8FAFA' : '#FFFFFF')
++              .border({ width: 1, color: m.status === 'failed' ? '#F3C9BE' : m.status === 'suspended' ? '#EEDBB8' : m.status === 'cancelled' ? '#DFE7EA' : m.status === 'running' ? '#B5DCD4' : '#EBE2D2' })
++              .borderRadius({ topLeft: 6, topRight: 20, bottomLeft: 20, bottomRight: 20 })
++              .shadow({ radius: 16, color: '#120E2233', offsetX: 0, offsetY: 6 })
+             }
+-          }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+-          .backgroundColor(m.role === 'user' ? '#E9EEFF' : Color.White).borderRadius(14)
+-        }, (m: Message): string => m.id.toString() + '-' + m.status)
+-      }.width('100%')
+-    }.layoutWeight(1).width('100%')
+-    if (this.attachments.length > 0) {
+-      Scroll() {
+-        Column({ space: 8 }) {
+-          ForEach(this.attachments, (a: Attachment) => {
+-            Row({ space: 8 }) {
+-              if (a.kind === 'image') { Image(fileUri.getUriFromPath(a.preview)).width(64).height(64).objectFit(ImageFit.Contain) }
+-              Column() {
+-                Text(a.name + ' · ' + a.size + ' B').fontSize(12).maxLines(1)
+-                if (a.kind === 'text') { Text(a.text.substring(0, 120) || '空文件').fontSize(12).maxLines(3).fontColor('#667085') }
+-              }.layoutWeight(1)
+-              Button('移除').fontSize(12).onClick((): void => { this.removeAttachment(a); }).enabled(!this.running && !this.ioBusy)
+-            }.width('100%')
+-          }, (a: Attachment): string => a.id)
+-        }
+-      }.constraintSize({ maxHeight: 150 }).width('100%')
+-    }
+-    if (this.pendingUri) {
++          }, (m: Message): string => m.id.toString() + '-' + m.status)
++        }.width('100%').padding({ top: 10, bottom: 8 })
++      }.layoutWeight(1).width('100%').scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring)
++
++      if (this.attachments.length > 0) {
++        Scroll() {
++          Column({ space: 6 }) {
++            ForEach(this.attachments, (a: Attachment) => {
++              Row({ space: 10 }) {
++                if (a.kind === 'image') {
++                  Image(fileUri.getUriFromPath(a.preview)).width(48).height(48).borderRadius(10).objectFit(ImageFit.Cover)
++                } else {
++                  Row() {
++                    Text('文').fontSize(14).fontWeight(FontWeight.Bold).fontColor('#0B6E66')
++                  }.width(48).height(48).justifyContent(FlexAlign.Center).backgroundColor('#E3F2EE').borderRadius(12)
++                }
++                Column({ space: 2 }) {
++                  Text(a.name + ' · ' + a.size + ' B').fontSize(12).fontWeight(FontWeight.Medium).fontColor('#21384B')
++                    .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
++                  if (a.kind === 'text') {
++                    Text(a.text.substring(0, 120) || '空文件').fontSize(11).fontColor('#788794')
++                      .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
++                  }
++                }.layoutWeight(1).alignItems(HorizontalAlign.Start)
++                Button('移除').fontSize(11.5).fontColor('#A24833').backgroundColor('#FFF3EF').height(44).borderRadius(14)
++                  .padding({ left: 12, right: 12 })
++                  .onClick((): void => { this.removeAttachment(a); }).enabled(!this.running && !this.ioBusy)
++              }.width('100%').padding({ left: 10, right: 6, top: 6, bottom: 6 })
++                .backgroundColor('#FFFFFF').borderRadius(16).border({ width: 1, color: '#EBE2D3' })
++            }, (a: Attachment): string => a.id)
++          }
++        }.constraintSize({ maxHeight: 150 }).width('100%').scrollBar(BarState.Off).margin({ top: 8 })
++      }
++
++      if (this.pendingUri) {
++        Row({ space: 8 }) {
++          Row().width(7).height(7).borderRadius(4).backgroundColor('#D9911F')
++          Text('资料待导入').fontSize(12.5).fontWeight(FontWeight.Medium).fontColor('#6F4E0A').layoutWeight(1)
++          Button('确认导入').fontSize(12).fontColor('#FFFFFF').backgroundColor('#0E8A7C').height(44).borderRadius(14)
++            .padding({ left: 12, right: 12 })
++            .onClick((): void => { this.importPending(); }).enabled(!this.ioBusy && !this.running)
++          Button('放弃').fontSize(12).fontColor('#5C6D7C').backgroundColor('#FFFFFF').height(44).borderRadius(14)
++            .padding({ left: 12, right: 12 }).border({ width: 1, color: '#E3D9CA' })
++            .onClick((): void => { this.pendingUri = ''; this.pendingKind = ''; }).enabled(!this.ioBusy && !this.running)
++        }.width('100%').padding({ left: 12, right: 6, top: 4, bottom: 4 })
++          .backgroundColor('#FFF5E0').borderRadius(16).margin({ top: 8 })
++      }
++
+       Row({ space: 8 }) {
+-        Text('资料待导入').fontSize(12).layoutWeight(1)
+-        Button('确认导入').onClick((): void => { this.importPending(); }).enabled(!this.ioBusy && !this.running)
+-        Button('放弃').onClick((): void => { this.pendingUri = ''; this.pendingKind = ''; }).enabled(!this.ioBusy && !this.running)
++        Row({ space: 5 }) {
++          Image($r('app.media.ic_image')).width(18).height(18)
++          Text('图片').fontSize(12.5).fontWeight(FontWeight.Medium).fontColor('#2D4A5E')
++        }.height(44).padding({ left: 12, right: 12 }).backgroundColor('#FFFFFF').borderRadius(14)
++          .border({ width: 1, color: '#E8DFD1' })
++          .opacity(!this.running && !this.ioBusy && this.mode === 0 ? 1 : 0.4)
++          .onClick((): void => { this.select('image'); }).enabled(!this.running && !this.ioBusy && this.mode === 0)
++        Row({ space: 5 }) {
++          Image($r('app.media.ic_file')).width(18).height(18)
++          Text('文件').fontSize(12.5).fontWeight(FontWeight.Medium).fontColor('#2D4A5E')
++        }.height(44).padding({ left: 12, right: 12 }).backgroundColor('#FFFFFF').borderRadius(14)
++          .border({ width: 1, color: '#E8DFD1' })
++          .opacity(!this.running && !this.ioBusy && this.mode === 0 ? 1 : 0.4)
++          .onClick((): void => { this.select('text'); }).enabled(!this.running && !this.ioBusy && this.mode === 0)
++        Blank()
++        Row({ space: 5 }) {
++          Image(this.showLogs ? $r('app.media.ic_log_white') : $r('app.media.ic_log')).width(18).height(18)
++          Text(this.showLogs ? '收起日志' : '日志').fontSize(12.5).fontWeight(FontWeight.Medium)
++            .fontColor(this.showLogs ? '#FFFFFF' : '#2D4A5E')
++        }.height(44).padding({ left: 12, right: 12 }).borderRadius(14)
++          .backgroundColor(this.showLogs ? '#14384B' : '#FFFFFF')
++          .border({ width: 1, color: this.showLogs ? '#14384B' : '#E8DFD1' })
++          .onClick((): void => { this.showLogs = !this.showLogs; })
++      }.width('100%').margin({ top: 8 })
++
++      if (this.showLogs) {
++        Column({ space: 6 }) {
++          Row({ space: 6 }) {
++            Row().width(6).height(6).borderRadius(3).backgroundColor('#39C2A8')
++            Text('运行日志').fontSize(10.5).fontWeight(FontWeight.Bold).fontColor('#9FD9CF').letterSpacing(1)
++            Blank()
++            Text(this.logs.length + ' 条').fontSize(10).fontColor('#6F97A0')
++          }.width('100%').alignItems(VerticalAlign.Center)
++          Scroll() {
++            Text(this.logs.join('\n') || '尚无任务日志').fontSize(10.5).lineHeight(16).fontColor('#C7E6DF')
++              .copyOption(CopyOptions.LocalDevice).width('100%')
++          }.height(64).width('100%').scrollBar(BarState.Off)
++        }
++        .width('100%').padding({ left: 12, right: 12, top: 9, bottom: 8 })
++          .backgroundColor('#0F2233').borderRadius(16).margin({ top: 8 })
+       }
+-    }
+-    Row({ space: 8 }) {
+-      Button('图片').onClick((): void => { this.select('image'); }).enabled(!this.running && !this.ioBusy && this.mode === 0)
+-      Button('文件').onClick((): void => { this.select('text'); }).enabled(!this.running && !this.ioBusy && this.mode === 0)
+-      Button(this.showLogs ? '收起日志' : '日志').onClick((): void => { this.showLogs = !this.showLogs; })
+-    }.width('100%')
+-    if (this.showLogs) {
+-      Scroll() { Text(this.logs.join('\n') || '尚无任务日志').fontSize(11).copyOption(CopyOptions.LocalDevice).width('100%') }
+-        .height(80).width('100%')
+-    }
+-    Row({ space: 8 }) {
+-      TextInput({ text: this.input, placeholder: this.mode === 0 ? '输入资料问题' : this.mode === 1 ? '例如：打开计算器，计算 12 × 34' : '输入要交给电脑 DSH 的任务' })
+-        .enterKeyType(EnterKeyType.Send).onSubmit((): void => { this.send(); })
+-        .onChange((value: string): void => { this.input = value; }).layoutWeight(1).enabled(!this.running && !this.ioBusy)
+-      if (this.running) { Button('停止').backgroundColor('#B42318').onClick((): void => { this.stop(); }) }
+-      else { Button('发送').onClick((): void => { this.send(); }).enabled(!this.ioBusy && this.input.trim().length > 0) }
+-    }.width('100%')
++
++      Row({ space: 8 }) {
++        TextInput({ text: this.input, placeholder: this.running ? '任务执行中，请稍候…' : this.mode === 0 ? '输入资料问题' : this.mode === 1 ? '例如：打开计算器，计算 12 × 34' : '输入要交给电脑 DSH 的任务' })
++          .enterKeyType(EnterKeyType.Send).onSubmit((): void => { this.send(); })
++          .onChange((value: string): void => { this.input = value; })
++          .fontSize(14.5).fontColor('#162C3E').placeholderColor('#93A0AC').placeholderFont({ size: 13.5 })
++          .caretColor('#0E8A7C').backgroundColor('#FFFFFF').borderRadius(16).height(50)
++          .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E4DACC' })
++          .layoutWeight(1).enabled(!this.running && !this.ioBusy)
++        if (this.running) {
++          Button('停止').fontSize(14.5).fontWeight(FontWeight.Bold).fontColor('#FFFFFF').backgroundColor('#D9533F')
++            .height(50).borderRadius(16).padding({ left: 18, right: 18 })
++            .shadow({ radius: 12, color: '#33D9533F', offsetX: 0, offsetY: 5 })
++            .onClick((): void => { this.stop(); })
++        } else {
++          Button('发送').fontSize(14.5).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
++            .backgroundColor(this.input.trim().length > 0 && !this.ioBusy ? '#0E8A7C' : '#A7C9C2')
++            .height(50).borderRadius(16).padding({ left: 20, right: 20 })
++            .shadow({ radius: this.input.trim().length > 0 && !this.ioBusy ? 12 : 0, color: '#330E8A7C', offsetX: 0, offsetY: 5 })
++            .onClick((): void => { this.send(); }).enabled(!this.ioBusy && this.input.trim().length > 0)
++        }
++      }.width('100%').margin({ top: 8 })
++    }.layoutWeight(1).width('100%')
+   }
+ 
+   @Builder
+   private notesPage() {
+     Scroll() {
+-      Column({ space: 12 }) {
+-        Text('本地笔记 · ' + this.notes.length + ' / 50').fontSize(18).width('100%')
+-        if (this.notes.length === 0) { Text('在回复下方点击“保存笔记”。笔记与资料副本保存在本机。').fontColor('#667085') }
++      Column({ space: 10 }) {
++        Row({ space: 10 }) {
++          Column({ space: 3 }) {
++            Text('本地笔记').fontSize(20).fontWeight(FontWeight.Bold).fontColor('#13293D')
++            Text('保存在本机 · 最多 50 条').fontSize(11.5).fontColor('#788693')
++          }.alignItems(HorizontalAlign.Start).layoutWeight(1)
++          Row() {
++            Text(this.notes.length.toString()).fontSize(17).fontWeight(FontWeight.Bold).fontColor('#0B6E66')
++            Text(' / 50').fontSize(11).fontColor('#75929A')
++          }.padding({ left: 12, right: 12, top: 8, bottom: 8 }).backgroundColor('#E0F1EC').borderRadius(16)
++        }.width('100%').alignItems(VerticalAlign.Center).margin({ bottom: 2 })
++        if (this.notes.length === 0) {
++          Column({ space: 8 }) {
++            Row() {
++              Image($r('app.media.ic_tab_note_on')).width(26).height(26)
++            }.width(56).height(56).justifyContent(FlexAlign.Center).backgroundColor('#E0F1EC').borderRadius(18)
++            Text('还没有笔记').fontSize(15).fontWeight(FontWeight.Bold).fontColor('#183348')
++            Text('在回复下方点击“保存笔记”。\n笔记与资料副本保存在本机。')
++              .fontSize(12.5).lineHeight(20).fontColor('#6C7C8A').textAlign(TextAlign.Center)
++          }.width('100%').padding({ left: 16, right: 16, top: 28, bottom: 28 })
++            .backgroundColor('#FFFFFF').borderRadius(22).border({ width: 1, color: '#ECE3D5' })
++        }
+         ForEach(this.notes, (note: Note) => {
+           Column({ space: 10 }) {
+-            Text(new Date(note.createdAt).toLocaleString()).fontSize(12).fontColor('#667085')
+-            Text(note.text).width('100%').copyOption(CopyOptions.LocalDevice)
+-            Text('关联资料：' + (note.attachments.map((a: Attachment): string => a.name).join('、') || '无')).fontSize(12)
+-            Row({ space: 10 }) {
+-              Button('继续问资料').onClick((): void => { this.restoreNote(note); }).enabled(!this.running && !this.ioBusy)
+-              Button('删除').onClick((): void => { this.deleteNote(note); }).enabled(!this.running && !this.ioBusy)
+-            }
+-          }.padding(14).backgroundColor(Color.White).borderRadius(14).width('100%')
++            Row({ space: 6 }) {
++              Row().width(6).height(6).borderRadius(3).backgroundColor('#19A38F')
++              Text(new Date(note.createdAt).toLocaleString()).fontSize(11.5).fontColor('#788794').layoutWeight(1)
++              Text('本地').fontSize(10).fontWeight(FontWeight.Medium).fontColor('#0B6E66')
++                .padding({ left: 7, right: 7, top: 3, bottom: 3 }).backgroundColor('#E3F2EE').borderRadius(8)
++            }.width('100%').alignItems(VerticalAlign.Center)
++            Text(note.text).fontSize(15).lineHeight(24).fontColor('#1C3144').width('100%').copyOption(CopyOptions.LocalDevice)
++            Row({ space: 6 }) {
++              Text('关联资料').fontSize(10.5).fontWeight(FontWeight.Bold).fontColor('#7A8A97')
++              Text(note.attachments.map((a: Attachment): string => a.name).join('、') || '无')
++                .fontSize(11.5).fontColor('#42586A').layoutWeight(1).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
++            }.width('100%').padding({ left: 10, right: 10, top: 8, bottom: 8 }).backgroundColor('#F8F5EE').borderRadius(12)
++            Row({ space: 8 }) {
++              Button('继续问资料').fontSize(13).fontWeight(FontWeight.Medium).fontColor('#0B6E66')
++                .backgroundColor('#E3F2EE').height(44).borderRadius(14).layoutWeight(1)
++                .onClick((): void => { this.restoreNote(note); }).enabled(!this.running && !this.ioBusy)
++              Button('删除').fontSize(13).fontWeight(FontWeight.Medium).fontColor('#B04A33')
++                .backgroundColor('#FFF7F4').height(44).borderRadius(14).border({ width: 1, color: '#F3D3C9' }).layoutWeight(1)
++                .onClick((): void => { this.deleteNote(note); }).enabled(!this.running && !this.ioBusy)
++            }.width('100%')
++          }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
++            .backgroundColor('#FFFFFF').borderRadius(20).border({ width: 1, color: '#ECE3D5' })
+         }, (note: Note): string => note.id)
+-      }.width('100%')
+-    }.layoutWeight(1).width('100%')
++      }.width('100%').padding({ top: 2, bottom: 22 })
++    }.layoutWeight(1).width('100%').scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring)
++  }
++
++  @Builder
++  private sectionHead(no: string, title: string, desc: string) {
++    Row({ space: 8 }) {
++      Row() {
++        Text(no).fontSize(10.5).fontWeight(FontWeight.Bold).fontColor('#0B6E66')
++      }.width(26).height(26).justifyContent(FlexAlign.Center).backgroundColor('#DFF1EC').borderRadius(9)
++      Text(title).fontSize(16).fontWeight(FontWeight.Bold).fontColor('#13293D').layoutWeight(1)
++    }.width('100%').alignItems(VerticalAlign.Center)
++    Text(desc).fontSize(11.5).lineHeight(18).fontColor('#6A7B89').width('100%')
++  }
++
++  @Builder
++  private field(label: string) {
++    Text(label).fontSize(12.5).fontWeight(FontWeight.Medium).fontColor('#3E5669').width('100%').margin({ top: 2 })
+   }
+ 
+   @Builder
+   private settingsPage() {
+     Scroll() {
+-      Column({ space: 14 }) {
+-        Text('DSH 接入（电脑端 DeepSeek Harness）').fontSize(18).width('100%')
+-        Text('独立于本机模型；launch token 仅保存在本次运行内存中，不写入偏好、日志或报告。')
+-          .fontSize(12).fontColor('#667085')
+-        Text('DSH 地址').fontSize(13).fontColor('#546174').width('100%')
+-        TextInput({ text: this.dshUrl, placeholder: 'http://电脑局域网IP:3080' })
+-          .onChange((v: string): void => { this.dshUrl = v; }).enabled(!this.running && !this.ioBusy)
+-        Text('DSH launch token（仅内存）').fontSize(13).fontColor('#546174').width('100%')
+-        TextInput({ text: this.dshToken, placeholder: '本轮 DSH Host 启动 URL 中的 token' }).type(InputType.Password)
+-          .onChange((v: string): void => { this.dshToken = v; }).enabled(!this.running && !this.ioBusy)
+-        Text('DSH 会话 ID（留空则新建）').fontSize(13).fontColor('#546174').width('100%')
+-        TextInput({ text: this.dshSessionId, placeholder: '可留空，成功后自动回填' })
+-          .onChange((v: string): void => { this.dshSessionId = v; }).enabled(!this.running && !this.ioBusy)
+-        Text('DSH 工作目录（可选，电脑绝对路径）').fontSize(13).fontColor('#546174').width('100%')
+-        TextInput({ text: this.dshCwd, placeholder: '例如 F:\\work\\...\\dsh-workspace' })
+-          .onChange((v: string): void => { this.dshCwd = v; }).enabled(!this.running && !this.ioBusy)
+-        Text('模型服务').fontSize(18).width('100%')
+-        Text('服务地址').fontSize(13).fontColor('#546174').width('100%')
+-        TextInput({ text: this.modelUrl, placeholder: '服务地址，如 https://服务地址/v1' })
+-          .onChange((v: string): void => { this.modelUrl = v; }).enabled(!this.running && !this.ioBusy)
+-        Text('模型名称').fontSize(13).fontColor('#546174').width('100%')
+-        TextInput({ text: this.modelName, placeholder: '模型名称' })
+-          .onChange((v: string): void => { this.modelName = v; }).enabled(!this.running && !this.ioBusy)
+-        Text('API Key（预置课堂默认）').fontSize(13).fontColor('#546174').width('100%')
+-        TextInput({ text: this.modelKey, placeholder: 'API Key（仅内存）' }).type(InputType.Password)
+-          .onChange((v: string): void => { this.modelKey = v; }).enabled(!this.running && !this.ioBusy)
+-        Row() {
+-          Text('此模型支持图片').layoutWeight(1)
+-          Toggle({ type: ToggleType.Switch, isOn: this.vision }).onChange((v: boolean): void => { this.vision = v; })
+-            .enabled(!this.running && !this.ioBusy)
+-        }.width('100%')
+-        Text('本机 Self-HDC').fontSize(18).width('100%')
+-        Text('设备任务由 App 直接连接板端 hdcd，无需电脑调试桥。默认 127.0.0.1:8710（表示开发板自身）。')
+-          .fontSize(12).fontColor('#667085')
+-        Text('Self-HDC 地址').fontSize(13).fontColor('#546174').width('100%')
+-        TextInput({ text: this.bridgeUrl, placeholder: '127.0.0.1:8710' })
+-          .onChange((v: string): void => { this.bridgeUrl = v; }).enabled(!this.running && !this.ioBusy)
+-        Button('保存设置').onClick((): void => { this.saveSettings(); }).enabled(!this.running && !this.ioBusy)
+-        Text('公开接口启动检查').fontSize(18).width('100%')
+-        Text('填写已确认的目标入口。此检查只发起启动，不证明目标业务已完成。').fontSize(12).fontColor('#667085')
+-        Text('目标 bundleName').fontSize(13).fontColor('#546174').width('100%')
+-        TextInput({ text: this.targetBundle, placeholder: '目标 bundleName' })
+-          .onChange((v: string): void => { this.targetBundle = v; }).enabled(!this.running && !this.ioBusy)
+-        Text('目标 abilityName').fontSize(13).fontColor('#546174').width('100%')
+-        TextInput({ text: this.targetAbility, placeholder: '目标 abilityName' })
+-          .onChange((v: string): void => { this.targetAbility = v; }).enabled(!this.running && !this.ioBusy)
+-        Button('发起启动').onClick((): void => { this.launchApp(); }).enabled(!this.running && !this.ioBusy)
+-      }.width('100%').padding({ bottom: 20 })
+-    }.layoutWeight(1).width('100%')
++      Column({ space: 12 }) {
++        Column({ space: 3 }) {
++          Text('设置').fontSize(20).fontWeight(FontWeight.Bold).fontColor('#13293D')
++          Text('连接模型服务、本机设备与电脑端 DSH').fontSize(11.5).fontColor('#788693')
++        }.alignItems(HorizontalAlign.Start).width('100%').margin({ bottom: 2 })
++
++        Column({ space: 8 }) {
++          this.sectionHead('01', '模型服务', '用于资料问答与设备任务的视觉模型。')
++          this.field('服务地址')
++          TextInput({ text: this.modelUrl, placeholder: '服务地址，如 https://服务地址/v1' })
++            .onChange((v: string): void => { this.modelUrl = v; }).enabled(!this.running && !this.ioBusy)
++            .fontSize(15).fontColor('#162C3E').placeholderColor('#9AA6B1').placeholderFont({ size: 14 })
++            .caretColor('#0E8A7C').backgroundColor('#FAF7F1').borderRadius(14).height(48)
++            .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E7DED0' }).width('100%')
++          this.field('模型名称')
++          TextInput({ text: this.modelName, placeholder: '模型名称' })
++            .onChange((v: string): void => { this.modelName = v; }).enabled(!this.running && !this.ioBusy)
++            .fontSize(15).fontColor('#162C3E').placeholderColor('#9AA6B1').placeholderFont({ size: 14 })
++            .caretColor('#0E8A7C').backgroundColor('#FAF7F1').borderRadius(14).height(48)
++            .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E7DED0' }).width('100%')
++          this.field('API Key（预置课堂默认）')
++          TextInput({ text: this.modelKey, placeholder: 'API Key（仅内存）' }).type(InputType.Password)
++            .onChange((v: string): void => { this.modelKey = v; }).enabled(!this.running && !this.ioBusy)
++            .fontSize(15).fontColor('#162C3E').placeholderColor('#9AA6B1').placeholderFont({ size: 14 })
++            .caretColor('#0E8A7C').backgroundColor('#FAF7F1').borderRadius(14).height(48)
++            .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E7DED0' }).width('100%')
++          Row({ space: 10 }) {
++            Column({ space: 2 }) {
++              Text('此模型支持图片').fontSize(13.5).fontWeight(FontWeight.Medium).fontColor('#1B3346')
++              Text('开启后可发送图片，设备任务需要视觉模型。').fontSize(11).lineHeight(16).fontColor('#788794')
++            }.layoutWeight(1).alignItems(HorizontalAlign.Start)
++            Toggle({ type: ToggleType.Switch, isOn: this.vision }).onChange((v: boolean): void => { this.vision = v; })
++              .enabled(!this.running && !this.ioBusy).selectedColor('#0E8A7C').width(56).height(44)
++          }.width('100%').padding({ left: 12, right: 8, top: 4, bottom: 4 })
++            .backgroundColor('#F8F5EE').borderRadius(14).margin({ top: 4 }).alignItems(VerticalAlign.Center)
++        }.width('100%').padding(14).backgroundColor('#FFFFFF').borderRadius(22).border({ width: 1, color: '#EDE4D6' })
++
++        Column({ space: 8 }) {
++          this.sectionHead('02', '本机 Self-HDC', '设备任务由 App 直接连接板端 hdcd，无需电脑调试桥。默认 127.0.0.1:8710（表示开发板自身）。设备任务需要视觉模型；后台额度到期会暂停，不承诺持续保活。')
++          this.field('Self-HDC 地址')
++          TextInput({ text: this.bridgeUrl, placeholder: '127.0.0.1:8710' })
++            .onChange((v: string): void => { this.bridgeUrl = v; }).enabled(!this.running && !this.ioBusy)
++            .fontSize(15).fontColor('#162C3E').placeholderColor('#9AA6B1').placeholderFont({ size: 14 })
++            .caretColor('#0E8A7C').backgroundColor('#FAF7F1').borderRadius(14).height(48)
++            .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E7DED0' }).width('100%')
++        }.width('100%').padding(14).backgroundColor('#FFFFFF').borderRadius(22).border({ width: 1, color: '#EDE4D6' })
++
++        Button('保存设置').fontSize(15).fontWeight(FontWeight.Bold).fontColor('#FFFFFF').backgroundColor('#0E8A7C')
++          .height(50).borderRadius(16).width('100%')
++          .shadow({ radius: 12, color: '#330E8A7C', offsetX: 0, offsetY: 5 })
++          .onClick((): void => { this.saveSettings(); }).enabled(!this.running && !this.ioBusy)
++
++        Column({ space: 8 }) {
++          this.sectionHead('03', 'DSH 接入', '电脑端 DeepSeek Harness Web Host · App 直接连接，与本机模型和设备操作相互独立。launch token 仅保存在本次运行内存中，不写入偏好、日志或报告。')
++          this.field('DSH 地址')
++          TextInput({ text: this.dshUrl, placeholder: 'http://电脑局域网IP:3080' })
++            .onChange((v: string): void => { this.dshUrl = v; }).enabled(!this.running && !this.ioBusy)
++            .fontSize(15).fontColor('#162C3E').placeholderColor('#9AA6B1').placeholderFont({ size: 14 })
++            .caretColor('#0E8A7C').backgroundColor('#FAF7F1').borderRadius(14).height(48)
++            .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E7DED0' }).width('100%')
++          this.field('DSH launch token（仅内存）')
++          TextInput({ text: this.dshToken, placeholder: '本轮 DSH Host 启动 URL 中的 token' }).type(InputType.Password)
++            .onChange((v: string): void => { this.dshToken = v; }).enabled(!this.running && !this.ioBusy)
++            .fontSize(15).fontColor('#162C3E').placeholderColor('#9AA6B1').placeholderFont({ size: 14 })
++            .caretColor('#0E8A7C').backgroundColor('#FAF7F1').borderRadius(14).height(48)
++            .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E7DED0' }).width('100%')
++          this.field('DSH 会话 ID（留空则新建）')
++          TextInput({ text: this.dshSessionId, placeholder: '可留空，成功后自动回填' })
++            .onChange((v: string): void => { this.dshSessionId = v; }).enabled(!this.running && !this.ioBusy)
++            .fontSize(15).fontColor('#162C3E').placeholderColor('#9AA6B1').placeholderFont({ size: 14 })
++            .caretColor('#0E8A7C').backgroundColor('#FAF7F1').borderRadius(14).height(48)
++            .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E7DED0' }).width('100%')
++          this.field('DSH 工作目录（可选，电脑绝对路径）')
++          TextInput({ text: this.dshCwd, placeholder: '例如 F:\\work\\...\\dsh-workspace' })
++            .onChange((v: string): void => { this.dshCwd = v; }).enabled(!this.running && !this.ioBusy)
++            .fontSize(15).fontColor('#162C3E').placeholderColor('#9AA6B1').placeholderFont({ size: 14 })
++            .caretColor('#0E8A7C').backgroundColor('#FAF7F1').borderRadius(14).height(48)
++            .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E7DED0' }).width('100%')
++        }.width('100%').padding(14).backgroundColor('#FFFFFF').borderRadius(22).border({ width: 1, color: '#EDE4D6' })
++
++        Column({ space: 8 }) {
++          this.sectionHead('04', '公开接口启动检查', '填写已确认的目标入口。此检查只发起启动，不证明目标业务已完成。')
++          this.field('目标 bundleName')
++          TextInput({ text: this.targetBundle, placeholder: '目标 bundleName' })
++            .onChange((v: string): void => { this.targetBundle = v; }).enabled(!this.running && !this.ioBusy)
++            .fontSize(15).fontColor('#162C3E').placeholderColor('#9AA6B1').placeholderFont({ size: 14 })
++            .caretColor('#0E8A7C').backgroundColor('#FAF7F1').borderRadius(14).height(48)
++            .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E7DED0' }).width('100%')
++          this.field('目标 abilityName')
++          TextInput({ text: this.targetAbility, placeholder: '目标 abilityName' })
++            .onChange((v: string): void => { this.targetAbility = v; }).enabled(!this.running && !this.ioBusy)
++            .fontSize(15).fontColor('#162C3E').placeholderColor('#9AA6B1').placeholderFont({ size: 14 })
++            .caretColor('#0E8A7C').backgroundColor('#FAF7F1').borderRadius(14).height(48)
++            .padding({ left: 14, right: 14 }).border({ width: 1, color: '#E7DED0' }).width('100%')
++          Button('发起启动').fontSize(14).fontWeight(FontWeight.Medium).fontColor('#0B6E66').backgroundColor('#E3F2EE')
++            .height(46).borderRadius(15).width('100%').border({ width: 1, color: '#C4E1DA' })
++            .onClick((): void => { this.launchApp(); }).enabled(!this.running && !this.ioBusy)
++        }.width('100%').padding(14).backgroundColor('#FFFFFF').borderRadius(22).border({ width: 1, color: '#EDE4D6' })
++      }.width('100%').padding({ top: 2, bottom: 22 })
++    }.layoutWeight(1).width('100%').scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring)
++  }
++
++  @Builder
++  private navItem(label: string, index: number, iconOn: Resource, iconOff: Resource) {
++    Row({ space: 6 }) {
++      Image(this.tab === index ? iconOn : iconOff).width(20).height(20).objectFit(ImageFit.Contain)
++      Text(label).fontSize(13).fontWeight(this.tab === index ? FontWeight.Bold : FontWeight.Medium)
++        .fontColor(this.tab === index ? '#0B6E66' : '#6C7B88')
++    }
++    .layoutWeight(1).height(48).justifyContent(FlexAlign.Center).borderRadius(18)
++    .backgroundColor(this.tab === index ? '#E3F2EE' : '#00000000')
++    .onClick((): void => { this.tab = index; })
++  }
++
++  @Builder
++  private bottomNav() {
++    Row() {
++      this.navItem('对话', 0, $r('app.media.ic_tab_chat_on'), $r('app.media.ic_tab_chat_off'))
++      this.navItem('笔记', 1, $r('app.media.ic_tab_note_on'), $r('app.media.ic_tab_note_off'))
++      this.navItem('设置', 2, $r('app.media.ic_tab_set_on'), $r('app.media.ic_tab_set_off'))
++    }
++    .width('100%').height(56).padding(4).backgroundColor('#FFFFFF').borderRadius(22)
++    .border({ width: 1, color: '#ECE4D7' })
++    .shadow({ radius: 16, color: '#140E2233', offsetX: 0, offsetY: 6 })
++    .margin({ top: 8 })
+   }
+ 
+   build() {
+-    Column({ space: 12 }) {
+-      Row() {
+-        Text('ClawMate Lab').fontSize(24).fontWeight(FontWeight.Bold).fontColor('#182230').layoutWeight(1)
+-        Text(this.ioBusy ? '处理中' : this.phase).fontSize(12).fontColor('#667085')
+-      }.width('100%')
+-      Row({ space: 10 }) {
+-        Button('对话').onClick((): void => { this.tab = 0; })
+-        Button('笔记').onClick((): void => { this.tab = 1; })
+-        Button('设置').onClick((): void => { this.tab = 2; })
+-      }.width('100%')
+-      if (this.notice) { Text(this.notice).fontSize(12).fontColor('#6B4E00').width('100%').constraintSize({ maxHeight: 64 }) }
++    Column() {
++      this.appHeader()
++      if (this.notice) { this.noticeBanner() }
+       if (this.tab === 0) { this.chatPage() }
+       else if (this.tab === 1) { this.notesPage() }
+       else { this.settingsPage() }
+       if (this.tab !== 0 && this.running) {
+-        Button('停止当前任务').backgroundColor('#B42318').onClick((): void => { this.stop(); })
++        Row({ space: 10 }) {
++          Row().width(8).height(8).borderRadius(4).backgroundColor('#FFFFFF')
++          Text('有任务正在后台运行').fontSize(12.5).fontWeight(FontWeight.Medium).fontColor('#FFFFFF').layoutWeight(1)
++          Button('停止当前任务').fontSize(12.5).fontWeight(FontWeight.Bold).fontColor('#A93A25').backgroundColor('#FFFFFF')
++            .height(44).borderRadius(22).padding({ left: 14, right: 14 })
++            .onClick((): void => { this.stop(); })
++        }.width('100%').padding({ left: 14, right: 6, top: 4, bottom: 4 }).backgroundColor('#D9533F').borderRadius(16).margin({ top: 8 })
+       }
+-    }.padding(16).width('100%').height('100%').backgroundColor('#F3F5FA')
++      this.bottomNav()
++    }.padding({ left: 18, right: 18, top: 12, bottom: 8 }).width('100%').height('100%').backgroundColor('#F5F1E8')
+   }
+ }
+diff --git a/entry/src/main/resources/base/element/color.json b/entry/src/main/resources/base/element/color.json
+index fa3693e..7160ff5 100644
+--- a/entry/src/main/resources/base/element/color.json
++++ b/entry/src/main/resources/base/element/color.json
+@@ -1 +1 @@
+-{ "color": [{ "name": "start_window_background", "value": "#F3F5FA" }] }
++{ "color": [{ "name": "start_window_background", "value": "#F5F1E8" }] }

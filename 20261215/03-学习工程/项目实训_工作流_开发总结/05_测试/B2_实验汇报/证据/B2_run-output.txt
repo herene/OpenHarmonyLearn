@@ -1,0 +1,34 @@
+B2 测试开始：python-pptx 重新打开 + XML 检查；未用 PowerPoint/WPS 打开渲染（本环境无 Office）。
+  分形渲染实验汇报.pptx : exists=True size=42294
+  分形渲染实验汇报_深色主题.pptx : exists=True size=42303
+  make_pptx.py : exists=True size=29147
+  README.md : exists=True size=12855
+[PASS] B2-TC01 (AC-B2-01) 浅色原稿可被 python-pptx 打开，len(slides)==3，16:9（13.333×7.5 in） — 浅色原稿 slides=3；页面尺寸 12191695×6858000 EMU（13.333 × 7.500 in，比例 1.7777 ≈ 16:9=1.7778）
+[PASS] B2-TC02 (AC-B2-01) 深色副本可被打开，3 页，16:9 — 深色副本 slides=3；页面 12191695×6858000 EMU（比例 1.7777）
+[PASS] B2-TC03 (AC-B2-02) 三页主题顺序：第 1 页"实验设置"、第 2 页"耗时对比"、第 3 页"下一步计划" — 第1页含"实验设置"=True；第2页含"耗时对比"=True；第3页含"下一步/计划"=True
+[PASS] B2-TC04 (AC-B2-03) 第 1 页文本含 320 × 200 与迭代上限 60（"每个像素最多迭代 60 次"） — 第 1 页含 320×200=True、含 60=True、含"每像素最多迭代 60 次"式表述=True
+[PASS] B2-TC05 (AC-B2-04) 第 2 页有真实图表对象（has_chart 为真；chart_type 为柱形类 COLUMN_CLUSTERED），且页面上没有图片冒充图表 — 第 2 页 has_chart 图表数=1；chart_type=COLUMN_CLUSTERED (51)（COLUMN_CLUSTERED=True）；形状类别={"TEXT_BOX (17)": 8, "AUTO_SHAPE (1)": 2, "CHART (3)": 1, "HAS_CHART": 1, "TABLE (19)": 1}；页面图片形状=0
+[PASS] B2-TC06 (AC-B2-05) 图表类别 ["全景","局部放大"]，单系列，值 [2.03, 4.14]（±0.001），系列名含"耗时（秒）" — 类别=['全景', '局部放大']；系列数=1（单系列）；系列名="耗时（秒）"；值=[2.03, 4.14]
+[PASS] B2-TC07 (AC-B2-05) 图表有标题/单位说明（图表标题与数值轴标题含"耗时"/"秒"） — 图表标题="耗时对比：全景 vs 局部放大（秒）"；数值轴标题="耗时（秒）"（含"秒"/"耗时"）
+[PASS] B2-TC08 (AC-B2-06) 第 2 页含 2.11、2.03、4.14，且差值写成 4.14 − 2.03 = 2.11（没写反） — 第 2 页含 2.03/4.14/2.11=True；含"局部放大比全景多用 2.11 秒"=True；含"4.14 − 2.03 = 2.11"=True
+[PASS] B2-TC09 (AC-B2-07) 文本含"仅含迭代与着色"口径说明（并注明不含 USB 传输） — 含"仅含迭代与着色"=True（出现在第 [1, 2] 页）；含"不含 USB 传输"=True
+[PASS] B2-TC10 (AC-B2-08) 第 3 页为计划性内容（计划/下一步/拟/将/尚未），不把计划写成已有结果、不出现新"实测"数据 — 第 3 页计划性措辞=['计划', '下一步', '拟', '将', '尚未']；出现 2.03/4.14 仅作"前两页已完成实测"声明=['出现 2.03/4.14']
+[PASS] B2-TC11 (AC-B2-08) 第 3 页明确区分"已完成（第 1、2 页）"与"计划（本页）"（"尚未开展"等字样） — 第 3 页有"尚未开展/不是已完成/未开始"类区分表述=True
+[PASS] B2-TC12 (AC-B2-09) 深色副本 3 页：幻灯片背景为深色（近黑/深蓝，平均通道值 < 80） — 深色副本 3 页背景色=['0B1220', '0B1220', '0B1220']（平均通道值需 <80）
+[PASS] B2-TC13 (AC-B2-09) 深色副本文本为浅色（显式指定颜色的 run 中 ≥70% 平均亮度 ≥140） — 显式指定颜色的 run 共 54 个；平均亮度≥140 的浅色 run=54（100%）；示例颜色=['38BDF8', '7C8AAA', 'A9B6D0', 'F1F5F9', 'FDE68A']
+[PASS] B2-TC14 (AC-B2-09) 深色副本图表数据仍为类别 ["全景","局部放大"]、值 [2.03, 4.14] — 深色副本图表类别=['全景', '局部放大'] 值=[2.03, 4.14]（与原稿一致）
+[PASS] B2-TC15 (AC-B2-09) 深色副本内容与原稿一致（320×200、60、2.03、4.14、2.11、仅含迭代与着色、三页主题词） — 深色副本关键内容缺失=[]
+[PASS] B2-TC16 (AC-B2-10) 原稿 分形渲染实验汇报.pptx 仍存在且为浅色（背景平均通道 >200），与深色版背景不同 — 原稿背景=['FFFFFF', 'FFFFFF', 'FFFFFF']（浅色，平均通道>200）；深色背景=['0B1220', '0B1220', '0B1220']；两版背景不同=True
+[PASS] B2-TC17 (AC-B2-10) 原稿文字为深色（显式颜色 run 中 ≥60% 平均亮度 <140）——浅色主题未被深色主题改坏 — 原稿显式颜色 run=54；深色字 run=54（100%）；示例=['1D4ED8', '1F2937', '475569', '64748B', '92400E']
+[PASS] B2-TC18 (AC-B2-04) OOXML 层面：无外部关系（无外链图片/字体）；chart1.xml 为 barChart 且内嵌类别与数值 2.03/4.14 — 两份 PPTX 无 External 关系；chart1.xml 为 <c:barChart>，内嵌类别 全景/局部放大、值 2.03/4.14
+[PASS] B2-TC19 (AC-B2-11) make_pptx.py --help 正常退出并说明 --theme light|dark|both 与 --out — make_pptx.py --help rc=0；缺失=[]；含 choices light/dark/both=True
+[PASS] B2-TC20 (AC-B2-11) 临时目录运行 make_pptx.py --theme dark --out → 只生成深色文件（3 页、值 2.03/4.14、背景 0B1220），不触碰原稿 — rc=0；生成 dark_only.pptx=True；未生成浅色文件=True；stdout="已生成 [深色（副本）]：F:\\work\\OpenHarmony\\20261215\\项目实训_工作流\\05_测试\\B2_实验汇报\\证据\\_tmp_dark\\dark_only.pptx（42301 字节）（含第 2 页动画）\n数据：类别 ['全景', '局部放大']，系列 [耗时（秒）]，值 [2.03, 4.14]，差值 2.11 秒"；临时生成文件 3 页=True 值=[2.03, 4.14] 背景=0B1220
+[PASS] B2-TC21 (AC-B2-11) 临时目录运行 make_pptx.py --theme light --out → 只生成浅色文件（3 页、背景 FFFFFF） — rc=0；生成 light_only.pptx=True；未生成深色文件=True；stdout="已生成 [浅色（原稿）]：F:\\work\\OpenHarmony\\20261215\\项目实训_工作流\\05_测试\\B2_实验汇报\\证据\\_tmp_light\\light_only.pptx（42297 字节）（含第 2 页动画）\n数据：类别 ['全景', '局部放大']，系列 [耗时（秒）]，值 [2.03, 4.14]，差值 2.11 秒"；临时生成文件 3 页=True 背景=FFFFFF
+[PASS] B2-TC22 (AC-B2-11) README 说明核心/拓展、主题切换（--theme light/dark）、动效未做、图表可"编辑数据"、生成命令 — README 缺失=[]；长度 7297 字符；动效段落说明=True
+[PASS] B2-TC23 (AC-B2-06) 文本校对：无 32O/20O/2.O3/4.I4 等笔误；4.14 − 2.03 = 2.11 等式存在且算术正确 — 错别字/数字笔误模式命中=[]；等式 4.14−2.03=2.11 出现=True；文本总长=1125 字符
+[PASS] B2-TC24 (AC-B2-05) 第 2 页数据表为可编辑表格且含 全景/局部放大 与 2.03/4.14（与图表数据一致） — 第 2 页表格=[[['视角', '耗时（秒）'], ['全景', '2.03'], ['局部放大', '4.14']]]
+[PASS] B2-TC25 (AC-B2-11) 动画存在性：浅/深两版第 2 页含 <p:timing>/<p:tnLst>，第 1/3 页不加动画 — 浅色: 第2页timing=True 第1页timing=False 第3页timing=False；深色: 第2页timing=True 第1页timing=False 第3页timing=False
+[PASS] B2-TC26 (AC-B2-11) 按讲解顺序：图表用 <p:bldChart bld="category">（类别 全景→局部放大 依次出现）；3 个点击组目标 = 图表 / 差值卡 / 数据表 — bldChart(bld=category)=True；clickEffect=3；withEffect=0；spid 目标 chart=6 diff=7 table=12 均出现=True
+[PASS] B2-TC27 (AC-B2-11) 动画结构：3 个入口效果（set visibility + animEffect fade），挂在 mainSeq 的 3 个"点击触发"组上 — animEffect=3、p:set=3、style.visibility=3、presetClass=entr=3、mainSeq=True、indefinite 触发组=3、fade=3
+[PASS] B2-TC28 (AC-B2-11) 对照：make_pptx.py --no-anim 生成无 <p:timing> 的版本（可回退），图表数据仍为 2.03/4.14 — rc=0；--no-anim 后 timing=False；3 页=True；值=[2.03, 4.14]
+[PASS] B2-TC29 (AC-B2-11) OOXML 合法性：重新打开 pptx 正常；slide2 子元素顺序为 cSld → clrMapOvr → timing — slide2 子元素顺序=['cSld', 'clrMapOvr', 'timing']；重新打开成功、3 页

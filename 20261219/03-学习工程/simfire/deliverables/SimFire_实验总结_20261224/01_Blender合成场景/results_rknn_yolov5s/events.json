@@ -1,0 +1,95 @@
+{
+  "backend": {
+    "name": "rknn_yolo",
+    "available": true,
+    "description": "Vendor RKNN YOLOv5s on RK3588 NPU; COCO person only, NO fire/smoke class.",
+    "partial": true,
+    "frame_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "anchor": {
+    "lat0_deg": 31.230416,
+    "lon0_deg": 121.473701,
+    "heading_deg": 0.0,
+    "status": "simulated_anchor"
+  },
+  "units": "metres; +X east,+Y north,+Z up",
+  "coordinate_status": "simulated_scene",
+  "events": [
+    {
+      "event_id": "EV-01",
+      "track_id": 1,
+      "label": "person",
+      "first_frame": 0,
+      "last_frame": 11,
+      "first_time_s": 0.0,
+      "last_time_s": 5.5,
+      "duration_s": 5.5,
+      "detection_count": 12,
+      "mean_conf": 0.274,
+      "max_conf": 0.393,
+      "map_xyz": [
+        2.1975924336510775,
+        2.5384140896430787,
+        0.9076065510056109
+      ],
+      "geo": {
+        "lat": 31.2304388,
+        "lon": 121.4737241,
+        "alt_m": 0.908,
+        "status": "simulated_anchor"
+      },
+      "position_source": "pointcloud_bbox_depth_cluster_centroid",
+      "mean_point_count": 1687.8,
+      "localization_quality": "good",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "event_id": "EV-02",
+      "track_id": 2,
+      "label": "person",
+      "first_frame": 7,
+      "last_frame": 7,
+      "first_time_s": 3.5,
+      "last_time_s": 3.5,
+      "duration_s": 0.0,
+      "detection_count": 1,
+      "mean_conf": 0.196,
+      "max_conf": 0.196,
+      "map_xyz": null,
+      "geo": null,
+      "position_source": "none",
+      "mean_point_count": 0,
+      "localization_quality": "unknown",
+      "frames": [
+        7
+      ]
+    }
+  ],
+  "notes": "All positions are in the synthetic local map; lat/lon use a explicitly simulated anchor. No real camera, LiDAR or GNSS was used."
+}

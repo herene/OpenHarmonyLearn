@@ -1,0 +1,11 @@
+{
+  "position_ned": [
+    -52.0,
+    0.0,
+    -0.03
+  ],
+  "yaw_ned": 3.141592653589793,
+  "takeoff_height_m": 2.0,
+  "position_source": "user selected Town05 road start",
+  "note": "shared exploration/navigation start; no target coordinates"
+}

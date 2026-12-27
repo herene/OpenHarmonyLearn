@@ -1,0 +1,43 @@
+{
+  "binary": "Client/ohscrcpy_server",
+  "sha256": "2fad7027557c301735b50f989664cb7cbff8d9f30b1b3e0ec3cb655d4e7560d6",
+  "sdk": {
+    "apiVersion": "23",
+    "displayName": "Native",
+    "meta": {
+      "metaVersion": "3.0.0"
+    },
+    "path": "native",
+    "releaseType": "Release",
+    "version": "6.1.0.35"
+  },
+  "sources": {
+    "server\\src\\capture_wrapper.cpp": "658448e1bf05251412e8b3c3d66118ea0ea70e8cae08840789c98d5082662fdc",
+    "server\\src\\codec_wrapper.cpp": "2187cb3343f74d4b4da2dfeb5c5fce5091555a43746b863b790a8c577fd4b536",
+    "server\\src\\control_session.cpp": "a20699077828e541198529d1018da9bf65c0e942dc9b6ba9063ef4191b1508c8",
+    "server\\src\\logger.cpp": "ff4e6b464e3cc3f6464ad24d6f43bbd0e567a8bade0d6c3ca206cc4b8878e0fe",
+    "server\\src\\ohscrcpy_server.cpp": "217cd10d8d102e971e4258062bc1d967cebc04032db3e2ab98de2b7b2f827853"
+  },
+  "headers": {
+    "server\\include\\capture_wrapper.h": "d3a324fa595f3cf6c907b30cc22d7078cc5a747c807e6155fe219c8098362f79",
+    "server\\include\\codec_wrapper.h": "586b5bd74b5c4b2e3f8dc2d9273d8664a32c7ebf5bd496a074a9a0ad7c189b94",
+    "server\\include\\control_protocol.h": "759a63c2b9b82ccedb5c1acb3dcf642f7d19b863eabb1afa5237384b70a0305c",
+    "server\\include\\control_session.h": "d7301d080e1a20ca969283af4824ee5ccef0112007637656123b7884a39799bd",
+    "server\\include\\error_codes.h": "52d7e753970ef6db0fc217264ee1aa5aafb881dfb26f8da1e13e8cc13051b6e6",
+    "server\\include\\logger.h": "25ad37dcbc05c7cc91fce859583ddaed3bf3cbbb37428ae373cb0e63fd7c1e45",
+    "server\\include\\nv12_copy.h": "681b8f95eba3c046cd28839d9b6cf019d1f379c7241fbbd5fcfc69d27caa0f4e",
+    "server\\include\\ohos_platform_abi.h": "87356092458614c45c26abb5faf9093bc639221cae1203d8461f5341612e2dc0",
+    "server\\include\\pixel_copy.h": "2b1a4673b216127f30bff456a0b6864128c0fff52094231c8290fcba764886f8"
+  },
+  "upstream_headers_manifest_sha256": "3b1e0e3c629971130a8bf95dcc0b73e817c000240f6b6f8dfdd7e60d7ecd230a",
+  "libraries": {
+    "libbegetutil.z.so": "0577c2c107945a3c5730f5083fe916d4c534a8b97cd2849b002274227e986c7d",
+    "libc++.so": "9466fb0d933689533bdf4b4962907f3e0c0970be278bd6ccf703ffa2aea838a6",
+    "libdm.z.so": "076de136bc8d07dfd900a00db0e084f0b997f2ebdcbedadf7ba6f1851f4f2c9a",
+    "libimage_native.z.so": "d4f02ddd1f67d347c311f892995069e691197f8e88a7b7e25161a3539af3dcd8",
+    "libmmi-client.z.so": "5d97728706078d3dff1b03fa76642b1d3c3f586ad24a786052362b3bce736ab4",
+    "libmmi-util.z.so": "017e680c5e9afb954eff851f067519a00c34fc8159f4ee73acb62686b891d69f",
+    "libsurface.z.so": "82b960841282035a35017288324fe1ed597d1b33235b89e128122516bdb4a55e",
+    "libutils.z.so": "7906e15c6f72a9ba65d7e4221c8747cce9526ffa634b1380fb57fa08f57712f2"
+  }
+}

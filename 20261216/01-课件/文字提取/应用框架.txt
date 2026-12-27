@@ -1,0 +1,3673 @@
+--- slide 1 ---
+应用框架与应用开发
+--- slide 1 ---
+吴明瑜
+上海交通大学并行与分布式系统研究所
+https://ipads.se.sjtu.edu.cn
+--- slide 1 ---
+1
+--- slide 1 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 2 ---
+OpenHarmony 架构中的应用框架
+--- slide 2 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 2 ---
+2
+--- slide 2 ---
+应用框架直接支撑应用开发，并向下复用系统服务与内核能力。
+--- slide 2 ---
+应用框架（本课重点）
+--- slide 3 ---
+为什么需要应用框架？
+--- slide 3 ---
+3
+--- slide 3 ---
+最初，开发者独立完成应用开发
+除程序库外，几乎不需要额外支持
+
+动机一：图形用户界面（GUI）的需求
+美观的界面对应用成功很重要
+但实现起来并不容易
+--- slide 3 ---
+测试
+--- slide 3 ---
+形状
+颜色
+位置
+文字
+点击事件
+……
+--- slide 4 ---
+方案一：GUI 生成器
+--- slide 4 ---
+可以通过 GUI 生成器生成“界面”
+例如：Markdown 编辑器
+这对应用开发者足够了吗？
+--- slide 4 ---
+4
+--- slide 4 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 4 ---
+https://macdown.uranusjr.com/
+--- slide 5 ---
+界面背后还需要什么？
+--- slide 5 ---
+动机二：与最终用户交互
+需要处理用户输入
+个人计算机：键盘和鼠标
+移动设备：手势
+界面背后：处理程序（业务逻辑）
+据此更新界面
+例如：加入购物车、点赞或点踩视频、发送消息等
+--- slide 5 ---
+5
+--- slide 5 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 6 ---
+方案二：无状态应用
+--- slide 6 ---
+现在我们有了可交互界面
+但如果要记住用户的操作呢？
+--- slide 6 ---
+6
+--- slide 6 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 6 ---
+2.1
+今天我很
+开心，因为
+--- slide 6 ---
+重启
+--- slide 7 ---
+方案二：无状态应用
+--- slide 7 ---
+现在我们有了可交互界面
+但如果要记住用户的操作呢？
+
+动机三：持久化存储
+部分应用数据需要持久保存
+应用重启后可以重新加载
+--- slide 7 ---
+7
+--- slide 7 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 8 ---
+应用究竟需要什么？
+--- slide 8 ---
+实现应用通常需要：
+图形用户界面（GUI）
+业务逻辑
+数据存储
+应用框架应帮助开发者实现这些部分
+--- slide 8 ---
+8
+--- slide 8 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 8 ---
+测试
+--- slide 8 ---
+界面（View）
+--- slide 8 ---
+数据存储
+（Model）
+--- slide 8 ---
+业务
+逻辑
+--- slide 8 ---
+但该如何实现？
+--- slide 9 ---
+什么是应用框架？
+--- slide 9 ---
+9
+--- slide 9 ---
+应用框架是可复用的“半成品”应用，可以通过定制形成具体应用
+应用框架通常为开发者提供模块化、可复用性、可扩展性和控制反转
+--- slide 9 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 9 ---
+Fayad, Mohamed, and Douglas C. Schmidt. "Object-oriented application frameworks." Communications of the ACM 40.10 (1997): 32-38.
+--- slide 10 ---
+应用框架的特征
+--- slide 10 ---
+模块化
+用稳定接口封装易变的实现细节
+降低理解和维护现有软件的成本
+可复用性
+定义可重复用于创建新应用的通用组件
+利用领域知识提高开发效率、软件可靠性、性能与互操作性
+--- slide 10 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 10 ---
+10
+--- slide 11 ---
+应用框架的特征
+--- slide 11 ---
+可扩展性
+通过显式钩子方法允许应用扩展稳定接口
+应用只需实现自身特有的逻辑
+控制反转
+通过挂接的事件处理程序定制标准处理流程
+框架响应事件时调用钩子方法
+--- slide 11 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 11 ---
+11
+--- slide 12 ---
+典型应用与框架的结构
+--- slide 12 ---
+应用的组成
+用户界面（UI）
+UI 元素
+呈现状态并接收用户输入
+UI 逻辑
+决定如何在界面上显示状态的规则
+业务逻辑
+决定如何访问和处理数据的业务规则（如支付处理）
+数据层
+访问外部持久化系统（如数据库）的底层实现
+--- slide 12 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 12 ---
+12
+--- slide 12 ---
+https://www.bilibili.com/video/BV1DM4y1276t/
+--- slide 13 ---
+典型应用与框架的结构
+--- slide 13 ---
+应用框架的组成
+UI 编程框架
+影响开发者和最终用户体验的关键因素
+系统服务 API（如媒体、通信）
+应用管理模块
+软件包、生命周期、权限
+语言运行时
+--- slide 13 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 13 ---
+13
+--- slide 13 ---
+https://www.bilibili.com/video/BV1DM4y1276t/
+--- slide 14 ---
+最小 OpenHarmony 应用模型
+--- slide 14 ---
+Ability 类是与用户交互的入口
+AbilityStage 管理应用中同一功能模块的所有 Ability
+UIAbility 创建用于放置 UI 的窗口
+ExtensionAbility 创建用于特定场景的组件（如卡片、输入法等）
+--- slide 14 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 14 ---
+14
+--- slide 15 ---
+基于 ArkTS 框架 API 的最小 OpenHarmony 应用
+--- slide 15 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 15 ---
+15
+--- slide 15 ---
+EntryAbility.ets
+--- slide 15 ---
+模块化
+--- slide 15 ---
+可扩展性
+--- slide 15 ---
+HomePage.ets
+--- slide 15 ---
+控制反转
+--- slide 15 ---
+可复用性
+--- slide 16 ---
+GUI 应用设计
+--- slide 16 ---
+GUI 应用设计涉及：
+UI 元素和布局
+状态管理
+事件处理
+--- slide 16 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 16 ---
+16
+--- slide 17 ---
+UI元素和布局
+--- slide 17 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 17 ---
+17
+--- slide 18 ---
+UI 元素
+--- slide 18 ---
+UI 元素的类型：
+输入控件：文本框、按钮、复选框等
+导航组件：菜单、选项卡、侧边栏
+信息组件：标签、图标、进度条、通知
+容器：面板、卡片、列表
+--- slide 18 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 18 ---
+18
+--- slide 19 ---
+UI 元素
+--- slide 19 ---
+属性：定义 UI 元素的外观和行为
+例如尺寸、颜色、可见性、文本属性
+回调：由特定事件触发的事件驱动函数
+例如 onClick、onFocusChange、onTextChanged
+--- slide 19 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 19 ---
+19
+--- slide 20 ---
+Android 如何描述 UI
+--- slide 20 ---
+20
+--- slide 20 ---
+在 XML 资源文件中描述
+提供与 View 类及其子类对应的 XML 标记
+--- slide 20 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 21 ---
+Android 如何更新 UI
+--- slide 21 ---
+21
+--- slide 21 ---
+直接修改 View 树
+--- slide 21 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 21 ---
+// Click event for button1
+  public void onClick(View v) {
+    TextView textView = findViewById(R.id.textView);
+    ((ViewGroup)textView.getParent()).removeView(textView);
+  } 
+  ...
+  // Click event for button2
+  public void onClick(View v) {
+    TextView textView = findViewById(R.id.textView);
+    textView.setText("Clicked button 2");
+  }   
+  ...
+--- slide 21 ---
+点击按钮 1
+--- slide 22 ---
+直接修改 View 树
+--- slide 22 ---
+// Click event for button1
+  public void onClick(View v) {
+    TextView textView = findViewById(R.id.textView);
+    ((ViewGroup)textView.getParent()).removeView(textView);
+  } 
+  ...
+  // Click event for button2
+  public void onClick(View v) {
+    TextView textView = findViewById(R.id.textView);
+    textView.setText("Clicked button 2");
+  }   
+  ...
+--- slide 22 ---
+点击按钮 2
+--- slide 22 ---
+Android 如何更新 UI
+--- slide 22 ---
+22
+--- slide 22 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 23 ---
+Android 如何更新 UI
+--- slide 23 ---
+23
+--- slide 23 ---
+如果先点击按钮 1，再点击按钮 2，会怎样？
+--- slide 23 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 23 ---
+// Click event for button1
+  public void onClick(View v) {
+    TextView textView = findViewById(R.id.textView);
+    ((ViewGroup)textView.getParent()).removeView(textView);
+  } 
+  ...
+  // Click event for button2
+  public void onClick(View v) {
+    TextView textView = findViewById(R.id.textView);
+    textView.setText("Clicked button 2");
+  }   
+  ...
+--- slide 23 ---
+先后点击按钮 1 和 2
+--- slide 23 ---
+?
+--- slide 24 ---
+Android UI 开发小结
+--- slide 24 ---
+通过 XML 或程序定义 UI
+转换为树形结构（View 树）
+
+应用可以直接修改 View 树
+可在运行时灵活定义新布局
+但容易出现正确性问题
+--- slide 24 ---
+24
+--- slide 24 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 24 ---
+“命令式 UI”
+--- slide 25 ---
+声明式 UI
+--- slide 25 ---
+声明式 UI 支持动态定义 UI 元素
+声明中可以使用变量和控制结构
+新的 UI 状态会自动更新 UI 元素
+例如 expandedSection
+--- slide 25 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 25 ---
+25
+--- slide 26 ---
+声明式 UI：界面由状态决定
+--- slide 26 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 26 ---
+26
+--- slide 26 ---
+UI ≈ build(state)
+--- slide 26 ---
+给定当前状态，描述此刻应该出现的界面
+--- slide 26 ---
+inspected = false
+--- slide 26 ---
+inspected = true
+--- slide 26 ---
+这是理解模型；实际的 build() 调用和界面更新由 ArkUI 框架管理
+--- slide 27 ---
+声明式 UI 的优点
+--- slide 27 ---
+自动更新 UI：
+简化 UI 逻辑，无需手动更新元素，减少错误和不一致
+可维护性：
+UI 与逻辑在同一种语言中紧密编写，降低访问 UI 资源的代码复杂度
+--- slide 27 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 27 ---
+27
+--- slide 28 ---
+声明式 UI 框架
+--- slide 28 ---
+Jetpack Compose
+2019 年公布，2021 年发布首个稳定版；此处版本为 1.4
+ArkUI
+OpenHarmony SDK 5.0起引入
+--- slide 28 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 28 ---
+28
+--- slide 29 ---
+OpenHarmony 组件
+--- slide 29 ---
+Component 是所有 UI 元素的基类
+每个 Component 对象代表屏幕上的一块矩形区域
+一些 Component 可作为其他组件的容器
+例如 Column、Row 和 Stack
+--- slide 29 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 29 ---
+29
+--- slide 30 ---
+案例：设备巡检（单设备）
+--- slide 30 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 30 ---
+30
+--- slide 30 ---
+@Entry
+--- slide 30 ---
+@Component
+--- slide 30 ---
+struct InspectionPage {
+--- slide 30 ---
+@State inspected: boolean = false;
+--- slide 30 ---
+build() {
+--- slide 30 ---
+Column({ space: 16 }) {
+--- slide 30 ---
+Text('设备 A-01')
+--- slide 30 ---
+Text(this.inspected ? '已巡检' : '待巡检')
+--- slide 30 ---
+Button(this.inspected ? '已完成' : '完成巡检')
+--- slide 30 ---
+.onClick(() => {
+--- slide 30 ---
+this.inspected = true;
+--- slide 30 ---
+})
+--- slide 30 ---
+}
+--- slide 30 ---
+}
+--- slide 30 ---
+}
+--- slide 30 ---
+点击前
+--- slide 30 ---
+点击后：@State 更新
+--- slide 31 ---
+读懂巡检页面：入口与状态
+--- slide 31 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 31 ---
+31
+--- slide 31 ---
+@Entry
+--- slide 31 ---
+@Component
+--- slide 31 ---
+struct InspectionPage {
+--- slide 31 ---
+@State inspected: boolean = false;
+--- slide 31 ---
+build() {
+--- slide 31 ---
+Column({ space: 16 }) {
+--- slide 31 ---
+Text('设备 A-01')
+--- slide 31 ---
+Text(this.inspected ? '已巡检' : '待巡检')
+--- slide 31 ---
+Button(this.inspected ? '已完成' : '完成巡检')
+--- slide 31 ---
+.onClick(() => {
+--- slide 31 ---
+this.inspected = true;
+--- slide 31 ---
+})
+--- slide 31 ---
+}
+--- slide 31 ---
+}
+--- slide 31 ---
+}
+--- slide 31 ---
+入口与状态
+--- slide 31 ---
+@Entry
+--- slide 31 ---
+这个组件是页面入口
+--- slide 31 ---
+@Component
+--- slide 31 ---
+定义可复用的 UI 组件
+--- slide 31 ---
+@State inspected
+--- slide 31 ---
+状态变化会触发界面刷新
+--- slide 31 ---
+false -> true
+--- slide 31 ---
+由待巡检切换为已巡检
+--- slide 32 ---
+读懂巡检页面：组件与事件
+--- slide 32 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 32 ---
+32
+--- slide 32 ---
+@Entry
+--- slide 32 ---
+@Component
+--- slide 32 ---
+struct InspectionPage {
+--- slide 32 ---
+@State inspected: boolean = false;
+--- slide 32 ---
+build() {
+--- slide 32 ---
+Column({ space: 16 }) {
+--- slide 32 ---
+Text('设备 A-01')
+--- slide 32 ---
+Text(this.inspected ? '已巡检' : '待巡检')
+--- slide 32 ---
+Button(this.inspected ? '已完成' : '完成巡检')
+--- slide 32 ---
+.onClick(() => {
+--- slide 32 ---
+this.inspected = true;
+--- slide 32 ---
+})
+--- slide 32 ---
+}
+--- slide 32 ---
+}
+--- slide 32 ---
+}
+--- slide 32 ---
+组件与事件
+--- slide 32 ---
+Column
+--- slide 32 ---
+把界面内容纵向排列
+--- slide 32 ---
+Text
+--- slide 32 ---
+显示设备名称和状态
+--- slide 32 ---
+Button
+--- slide 32 ---
+提供完成巡检操作
+--- slide 32 ---
+.onClick()
+--- slide 32 ---
+把 inspected 设为 true
+--- slide 33 ---
+一次点击如何更新界面
+--- slide 33 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 33 ---
+33
+--- slide 33 ---
+@Entry
+--- slide 33 ---
+@Component
+--- slide 33 ---
+struct InspectionPage {
+--- slide 33 ---
+@State inspected: boolean = false;
+--- slide 33 ---
+build() {
+--- slide 33 ---
+Column({ space: 16 }) {
+--- slide 33 ---
+Text('设备 A-01')
+--- slide 33 ---
+Text(this.inspected ? '已巡检' : '待巡检')
+--- slide 33 ---
+Button(this.inspected ? '已完成' : '完成巡检')
+--- slide 33 ---
+.onClick(() => {
+--- slide 33 ---
+this.inspected = true;
+--- slide 33 ---
+})
+--- slide 33 ---
+}
+--- slide 33 ---
+}
+--- slide 33 ---
+}
+--- slide 33 ---
+从操作到画面
+--- slide 33 ---
+01  点击按钮
+--- slide 33 ---
+用户触发 onClick
+--- slide 33 ---
+02  更新状态
+--- slide 33 ---
+inspected = true
+--- slide 33 ---
+03  重新描述 UI
+--- slide 33 ---
+build() 读取新状态
+--- slide 33 ---
+04  显示结果
+--- slide 33 ---
+状态和按钮文案一起变化
+--- slide 34 ---
+渲染控制
+--- slide 34 ---
+状态可以改变内容，也可以改变组件结构
+前面的三元表达式切换文案；if/else 选择组件分支
+ForEach 根据数据项重复创建组件
+--- slide 34 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 34 ---
+34
+--- slide 35 ---
+条件渲染：同一巡检界面
+--- slide 35 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 35 ---
+35
+--- slide 35 ---
+@Entry
+--- slide 35 ---
+@Component
+--- slide 35 ---
+struct InspectionPage {
+--- slide 35 ---
+@State inspected: boolean = false;
+--- slide 35 ---
+build() {
+--- slide 35 ---
+Column({ space: 16 }) {
+--- slide 35 ---
+Text('设备巡检')
+--- slide 35 ---
+Text('设备 A-01')
+--- slide 35 ---
+if (this.inspected) {
+--- slide 35 ---
+Text('已巡检')
+--- slide 35 ---
+Button('已完成')
+--- slide 35 ---
+} else {
+--- slide 35 ---
+Text('待巡检')
+--- slide 35 ---
+Button('完成巡检')
+--- slide 35 ---
+.onClick(() => {
+--- slide 35 ---
+this.inspected = true;
+--- slide 35 ---
+})
+--- slide 35 ---
+}
+--- slide 35 ---
+}
+--- slide 35 ---
+}
+--- slide 35 ---
+}
+--- slide 35 ---
+逻辑节选（省略样式）
+--- slide 35 ---
+false：else 分支
+--- slide 35 ---
+true：if 分支
+--- slide 36 ---
+案例：设备列表（循环渲染）
+--- slide 36 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 36 ---
+36
+--- slide 36 ---
+interface Device {
+--- slide 36 ---
+id: string;
+--- slide 36 ---
+name: string;
+--- slide 36 ---
+inspected: boolean;
+--- slide 36 ---
+}
+--- slide 36 ---
+@Entry
+--- slide 36 ---
+@Component
+--- slide 36 ---
+struct InspectionPage {
+--- slide 36 ---
+@State devices: Device[] = [
+--- slide 36 ---
+{ id: 'A-01', name: '设备 A-01', inspected: true },
+--- slide 36 ---
+{ id: 'A-02', name: '设备 A-02', inspected: false }
+--- slide 36 ---
+];
+--- slide 36 ---
+build() {
+--- slide 36 ---
+Column() {
+--- slide 36 ---
+ForEach(this.devices, (device: Device) => {
+--- slide 36 ---
+Row() {
+--- slide 36 ---
+Text(device.name)
+--- slide 36 ---
+Text(device.inspected ? '已巡检' : '待巡检')
+--- slide 36 ---
+}
+--- slide 36 ---
+}, (device: Device) => device.id)
+--- slide 36 ---
+}
+--- slide 36 ---
+}
+--- slide 36 ---
+}
+--- slide 36 ---
+巡检任务
+--- slide 36 ---
+设备 A-01
+--- slide 36 ---
+已巡检
+--- slide 36 ---
+设备 A-02
+--- slide 36 ---
+待巡检
+--- slide 36 ---
+设备 ID 保持列表项稳定
+--- slide 37 ---
+状态管理
+--- slide 37 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 37 ---
+37
+--- slide 38 ---
+状态管理
+--- slide 38 ---
+巡检数据进入界面时，会形成不同层次的表示
+持久数据：数据库中保存的巡检记录
+内存数据：当前读取或编辑的记录
+UI 状态：列表、加载和错误状态及选中项
+--- slide 38 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 38 ---
+38
+--- slide 39 ---
+状态管理
+--- slide 39 ---
+状态管理要贯通两条路径：
+读取或修改巡检记录，必要时写回数据层
+将数据整理为 UI 状态，再据此更新界面
+--- slide 39 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 39 ---
+39
+--- slide 39 ---
+谁持有 UI 状态？交互又怎样更新它？
+--- slide 40 ---
+软件设计模式
+--- slide 40 ---
+40
+--- slide 40 ---
+指导代码如何组织
+这些模式回答界面、数据与逻辑如何协作
+UI（View）：呈现数据并接收用户输入
+数据（Model）：业务数据及其操作
+协调逻辑：连接 UI 与数据
+框架提供机制，具体分工由应用设计决定
+--- slide 41 ---
+模型-视图-控制器（MVC）
+--- slide 41 ---
+经典模式（Trygve Reenskaug 于 20 世纪 70 年代末提出）
+定义 Controller 连接 Model 与 View
+示例：从事件到数据同步
+--- slide 41 ---
+41
+--- slide 42 ---
+模型-视图-控制器（MVC）
+--- slide 42 ---
+经典模式（Trygve Reenskaug 于 20 世纪 70 年代末提出）
+定义 Controller 连接 Model 与 View
+示例：从事件到数据同步
+注意：View 仍持有 Model 的引用（步骤 5）
+--- slide 42 ---
+42
+--- slide 42 ---
+仍存在耦合
+能否将它们分离？
+--- slide 43 ---
+模型-视图-展示器（MVP）
+--- slide 43 ---
+为解耦 View 与 Model 而提出的变体（20 世纪 90 年代）
+Presenter 充当 View 与 Model 之间的中介
+负责获取更新后的数据并发送给 View
+--- slide 43 ---
+43
+--- slide 44 ---
+模型-视图-展示器（MVP）
+--- slide 44 ---
+为解耦 View 与 Model 而提出的变体（20 世纪 90 年代）
+Presenter 充当 View 与 Model 之间的中介
+问题：Presenter 过于臃肿
+所有信息都要经由 Presenter 传递
+开发者还要处理细碎工作：能否把它们抽象掉？
+--- slide 44 ---
+44
+--- slide 45 ---
+模型-视图-视图模型（MVVM）
+--- slide 45 ---
+用状态驱动视图更新的一种设计模式
+ViewModel 提供界面所需的状态与操作
+绑定机制使 View 随 UI 状态变化而更新
+--- slide 45 ---
+45
+--- slide 45 ---
+业务数据从哪里来？UI 状态由谁维护？
+--- slide 46 ---
+把状态管理放进应用架构
+--- slide 46 ---
+本机记录与界面状态需要双向衔接
+数据层：读取并保存巡检记录
+UI 层：组织页面状态，渲染界面并响应交互
+--- slide 46 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 46 ---
+46
+--- slide 46 ---
+巡检记录
+--- slide 46 ---
+用户交互
+--- slide 46 ---
+UI 层
+--- slide 46 ---
+数据层
+--- slide 47 ---
+巡检记录
+--- slide 47 ---
+用户交互
+--- slide 47 ---
+UI 层概览
+--- slide 47 ---
+UI 元素：向用户呈现 UI 相关状态，并产生交互事件的可视组件
+--- slide 47 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 47 ---
+47
+--- slide 47 ---
+UI 元素
+--- slide 47 ---
+UI 层
+--- slide 47 ---
+数据层
+--- slide 47 ---
+我不想把所有数据都显示出来！
+--- slide 48 ---
+巡检记录
+--- slide 48 ---
+用户交互
+--- slide 48 ---
+UI 层概览
+--- slide 48 ---
+UI 元素：向用户呈现 UI 相关状态，并产生交互事件的可视组件
+UI 状态：当前屏幕渲染所需的数据与交互状态
+--- slide 48 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 48 ---
+48
+--- slide 48 ---
+UI 元素
+--- slide 48 ---
+UI 层
+--- slide 48 ---
+数据层
+--- slide 48 ---
+UI
+状态
+--- slide 49 ---
+巡检记录
+--- slide 49 ---
+用户交互
+--- slide 49 ---
+UI 层概览
+--- slide 49 ---
+UI 元素：向用户呈现 UI 相关状态，并产生交互事件的可视组件
+UI 状态：当前屏幕渲染所需的数据与交互状态
+--- slide 49 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 49 ---
+49
+--- slide 49 ---
+UI 元素
+--- slide 49 ---
+UI 层
+--- slide 49 ---
+数据层
+--- slide 49 ---
+谁负责生成 UI 状态？
+--- slide 49 ---
+UI
+状态
+--- slide 50 ---
+巡检记录
+--- slide 50 ---
+用户交互
+--- slide 50 ---
+UI 层概览
+--- slide 50 ---
+UI 元素：向用户呈现 UI 相关状态，并产生交互事件的可视组件
+UI 状态：当前屏幕渲染所需的数据与交互状态
+状态持有者：维护并更新 UI 状态
+--- slide 50 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 50 ---
+50
+--- slide 50 ---
+UI 元素
+--- slide 50 ---
+状态持有者
+--- slide 50 ---
+UI 层
+--- slide 50 ---
+数据层
+--- slide 50 ---
+UI
+状态
+--- slide 51 ---
+当前 App：巡检结果无法保留
+--- slide 51 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 51 ---
+51
+--- slide 51 ---
+完成巡检后
+--- slide 51 ---
+结束应用后重启
+--- slide 51 ---
+重启后，inspected 又初始化为 false
+--- slide 51 ---
+内存中的 UI 状态无法保留上次巡检结果
+--- slide 52 ---
+下一版巡检 App
+--- slide 52 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 52 ---
+52
+--- slide 52 ---
+增加本机数据层，并扩展可以呈现的信息
+--- slide 52 ---
+保存每项任务的结果与备注
+--- slide 52 ---
+启动时读取记录，重新进入仍能恢复结果
+--- slide 52 ---
+结果从“已/未巡检”扩展为“待检/正常/异常”
+--- slide 52 ---
+增加任务列表、详情编辑与异常备注
+--- slide 53 ---
+同一任务：页面状态与本机记录
+--- slide 53 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 53 ---
+53
+--- slide 53 ---
+UI 层：新版任务列表
+--- slide 53 ---
+数据层：本机记录
+--- slide 53 ---
+@State statuses[0] = "异常"
+--- slide 53 ---
+T001 · 设备 A3
+--- slide 53 ---
+status_T001
+--- slide 53 ---
+"异常"
+--- slide 53 ---
+note_T001
+--- slide 53 ---
+"A3-temp-high"
+--- slide 53 ---
+列表显示状态；备注在详情页读取
+--- slide 54 ---
+新版 App：从任务列表进入详情
+--- slide 54 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 54 ---
+54
+--- slide 54 ---
+任务列表页面
+--- slide 54 ---
+任务详情页面
+--- slide 54 ---
+→
+--- slide 54 ---
+点击设备 A3
+--- slide 54 ---
+查看各任务的当前结果
+--- slide 54 ---
+选择结果、填写备注并保存
+--- slide 55 ---
+应用架构对应：以任务详情页面为例
+--- slide 55 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 55 ---
+55
+--- slide 55 ---
+UI 元素
+--- slide 55 ---
+UI页面：显示结果、填写备注
+--- slide 55 ---
+状态持有者
+--- slide 55 ---
+Index 组件实例
+--- slide 55 ---
+openTask() / saveTask()
+--- slide 55 ---
+UI 状态
+--- slide 55 ---
+@State draftStatus
+--- slide 55 ---
+@State draftNote
+--- slide 55 ---
+←
+--- slide 55 ---
+数据层
+--- slide 55 ---
+Repository
+--- slide 55 ---
+status_T001
+--- slide 55 ---
+"异常"
+--- slide 55 ---
+note_T001
+--- slide 55 ---
+"A3-temp-high"
+--- slide 55 ---
+⇄
+--- slide 55 ---
+读/写
+--- slide 55 ---
+封装数据读写
+--- slide 56 ---
+具体代码分析：以读取为例
+--- slide 56 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 56 ---
+56
+--- slide 57 ---
+点击 A3：应用各部分如何接力
+--- slide 57 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 57 ---
+57
+--- slide 57 ---
+Repository 返回记录；Index 更新 @State；ArkUI 按状态刷新详情。
+--- slide 57 ---
+UI
+点击设备 A3
+--- slide 57 ---
+Index
+openTask
+--- slide 57 ---
+数据层
+getRecord
+--- slide 57 ---
+Index
+更新 @State
+--- slide 57 ---
+ArkUI
+渲染详情
+--- slide 58 ---
+Index 的三部分：状态、渲染与操作
+--- slide 58 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 58 ---
+58
+--- slide 58 ---
+@State statuses: string[] =
+  ['待检', '待检', '待检']
+@State selected: number = -1
+@State draftStatus: string = '待检'
+@State draftNote: string = ''
+...
+build() { ... }
+...
+private async openTask(index: number) {
+  const record = await this.repository
+    .getRecord(getContext(this), ...)
+...
+}
+--- slide 58 ---
+状态：@State
+持有列表与详情数据
+--- slide 58 ---
+渲染：build() 选择列表或详情
+--- slide 58 ---
+操作：openTask() 读取并更新状态
+--- slide 59 ---
+Index：读取记录后更新页面状态
+--- slide 59 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 59 ---
+59
+--- slide 59 ---
+private async openTask(index: number) {
+  const id = this.ids[index]
+  const record = await this.repository
+    .getRecord(getContext(this), id)
+  this.draftStatus = record.status
+  this.draftNote = record.note
+  this.selected = index
+}
+--- slide 59 ---
+index=0 对应任务 T001
+--- slide 59 ---
+持有数据层引用（Repository）， 返回 status 与 note
+--- slide 59 ---
+赋值 @State 后，由build()渲染获得结果
+--- slide 60 ---
+Repository：一种可能的数据层实现
+--- slide 60 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 60 ---
+60
+--- slide 60 ---
+export class InspectionRepository {
+  async getRecord(
+    context: Context, id: string
+  ): Promise<InspectionRecord> {
+    const store = await preferences
+      .getPreferences(
+        context, 'inspection_demo')
+    const status = await store.get(
+      `status_${id}`, '待检')
+    const note = await store.get(
+      `note_${id}`, '')
+    return { status: String(status),
+             note: String(note) }
+  }
+}
+--- slide 60 ---
+Preferences：系统内置轻量化KV
+--- slide 60 ---
+getPreferences() 异步获取 store；await 等待期间，UI 仍可响应。
+--- slide 61 ---
+数据层如何随需求扩展
+--- slide 61 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 61 ---
+61
+--- slide 61 ---
+数据源
+--- slide 61 ---
+优点 / 局限
+--- slide 61 ---
+本 App 的扩展方向
+--- slide 61 ---
+Preferences
+--- slide 61 ---
+简单轻量；难按条件查询
+--- slide 61 ---
+当前：保存任务最新状态与备注
+--- slide 61 ---
+关系型数据库
+--- slide 61 ---
+可查询历史；需维护表结构
+--- slide 61 ---
+积累巡检历史、筛选异常记录
+--- slide 61 ---
+文件
+--- slide 61 ---
+适合照片；不便按字段检索
+--- slide 61 ---
+异常留证：附现场照片
+--- slide 61 ---
+网络服务
+--- slide 61 ---
+便于共享；需处理断网与同步
+--- slide 61 ---
+多人协作、上传巡检结果
+--- slide 61 ---
+数据源可以组合；Repository 对上层提供统一访问入口。
+--- slide 62 ---
+从 Index 提取页面状态与操作
+--- slide 62 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 62 ---
+62
+--- slide 62 ---
+Index
+渲染 + 事件转发
+--- slide 62 ---
+ViewModel
+页面状态 + 操作方法
+--- slide 62 ---
+Repository
+Preferences 读写
+--- slide 62 ---
+Index 不再逐项维护 selected、draftStatus 等字段。
+ViewModel 统一维护页面状态、读取、校验和保存。
+Repository 仍独立，封装 Preferences 的键名与读写。
+--- slide 63 ---
+ViewModel：集中页面状态与操作
+--- slide 63 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 63 ---
+63
+--- slide 63 ---
+export class InspectionViewModel {
+  statuses: string[] = ['待检', '待检', '待检']
+  selected: number = -1
+  draftStatus: string = '待检'
+  draftNote: string = ''
+  private repository = new InspectionRepository()
+
+  async openTask(context: Context, index: number) {
+    const record = await this.repository
+      .getRecord(context, ...)
+    this.draftStatus = record.status
+    this.draftNote = record.note
+    this.selected = index
+  }
+}
+--- slide 63 ---
+四个页面状态
+由 ViewModel 持有
+--- slide 63 ---
+openTask() 读取记录
+并更新选中任务的草稿
+--- slide 64 ---
+Index：读取 ViewModel 状态并渲染
+--- slide 64 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 64 ---
+64
+--- slide 64 ---
+@Entry
+@Component
+struct Index {
+  @State private viewModel =
+    new InspectionViewModel()
+  build() {
+    Column() {
+      if (this.viewModel.selected < 0) {
+        ForEach(this.viewModel.statuses,
+          (status: string) => {
+            Text(status)
+          })
+      } else {
+        Text(this.viewModel.draftStatus)
+        Text(this.viewModel.draftNote)
+      }
+    }
+  }
+}
+--- slide 64 ---
+@State 持有 ViewModel
+--- slide 64 ---
+selected 决定列表或详情
+--- slide 64 ---
+列表：statuses
+详情：状态和备注
+--- slide 65 ---
+事件处理
+--- slide 65 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 65 ---
+65
+--- slide 66 ---
+事件把框架和应用逻辑连接起来
+--- slide 66 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 66 ---
+66
+--- slide 66 ---
+事件发生
+--- slide 66 ---
+用户操作
+页面生命周期
+数据发生变化
+--- slide 66 ---
+框架调用回调
+--- slide 66 ---
+监测变化
+在合适的时机调用处理函数
+--- slide 66 ---
+应用执行逻辑
+--- slide 66 ---
+更新状态
+调用数据层
+或系统能力
+--- slide 66 ---
+应用提供处理函数；调用时机由框架决定（控制反转）
+--- slide 67 ---
+一次事件处理包含什么：以按钮点击为例
+--- slide 67 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 67 ---
+67
+--- slide 67 ---
+事件源
+--- slide 67 ---
+保存按钮
+--- slide 67 ---
+回调入口
+--- slide 67 ---
+onClick()
+--- slide 67 ---
+处理者
+--- slide 67 ---
+ViewModel
+.saveTask()
+--- slide 67 ---
+处理结果
+--- slide 67 ---
+状态更新
+或持久化
+--- slide 67 ---
+事件是瞬时发生的触发
+--- slide 67 ---
+处理结果由状态持续保存并驱动界面更新
+--- slide 68 ---
+由事件影响范围决定处理者
+--- slide 68 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 68 ---
+68
+--- slide 68 ---
+只影响当前组件显示
+--- slide 68 ---
+View / 本地状态
+--- slide 68 ---
+改变页面状态或涉及业务判断
+--- slide 68 ---
+ViewModel
+--- slide 68 ---
+需要读取或保存持久化数据
+--- slide 68 ---
+Repository
+（由 ViewModel 调用）
+--- slide 69 ---
+涉及持久化的 UI 事件：保存巡检结果
+--- slide 69 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 69 ---
+69
+--- slide 69 ---
+View
+点击“保存”
+--- slide 69 ---
+ViewModel
+校验并调用数据层
+--- slide 69 ---
+Repository
+保存状态与备注
+--- slide 69 ---
+保存请求沿 View → ViewModel → Repository 传递
+--- slide 70 ---
+View：提供UI事件处理逻辑，把保存操作交给 ViewModel
+--- slide 70 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 70 ---
+70
+--- slide 70 ---
+// Index.ets：build() 中的按钮
+Button('保存').onClick(() =>
+  this.viewModel.saveTask(getContext(this)))
+--- slide 70 ---
+onClick() 注册点击回调
+--- slide 70 ---
+回调把操作交给 ViewModel
+--- slide 70 ---
+View 不直接处理保存逻辑
+--- slide 71 ---
+ViewModel：组织记录并调用数据层
+--- slide 71 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 71 ---
+71
+--- slide 71 ---
+// InspectionViewModel.ets：saveTask() 节选
+async saveTask(
+  context: Context
+): Promise<void> {
+  ...
+  await this.repository.saveRecord(
+    context, this.tasks[this.selected].id, {
+      status: this.draftStatus,
+      note: this.draftNote
+    })
+  ...
+}
+--- slide 71 ---
+selected 标识当前任务
+--- slide 71 ---
+草稿组成待保存记录
+--- slide 71 ---
+saveRecord() 交给数据层写入
+--- slide 72 ---
+Repository：封装本机记录的写入
+--- slide 72 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 72 ---
+72
+--- slide 72 ---
+export class InspectionRepository {
+  async saveRecord(
+    context: Context, id: string,
+    record: InspectionRecord
+  ): Promise<void> {
+    const store = await preferences
+      .getPreferences(context,
+        'inspection_demo')
+    await store.put(`status_${id}`,
+      record.status)
+    await store.put(`note_${id}`,
+      record.note)
+    await store.flush()
+  }
+}
+--- slide 72 ---
+getPreferences() 获取本机 KV 存储
+--- slide 72 ---
+put() 更新该任务的状态和备注
+--- slide 72 ---
+flush() 将更新写入磁盘
+--- slide 73 ---
+写入成功后，更新列表中的已保存结果
+--- slide 73 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 73 ---
+73
+--- slide 73 ---
+// InspectionViewModel.ets：saveTask() 成功分支
+const updated = this.statuses.slice()
+updated[this.selected] = this.draftStatus
+this.statuses = updated
+this.selected = -1
+--- slide 73 ---
+API 9 的 @State
+不追踪深层数组元素
+--- slide 73 ---
+slice() 复制数组
+赋回 statuses 后刷新
+--- slide 73 ---
+更新的API版本
+可追踪数组元素
+直接修改，无需复制
+--- slide 74 ---
+保存巡检结果：从详情返回列表
+--- slide 74 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 74 ---
+74
+--- slide 74 ---
+任务详情页面
+--- slide 74 ---
+任务列表页面
+--- slide 74 ---
+→
+--- slide 74 ---
+点击“保存”
+--- slide 74 ---
+选择结果、填写备注并保存
+--- slide 74 ---
+保存成功，自动返回列表
+--- slide 75 ---
+小结：保存案例中的调用与状态更新
+--- slide 75 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 75 ---
+75
+--- slide 75 ---
+操作请求和状态更新，沿确定方向传递
+--- slide 75 ---
+操作请求：View → ViewModel → Repository
+--- slide 75 ---
+写入完成信号：Repository → ViewModel
+--- slide 75 ---
+UI 状态：ViewModel 更新，View 读取并渲染
+--- slide 75 ---
+View 不写记录；Repository 不改界面
+--- slide 76 ---
+组件内 UI 事件：展开或收起巡检说明
+--- slide 76 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 76 ---
+76
+--- slide 76 ---
+Index.ets：状态和回调都在 View 内
+--- slide 76 ---
+@State private showGuide: boolean = false
+
+Button(this.showGuide
+  ? '收起巡检说明' : '展开巡检说明')
+  .onClick(() => {
+    this.showGuide = !this.showGuide
+  })
+
+if (this.showGuide) {
+  Text('检查设备外观、连接状态和运行参数……')
+}
+--- slide 76 ---
+运行效果
+--- slide 76 ---
+事件影响范围：当前页面显示
+--- slide 76 ---
+处理者：View 中的本地 @State
+--- slide 76 ---
+模拟器运行效果
+--- slide 76 ---
+展开后
+--- slide 76 ---
+收起后
+--- slide 76 ---
+模拟器运行效果
+--- slide 76 ---
+展开后
+--- slide 76 ---
+收起后
+--- slide 77 ---
+生命周期事件：重新进入后恢复巡检状态
+--- slide 77 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 77 ---
+77
+--- slide 77 ---
+A3 已保存为“异常”；退出并重新进入 App 后，列表仍应恢复这条记录。
+--- slide 77 ---
+保存异常记录
+--- slide 77 ---
+停止并重新进入
+--- slide 77 ---
+重新进入后
+--- slide 77 ---
+数据仍在本机，但页面必须在合适的时机重新读取。
+--- slide 78 ---
+生命周期事件由框架触发
+--- slide 78 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 78 ---
+78
+--- slide 78 ---
+Index.ets
+--- slide 78 ---
+@Entry
+@Component
+struct Index {
+  @State private viewModel =
+    new InspectionViewModel()
+
+  async onPageShow() {
+    await this.viewModel.loadRecords(
+      getContext(this)
+    )
+  }
+}
+--- slide 78 ---
+1
+--- slide 78 ---
+页面进入前台
+--- slide 78 ---
+事件来自页面生命周期
+--- slide 78 ---
+2
+--- slide 78 ---
+ArkUI 调用回调
+--- slide 78 ---
+框架调用 onPageShow()
+--- slide 78 ---
+3
+--- slide 78 ---
+View 委托加载
+--- slide 78 ---
+调用 ViewModel.loadRecords()
+--- slide 78 ---
+这里没有 onClick：调用时机由 ArkUI 决定。
+--- slide 79 ---
+生命周期回调的三个作用层次
+--- slide 79 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 79 ---
+79
+--- slide 79 ---
+先确定“谁的生命周期”，再选择回调。
+--- slide 79 ---
+应用组件  UIAbility
+--- slide 79 ---
+onCreate()   onForeground()   onBackground()   onDestroy()
+--- slide 79 ---
+系统调度应用组件，并管理窗口与前后台切换。
+--- slide 79 ---
+Stage 模型：后续展开
+--- slide 79 ---
+页面根组件  @Entry
+--- slide 79 ---
+onPageShow()   onPageHide()   onBackPress()
+--- slide 79 ---
+页面进入前台、离开前台或处理返回操作时由 ArkUI 调用。
+--- slide 79 ---
+本例
+--- slide 79 ---
+自定义组件  @Component
+--- slide 79 ---
+aboutToAppear()   aboutToDisappear()
+--- slide 79 ---
+关注组件的创建与移除。
+--- slide 79 ---
+重新进入页面时，ArkUI 调用 Index.onPageShow()，随后加载已保存记录。
+--- slide 80 ---
+读取链路：从页面回调进入数据层
+--- slide 80 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 80 ---
+80
+--- slide 80 ---
+View：onPageShow()
+--- slide 80 ---
+await this.viewModel
+  .loadRecords(
+    getContext(this)
+  )
+--- slide 80 ---
+ViewModel：loadRecords()
+--- slide 80 ---
+loaded.push(
+  await this.repository
+    .getStatus(
+      context, task.id
+    )
+)
+--- slide 80 ---
+Repository：getStatus()
+--- slide 80 ---
+return String(
+  await store.get(
+    `status_${id}`,
+    '待检'
+  )
+)
+--- slide 80 ---
+框架触发
+--- slide 80 ---
+ViewModel 决定读取哪些任务
+--- slide 80 ---
+Repository 负责存储 API
+--- slide 80 ---
+页面回调只启动加载；数据访问仍由 Repository 完成。
+--- slide 81 ---
+读取结果更新状态，界面重新渲染
+--- slide 81 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 81 ---
+81
+--- slide 81 ---
+InspectionViewModel.ets
+--- slide 81 ---
+// Repository 返回三个任务的状态
+this.statuses = loaded
+--- slide 81 ---
+Index 通过 @State 持有 viewModel
+--- slide 81 ---
+Index.ets：build() 读取新状态
+--- slide 81 ---
+Text(this.viewModel.statuses[index])
+--- slide 81 ---
+状态变化后
+重新执行相关渲染逻辑
+--- slide 81 ---
+A3 的“异常”状态来自本机
+数据层记录
+--- slide 82 ---
+外部更新事件：页面停留时自动刷新
+--- slide 82 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 82 ---
+82
+--- slide 82 ---
+新需求：应用打开期间，数据层被外部更新，任务列表自动刷新。
+--- slide 82 ---
+外部更新前
+--- slide 82 ---
+simulateExternalUpdate()
+不调用业务 ViewModel
+--- slide 82 ---
+change 通知后
+--- slide 83 ---
+外部写入与状态通知：两条链路
+--- slide 83 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 83 ---
+83
+--- slide 83 ---
+演示入口只制造数据变化；业务 ViewModel 只出现在 change 通知链路中。
+--- slide 83 ---
+演示触发路径（仅用于制造外部写入）
+--- slide 83 ---
+演示按钮
+--- slide 83 ---
+课堂触发器
+--- slide 83 ---
+独立函数
+--- slide 83 ---
+simulateExternalUpdate()
+--- slide 83 ---
+Repository
+--- slide 83 ---
+saveRecord()
+--- slide 83 ---
+Preferences
+--- slide 83 ---
+put() + flush()
+--- slide 83 ---
+应用状态通知路径（本节重点）
+--- slide 83 ---
+Preferences
+--- slide 83 ---
+触发 change
+--- slide 83 ---
+Repository
+--- slide 83 ---
+解析任务 ID 与状态
+--- slide 83 ---
+ViewModel
+--- slide 83 ---
+更新 statuses
+--- slide 83 ---
+View
+--- slide 83 ---
+重新读取并渲染
+--- slide 83 ---
+关键：ViewModel 没有发起本次写入，只接收 Repository 转换后的状态事件。
+--- slide 84 ---
+Repository 把存储变化转换为状态事件
+--- slide 84 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 84 ---
+84
+--- slide 84 ---
+InspectionRepository.ets
+--- slide 84 ---
+async observeStatusChanges(
+  context: Context,
+  listener: StatusChangeListener
+): Promise<void> {
+  const store = await preferences
+    .getPreferences(context, 'inspection_demo')
+
+  const callback = (key: string): void => {
+    if (key.startsWith('status_')) {
+      this.notifyStatusChange(store, key, listener)
+    }
+  }
+  store.on('change', callback)
+}
+
+private async notifyStatusChange(
+  store: preferences.Preferences,
+  key: string,
+  listener: StatusChangeListener
+): Promise<void> {
+  const id = key.substring('status_'.length)
+  const status = String(await store.get(key, '待检'))
+  listener(id, status)
+}
+--- slide 84 ---
+1
+--- slide 84 ---
+订阅存储变化
+--- slide 84 ---
+Preferences 在 flush() 后触发 change
+--- slide 84 ---
+2
+--- slide 84 ---
+筛选状态字段
+--- slide 84 ---
+只处理 status_ 开头的 key
+--- slide 84 ---
+3
+--- slide 84 ---
+转成领域数据
+--- slide 84 ---
+上层只收到任务 ID 和新状态
+--- slide 84 ---
+存储 key 和 Preferences API 被封装在 Repository 内部。
+--- slide 85 ---
+ViewModel 接收回调，页面管理订阅时机
+--- slide 85 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 85 ---
+85
+--- slide 85 ---
+InspectionViewModel.ets
+--- slide 85 ---
+async startObserving(context: Context): Promise<void> {
+  await this.repository.observeStatusChanges(
+    context, (id: string, status: string) => {
+    const taskIndex = this.tasks
+      .findIndex(task => task.id === id)
+    if (taskIndex < 0) return
+
+    const updated = this.statuses.slice()
+    updated[taskIndex] = status
+    this.statuses = updated
+    }
+  )
+}
+--- slide 85 ---
+Index.ets
+--- slide 85 ---
+async onPageShow() {
+  const context = getContext(this)
+  await this.viewModel.startObserving(
+    context
+  )
+  await this.viewModel.loadRecords(
+    context
+  )
+}
+
+onPageHide() {
+  this.viewModel.stopObserving()
+}
+--- slide 85 ---
+listener
+--- slide 85 ---
+作为函数传入，数据变化时由 Repository 调用
+--- slide 85 ---
+findIndex
+--- slide 85 ---
+按任务 ID 找到index（T001 → 0），ArkTS数组内置函数
+--- slide 85 ---
+页面只定义订阅的开始与结束
+--- slide 85 ---
+statuses 更新后，Index 持有的 @State viewModel 使相关渲染逻辑重新执行。
+--- slide 86 ---
+事件处理小结：来源、范围与处理者
+--- slide 86 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 86 ---
+86
+--- slide 86 ---
+事件来源
+--- slide 86 ---
+巡检 App 案例
+--- slide 86 ---
+状态范围 / 处理者
+--- slide 86 ---
+处理方向
+--- slide 86 ---
+用户业务事件
+--- slide 86 ---
+保存巡检记录
+--- slide 86 ---
+ViewModel + Repository
+--- slide 86 ---
+V → VM → M
+--- slide 86 ---
+UI 局部事件
+--- slide 86 ---
+展开 / 收起说明
+--- slide 86 ---
+View 内部状态
+--- slide 86 ---
+View 内更新
+--- slide 86 ---
+生命周期事件
+（以页面显示为例）
+--- slide 86 ---
+页面显示时加载记录
+--- slide 86 ---
+View + ViewModel
++ Repository
+--- slide 86 ---
+Framework → V → VM
+→ M → VM → V
+--- slide 86 ---
+数据变化事件
+--- slide 86 ---
+模拟外部更新 A3
+--- slide 86 ---
+Repository + ViewModel
+--- slide 86 ---
+M → VM → V
+--- slide 86 ---
+分类时先看事件来源、影响范围和状态所有者，再选择具体的框架机制。
+--- slide 87 ---
+不同事件进入对应的状态持有者
+--- slide 87 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 87 ---
+87
+--- slide 87 ---
+事件入口负责转交操作；真正维护状态的是对应的状态持有者。
+--- slide 87 ---
+UI 局部事件
+--- slide 87 ---
+展开 / 收起说明
+--- slide 87 ---
+Index 持有局部状态
+--- slide 87 ---
+@State showGuide
+--- slide 87 ---
+局部渲染
+--- slide 87 ---
+只影响说明区域
+--- slide 87 ---
+跨层事件
+--- slide 87 ---
+保存操作
+生命周期回调
+数据变化通知
+--- slide 87 ---
+InspectionViewModel
+--- slide 87 ---
+selected / draftStatus
+draftNote / statuses 等
+--- slide 87 ---
+UI State
+--- slide 87 ---
+页面按最新状态
+重新执行渲染
+--- slide 88 ---
+单向数据流约束 UI State 的更新路径
+--- slide 88 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 88 ---
+88
+--- slide 88 ---
+UI State 更新主线
+--- slide 88 ---
+Event
+--- slide 88 ---
+用户操作
+生命周期
+数据变化
+--- slide 88 ---
+状态持有者
+--- slide 88 ---
+Index 或
+InspectionViewModel
+--- slide 88 ---
+UI State
+--- slide 88 ---
+可渲染状态
+--- slide 88 ---
+View
+--- slide 88 ---
+声明式读取
+--- slide 88 ---
+数据层交互
+--- slide 88 ---
+ViewModel
+--- slide 88 ---
+业务状态持有者
+--- slide 88 ---
+Repository
+--- slide 88 ---
+持久化与变化监听
+--- slide 88 ---
+saveRecord()  →
+--- slide 88 ---
+←  change listener
+--- slide 88 ---
+“单向”约束的是 UI State 的更新路径：事件进入状态持有者，状态再流向 View。
+--- slide 89 ---
+巡检 App 的状态所有权
+--- slide 89 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 89 ---
+89
+--- slide 89 ---
+状态
+--- slide 89 ---
+所有者
+--- slide 89 ---
+访问 / 更新入口
+--- slide 89 ---
+showGuide
+--- slide 89 ---
+Index
+@State
+--- slide 89 ---
+展开 / 收起按钮
+--- slide 89 ---
+selected / draftStatus
+draftNote / statuses 等
+--- slide 89 ---
+InspectionViewModel
+--- slide 89 ---
+openTask() / saveTask()
+loadRecords() / listener
+--- slide 89 ---
+持久化 status / note
+--- slide 89 ---
+InspectionRepository
++ Preferences
+--- slide 89 ---
+loadRecord() / saveRecord()
+observeStatusChanges()
+--- slide 89 ---
+这样组织以后：
+--- slide 89 ---
+状态变化有明确路径，同一字段只有一个所有者；新事件继续交给已有状态持有者。
+--- slide 90 ---
+反面设计案例：为同一事实维护两份状态
+--- slide 90 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 90 ---
+90
+--- slide 90 ---
+新需求：任务列表显示“已检任务数”。
+--- slide 90 ---
+Index.ets：View 缓存一份显示数量
+--- slide 90 ---
+@State private inspectedCount: number = 0
+
+private refreshCount(): void {
+  this.inspectedCount = this.viewModel.statuses
+    .filter(status => status !== '待检').length
+}
+
+async onPageShow(): Promise<void> {
+  await this.viewModel.loadRecords(context)
+  this.refreshCount()
+}
+
+async save(): Promise<void> {
+  await this.viewModel.saveTask(context)
+  this.refreshCount()
+}
+--- slide 90 ---
+两个状态持有者
+--- slide 90 ---
+Index / View
+--- slide 90 ---
+@State inspectedCount
+--- slide 90 ---
+refreshCount() 手工同步
+--- slide 90 ---
+InspectionViewModel
+--- slide 90 ---
+statuses: string[]
+--- slide 90 ---
+两者都在描述：哪些任务已经完成
+--- slide 90 ---
+从这三个函数看，View仍然从ViewModel获取数据，好像没有问题？
+--- slide 91 ---
+问题：外部更新后，两份状态不再一致
+--- slide 91 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 91 ---
+91
+--- slide 91 ---
+外部更新只改变 ViewModel.statuses；View 中缓存的 inspectedCount 没有同步入口。
+--- slide 91 ---
+外部更新到达 ViewModel
+--- slide 91 ---
+listener = (id, status) => {
+  const index = this.tasks
+    .findIndex(task => task.id === id)
+
+  const next = this.statuses.slice()
+  next[index] = status
+  this.statuses = next
+  // 没有调用 View.refreshCount()
+}
+--- slide 91 ---
+任务列表页面
+--- slide 91 ---
+A1
+--- slide 91 ---
+正常
+--- slide 91 ---
+A3
+--- slide 91 ---
+正常
+--- slide 91 ---
+B2
+--- slide 91 ---
+待检
+--- slide 91 ---
+已检 1 / 3
+--- slide 91 ---
+实际应为 2 / 3
+--- slide 91 ---
+任务列表读取 statuses，所以已经刷新；统计数字读取另一份 @State，所以仍是旧值。
+--- slide 92 ---
+解决：只保存 statuses，数量按需计算
+--- slide 92 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 92 ---
+92
+--- slide 92 ---
+删除独立的 @State inspectedCount，把“已检数量”定义为 statuses 的派生值。
+--- slide 92 ---
+InspectionViewModel
+--- slide 92 ---
+statuses: string[] = [
+  '正常', '正常', '待检'
+]
+
+get inspectedCount(): number {
+  return this.statuses
+    .filter(status => status !== '待检')
+    .length
+}
+--- slide 92 ---
+唯一可变状态
+--- slide 92 ---
+ViewModel.statuses
+--- slide 92 ---
+↓
+--- slide 92 ---
+每次渲染时重新计算
+--- slide 92 ---
+任务列表
+--- slide 92 ---
+直接读取 statuses
+--- slide 92 ---
+已检 2 / 3
+--- slide 92 ---
+读取 inspectedCount
+--- slide 92 ---
+保留一个可变的事实状态；列表和统计数字都从它生成。
+--- slide 93 ---
+组件协作与状态作用域
+--- slide 93 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 93 ---
+93
+--- slide 94 ---
+任务详情变复杂：build() 持续增长
+--- slide 94 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 94 ---
+94
+--- slide 94 ---
+当前页面全部写在 Index 中；新增一块 UI，就继续向同一个 build() 添加代码。
+--- slide 94 ---
+整个页面：Index 组件
+--- slide 94 ---
+拆分前：详情分支全部写在 Index.build()
+--- slide 94 ---
+build() {
+  ...
+  // 设备标题与区域
+  Text(this.viewModel.tasks[...].device)
+  Text(this.viewModel.tasks[...].area)
+
+  // 巡检说明
+  Button(this.showGuide ? '收起巡检说明'
+                        : '展开巡检说明')
+    .onClick(() => this.showGuide = !this.showGuide)
+  if (this.showGuide) { Text('检查设备...') }
+
+  // 状态选择与备注
+  Row({ space: 10 }) {
+    Button('正常').onClick(...)
+    Button('异常').onClick(...)
+  }
+  TextInput({ text: this.viewModel.draftNote })
+
+  // 保存与返回
+  Row({ space: 10 }) {
+    Button('保存').onClick(...)
+    Button('返回').onClick(...)
+  }
+  ...
+}
+--- slide 94 ---
+问题：一个 build() 同时负责多块 UI，职责混杂，查找和修改代码越来越困难。
+--- slide 95 ---
+拆分组件：父组件组织数据，子组件负责渲染
+--- slide 95 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 95 ---
+95
+--- slide 95 ---
+Index 持有完整 ViewModel 并选择当前任务；子组件只描述各自的渲染。
+--- slide 95 ---
+Index（父组件）
+--- slide 95 ---
+TaskHeader
+--- slide 95 ---
+InspectionGuide
+--- slide 95 ---
+Index：保留 ViewModel，只负责组织组件
+--- slide 95 ---
+@State private viewModel =
+  new InspectionViewModel()
+
+build() {
+  ...
+  TaskHeader({ ... })
+  InspectionGuide({ ... })
+  ...
+}
+--- slide 95 ---
+暂时省略状态同步装饰器
+--- slide 95 ---
+TaskHeader：读取字段并渲染
+--- slide 95 ---
+@Component
+struct TaskHeader {
+  device: string
+  area: string
+
+  build() {
+    Text(this.device)
+    Text(this.area)
+  }
+}
+--- slide 95 ---
+InspectionGuide：根据状态渲染
+--- slide 95 ---
+@Component
+struct InspectionGuide {
+  expanded: boolean
+
+  build() {
+    Button(this.expanded ?
+      '收起巡检说明' :
+      '展开巡检说明')
+    if (this.expanded) {
+      Text('检查设备外观...')
+    }
+  }
+}
+--- slide 95 ---
+子组件已经知道如何渲染；父级数据变化后，ArkUI 怎样把新值同步给子组件？
+--- slide 96 ---
+@Prop：父组件向子组件单向同步
+--- slide 96 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 96 ---
+96
+--- slide 96 ---
+TaskHeader 只需要 device 和 area，无需持有完整 ViewModel。
+--- slide 96 ---
+父组件：从 ViewModel 选择并传入字段
+--- slide 96 ---
+TaskHeader({
+  device:
+    this.viewModel.tasks[...].device,
+  area:
+    this.viewModel.tasks[...].area
+})
+--- slide 96 ---
+子组件：用 @Prop 声明父级输入
+--- slide 96 ---
+@Component
+struct TaskHeader {
+  @Prop device: string
+  @Prop area: string
+
+  build() {
+    Text(this.device)
+    Text(this.area)
+  }
+}
+--- slide 96 ---
+ViewModel.tasks[...]
+--- slide 96 ---
+Index 选择字段
+--- slide 96 ---
+@Prop 单向同步
+--- slide 96 ---
+TaskHeader 重绘
+--- slide 96 ---
+补充：子组件也需要写回父级状态时，使用 @Link
+--- slide 96 ---
+@State selectedStatus: string = '待检'
+StatusSelector({ status: $selectedStatus })
+--- slide 96 ---
+@Link status: string
+Button('正常').onClick(() => this.status = '正常')
+--- slide 96 ---
+selectedStatus 仍是唯一状态源。若状态只属于子组件，使用子组件自己的 @State。
+--- slide 97 ---
+新需求：按区域筛选任务
+--- slide 97 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 97 ---
+97
+--- slide 97 ---
+任务列表视图和任务详情视图都需要显示当前选择。
+--- slide 97 ---
+Index：筛选状态仍由一个 Page 持有
+--- slide 97 ---
+@State currentArea: string = '全部区域'
+
+Button('园区东区')
+  .onClick(() =>
+    this.currentArea = '园区东区')
+
+build() {
+  if (this.selected < 0) {
+    TaskList({ ... })
+  } else {
+    TaskDetail({ ... })
+  }
+}
+--- slide 97 ---
+列表和详情仍是 Index Page 内的两种界面状态。
+--- slide 98 ---
+问题：不同组件各自定义 @State，会得到两份状态
+--- slide 98 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 98 ---
+98
+--- slide 98 ---
+TaskFilter 和 TaskSummary 都声明 currentArea 时，修改其中一份不会更新另一份。
+--- slide 98 ---
+TaskFilter
+--- slide 98 ---
+@Component
+struct TaskFilter {
+  @State currentArea =
+    '园区东区'
+  ...
+}
+--- slide 98 ---
+TaskSummary
+--- slide 98 ---
+@Component
+struct TaskSummary {
+  @State currentArea =
+    '全部区域'
+  ...
+}
+--- slide 98 ---
+没有共享关系
+--- slide 98 ---
+两个 @State 是两个状态源，需要显式建立共享关系。
+--- slide 99 ---
+LocalStorage：UIAbility 内的共享状态
+--- slide 99 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 99 ---
+99
+--- slide 99 ---
+EntryAbility 创建共享实例，远离父子传参链的组件可以连接同一个 currentArea。
+--- slide 99 ---
+EntryAbility：创建共享状态
+--- slide 99 ---
+private storage = new LocalStorage()
+
+onCreate() {
+  this.storage.setOrCreate(
+    'currentArea', '全部区域')
+}
+
+windowStage.loadContent(
+  'pages/Index', this.storage)
+--- slide 99 ---
+两个组件连接同一个键
+--- slide 99 ---
+@Component
+struct TaskFilter {
+  @LocalStorageLink('currentArea')
+  currentArea: string
+}
+
+@Component
+struct TaskSummary {
+  @LocalStorageLink('currentArea')
+  currentArea: string
+}
+--- slide 99 ---
+TaskFilter ⇄ LocalStorage.currentArea ⇄ TaskSummary
+--- slide 100 ---
+API 12+：状态管理 V2 追踪内部变化
+--- slide 100 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 100 ---
+100
+--- slide 100 ---
+回到 statuses：V1 通过替换数组引用触发刷新；V2 可以直接修改元素。
+--- slide 100 ---
+当前案例：V1 状态管理
+--- slide 100 ---
+class InspectionViewModel {
+  statuses: string[] = [...]
+
+  updateStatus(index: number,
+               status: string) {
+    const next = this.statuses.slice()
+    next[index] = status
+    this.statuses = next
+  }
+}
+
+@State private viewModel =
+  new InspectionViewModel()
+--- slide 100 ---
+扩展：V2 状态管理
+--- slide 100 ---
+@ObservedV2
+class InspectionViewModel {
+  @Trace statuses: string[] = [...]
+
+  updateStatus(index: number,
+               status: string) {
+    this.statuses[index] = status
+  }
+}
+
+@ComponentV2
+struct Index {
+  @Local viewModel =
+    new InspectionViewModel()
+}
+--- slide 100 ---
+V2 改变状态追踪方式：直接修改 statuses[index] 也能触发更新。
+分层职责不变：ViewModel 仍然显式调用 Repository 读写持久化数据。
+--- slide 101 ---
+小结：从声明式 UI 到完整应用
+--- slide 101 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 101 ---
+101
+--- slide 101 ---
+巡检 App 从一个页面逐步扩展为包含状态、数据和事件的完整应用。
+--- slide 101 ---
+1
+--- slide 101 ---
+声明式 UI
+--- slide 101 ---
+用 build() 描述状态对应的界面；状态变化后，ArkUI 重新执行渲染逻辑。
+--- slide 101 ---
+2
+--- slide 101 ---
+状态与数据
+--- slide 101 ---
+页面状态负责当前显示；Repository 隔离 Preferences 等持久化数据源。
+--- slide 101 ---
+3
+--- slide 101 ---
+应用分层
+--- slide 101 ---
+View 负责渲染，ViewModel 集中页面状态和操作，Repository 负责数据读写。
+--- slide 101 ---
+4
+--- slide 101 ---
+事件处理
+--- slide 101 ---
+点击、生命周期和外部更新进入相应的状态持有者，再驱动界面变化。
+--- slide 101 ---
+5
+--- slide 101 ---
+状态作用域
+--- slide 101 ---
+根据影响范围选择 @State、@Prop、LocalStorage / AppStorage，并保持单一状态来源。
+--- slide 101 ---
+应用框架提供组件、状态、生命周期和通信机制；
+应用开发者决定数据模型、状态所有权和业务规则。
+--- slide 102 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 102 ---
+102
+--- slide 102 ---
+执行抽象
+--- slide 102 ---
+框架如何启动、切换、恢复和管理应用能力
+--- slide 103 ---
+从状态管理到执行管理
+--- slide 103 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 103 ---
+103
+--- slide 103 ---
+第一部分回答“界面如何随数据变化”；第二部分回答“应用能力如何被系统运行”。
+--- slide 103 ---
+状态管理
+--- slide 103 ---
+状态放在哪里
+谁可以修改状态
+状态变化如何驱动 UI
+--- slide 103 ---
+执行抽象
+--- slide 103 ---
+运行哪个组件
+创建还是复用实例
+如何进入、退出与恢复
+--- slide 103 ---
+完整应用既需要状态结构，也需要系统可调度的执行结构。
+--- slide 104 ---
+回顾：一个 Page 的两种界面状态
+--- slide 104 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 104 ---
+104
+--- slide 104 ---
+Index.build() 根据 selected 渲染任务列表或任务详情。
+--- slide 104 ---
+Index组件/ Index.build()
+--- slide 104 ---
+任务列表视图
+--- slide 104 ---
+selected 改变
+--- slide 104 ---
+任务详情视图
+--- slide 104 ---
+界面内容发生变化，但系统只看到同一个 EntryAbility。
+--- slide 105 ---
+新需求：任务详情需要独立启动
+--- slide 105 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 105 ---
+105
+--- slide 105 ---
+巡检员可以从任务列表、通知或设备二维码直接打开指定任务。
+--- slide 105 ---
+任务列表
+点击设备 A3
+--- slide 105 ---
+系统通知
+任务 A3 待处理
+--- slide 105 ---
+扫描二维码
+taskId = T001
+--- slide 105 ---
+可被系统定位的
+任务详情能力
+--- slide 105 ---
+新的需求需要一个可独立定位、启动和管理的执行组件。
+--- slide 106 ---
+拆分：列表能力与任务详情能力
+--- slide 106 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 106 ---
+106
+--- slide 106 ---
+在本例中，任务列表与任务详情分别成为可独立启动的能力，任务标识随请求传递。
+--- slide 106 ---
+EntryAbility
+--- slide 106 ---
+系统主入口
+
+Index Page
+任务列表视图
+--- slide 106 ---
+TaskDetailAbility
+--- slide 106 ---
+可独立启动
+
+TaskDetail Page
+任务详情视图
+--- slide 106 ---
+启动请求
+taskId = T001
+--- slide 106 ---
+系统需要独立定位、启动和管理生命周期时拆 UIAbility；仅切换显示内容则可以不拆分。
+--- slide 107 ---
+Ability：系统管理的执行组件
+--- slide 107 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 107 ---
+107
+--- slide 107 ---
+UIAbility 是带 UI 的 Ability，把一项有界面能力暴露为系统可以管理的执行组件。
+--- slide 107 ---
+Page 负责界面
+--- slide 107 ---
+build() 与组件树
+界面状态和事件
+声明式渲染
+--- slide 107 ---
+UIAbility 负责执行边界
+--- slide 107 ---
+系统定位与启动
+生命周期和 Context
+窗口与任务管理
+--- slide 107 ---
+当前设计中一个 UIAbility 承载一个主要 Page，但框架并不强制一一对应。
+--- slide 108 ---
+真实应用示例：微信首页与朋友圈
+--- slide 108 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 108 ---
+108
+--- slide 108 ---
+朋友圈既是相对独立的业务功能，也可能成为分享、通知或链接的进入目标。
+--- slide 108 ---
+微信首页
+LauncherUI
+--- slide 108 ---
+为什么会拆成组件？
+--- slide 108 ---
+工程边界
+朋友圈业务相对独立
+代码、状态与资源单独维护
+
+系统边界
+可作为启动请求目标
+系统管理生命周期与状态恢复
+并记录调用与返回
+--- slide 108 ---
+朋友圈
+SnsTimeLineUI
+--- slide 108 ---
+工程模块化推动功能拆分；需要系统参与定位、启动和恢复时，再形成独立 UIAbility。
+--- slide 109 ---
+移动终端上的应用会不断改变运行状态
+--- slide 109 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 109 ---
+109
+--- slide 109 ---
+一次日常使用，会让应用经历启动、前后台切换，以及退出或被系统回收。
+--- slide 109 ---
+点击图标或通知
+--- slide 109 ---
+启动应用
+--- slide 109 ---
+按 Home 或切换应用
+--- slide 109 ---
+进入后台
+--- slide 109 ---
+从桌面或任务界面返回
+--- slide 109 ---
+回到前台
+--- slide 109 ---
+用户关闭或系统回收
+--- slide 109 ---
+退出运行
+--- slide 109 ---
+应用可能多次进入后台并返回前台；系统也可能在后台回收进程。
+--- slide 109 ---
+框架需要把这些用户与系统行为，转换为应用代码能够处理的状态变化。
+--- slide 110 ---
+用户行为如何映射到 UIAbility 生命周期
+--- slide 110 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 110 ---
+110
+--- slide 110 ---
+系统通过生命周期回调，通知 UIAbility 创建、显示、隐藏和销毁。
+--- slide 110 ---
+启动应用
+--- slide 110 ---
+onCreate()
+初始化组件
+--- slide 110 ---
+创建窗口
+--- slide 110 ---
+onWindowStageCreate()
+创建并加载界面
+--- slide 110 ---
+回到前台
+--- slide 110 ---
+onForeground()
+进入前台
+--- slide 110 ---
+切到后台
+--- slide 110 ---
+onBackground()
+进入后台
+--- slide 110 ---
+正常退出
+--- slide 110 ---
+onDestroy()
+释放组件资源
+--- slide 110 ---
+onCreate() 只在实例创建时执行；前台与后台可以多次切换。
+--- slide 110 ---
+生命周期回调用来处理执行状态与资源，不代替页面中的业务逻辑。
+--- slide 111 ---
+页面回调与组件生命周期对比
+--- slide 111 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 111 ---
+111
+--- slide 111 ---
+两者都会“重新出现”，但关注的范围不同。
+--- slide 111 ---
+Page：onPageShow()
+--- slide 111 ---
+触发：当前 Page 再次显示
+处理：读取当前页所需的巡检记录
+范围：当前 Page
+--- slide 111 ---
+UIAbility：onForeground()
+--- slide 111 ---
+触发：整个 UIAbility 回到前台
+处理：检查组件状态，按需刷新页面
+范围：整个 UIAbility
+--- slide 111 ---
+与 Page 相比，UIAbility 是系统管理的执行组件；其生命周期回调面向整个组件，影响范围通常更大。
+--- slide 112 ---
+组件启动与 Want
+--- slide 112 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 112 ---
+112
+--- slide 113 ---
+页面分离后，build() 不能再完成跳转
+--- slide 113 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 113 ---
+113
+--- slide 113 ---
+原来列表和详情都在 Index Page 中；现在它们已经属于两个独立 UIAbility。
+--- slide 113 ---
+分离前：同一个 Page
+--- slide 113 ---
+build() {
+  if (this.selected < 0) {
+    TaskList(...)
+  } else {
+    TaskDetail(...)
+  }
+}
+--- slide 113 ---
+@State selected 改变
+→ build() 重新渲染
+--- slide 113 ---
+分离后：两个执行组件
+--- slide 113 ---
+EntryAbility
+Index Page
+--- slide 113 ---
+?
+--- slide 113 ---
+TaskDetailAbility
+Detail Page
+--- slide 113 ---
+如何跳转到目标组件？
+如何把 taskId = A3 传过去？
+--- slide 113 ---
+跨组件导航不能再靠 build() 条件渲染，需要新的启动与传参机制。
+--- slide 114 ---
+拉起 UIAbility：目标与参数
+--- slide 114 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 114 ---
+114
+--- slide 114 ---
+本课将“请求系统创建或复用目标 UIAbility，并使其进入前台”简称为“拉起 UIAbility”。
+--- slide 114 ---
+EntryAbility 提供
+--- slide 114 ---
+目标组件名称
+任务标识 taskId
+必要的拉起选项
+--- slide 114 ---
+系统负责
+--- slide 114 ---
+解析目标组件
+创建或复用实例
+调度生命周期
+--- slide 114 ---
+OpenHarmony 使用 Want 表示一次 UIAbility 拉起请求。
+--- slide 115 ---
+Want 连接两个 UIAbility
+--- slide 115 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 115 ---
+115
+--- slide 115 ---
+Want 让系统定位 TaskDetailAbility，并把 taskId 交给目标组件。
+--- slide 115 ---
+EntryAbility
+Index Page
+--- slide 115 ---
+Want
+目标 + taskId
+--- slide 115 ---
+TaskDetailAbility
+--- slide 115 ---
+TaskDetail Page
+--- slide 115 ---
+调用者只描述请求，实例和生命周期由框架管理。
+--- slide 116 ---
+Want 中包含什么
+--- slide 116 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 116 ---
+116
+--- slide 116 ---
+字段分为目标、意图、数据和执行控制四类。
+--- slide 116 ---
+类别
+--- slide 116 ---
+常见字段
+--- slide 116 ---
+作用
+--- slide 116 ---
+目标
+--- slide 116 ---
+bundleName / abilityName
+--- slide 116 ---
+显式定位组件
+--- slide 116 ---
+意图
+--- slide 116 ---
+action / entities
+--- slide 116 ---
+描述希望完成的动作
+--- slide 116 ---
+数据
+--- slide 116 ---
+parameters / uri / type
+--- slide 116 ---
+传递参数或资源标识
+--- slide 116 ---
+控制
+--- slide 116 ---
+flags
+--- slide 116 ---
+影响拉起和任务行为
+--- slide 116 ---
+不需要的字段可以省略；字段组合决定使用显式 Want 还是隐式 Want。
+--- slide 117 ---
+显式 Want：直接拉起 TaskDetailAbility
+--- slide 117 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 117 ---
+117
+--- slide 117 ---
+巡检 App 知道目标组件，因此直接填写 bundleName 和 abilityName。
+--- slide 117 ---
+Index.openTask()
+--- slide 117 ---
+const want: Want = {
+  bundleName:
+    'edu.sjtu.groundinspection',
+  abilityName: 'TaskDetailAbility',
+  parameters: {
+    taskId: task.id
+  }
+}
+await context.startAbility(want)
+--- slide 117 ---
+调用者只做两件事
+--- slide 117 ---
+构造 Want
+调用 startAbility()
+
+目标解析、实例管理和前后台切换由框架完成。
+--- slide 118 ---
+调用 startAbility() 后发生什么
+--- slide 118 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 118 ---
+118
+--- slide 118 ---
+系统框架负责解析 Want、调度实例并触发生命周期；
+应用代码负责在 WindowStage 中加载 Page。
+--- slide 118 ---
+1
+解析 Want
+找到 TaskDetailAbility
+--- slide 118 ---
+2
+根据 launchType
+创建或复用实例
+--- slide 118 ---
+3
+传入 Want
+触发生命周期
+--- slide 118 ---
+4
+框架创建 WindowStage
+应用加载 TaskDetail Page
+--- slide 119 ---
+目标 UIAbility 接收 Want
+--- slide 119 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 119 ---
+119
+--- slide 119 ---
+新建实例时进入 onCreate()；复用已有实例时进入 onNewWant()。
+--- slide 119 ---
+TaskDetailAbility
+--- slide 119 ---
+onCreate(want: Want) {
+  this.updateTask(want)
+}
+
+onNewWant(want: Want) {
+  this.updateTask(want)
+}
+
+onWindowStageCreate(windowStage) {
+  windowStage.loadContent(
+    'pages/TaskDetail',
+    this.detailStorage)
+}
+--- slide 119 ---
+TaskDetailAbility 的职责
+--- slide 119 ---
+读取 Want 中的 taskId
+写入详情页的 LocalStorage
+创建窗口并加载 TaskDetail Page
+--- slide 119 ---
+同一个参数解析函数同时服务新建实例和复用实例。
+--- slide 120 ---
+结果：TaskDetailAbility 显示设备 A3
+--- slide 120 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 120 ---
+120
+--- slide 120 ---
+Want 中的 taskId 已转换为 TaskDetail Page 所需的界面状态。
+--- slide 120 ---
+Want.parameters
+--- slide 120 ---
+taskId = T001（设备 A3）
+
+ViewModel 定位任务
+Repository 读取记录
+Page 渲染任务详情
+--- slide 120 ---
+abilityName = TaskDetailAbility
+pagePath = pages/TaskDetail
+--- slide 121 ---
+隐式 Want：只描述希望完成的动作
+--- slide 121 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 121 ---
+121
+--- slide 121 ---
+调用者不绑定具体应用，由系统匹配能够处理请求的组件。
+--- slide 121 ---
+查看巡检附件
+--- slide 121 ---
+const want: Want = {
+  action: 'ohos.want.action.viewData',
+  uri: attachmentUri,
+  type: 'image/jpeg'
+}
+await context.startAbility(want)
+--- slide 121 ---
+调用者表达的是
+--- slide 121 ---
+“查看这张 JPEG 图片”
+
+而不是
+“拉起某个固定图片应用”
+--- slide 121 ---
+隐式 Want 降低调用者与目标应用之间的耦合。
+--- slide 122 ---
+系统如何匹配隐式 Want
+--- slide 122 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 122 ---
+122
+--- slide 122 ---
+目标组件在配置中声明自己能够处理的 action、URI 和数据类型。
+--- slide 122 ---
+Want
+action + uri + type
+--- slide 122 ---
+框架匹配
+module.json5 skills
+--- slide 122 ---
+候选 UIAbility
+或选择器
+--- slide 122 ---
+显式 Want 由调用者定位；隐式 Want 由框架根据能力声明定位。
+--- slide 123 ---
+显式 Want 与隐式 Want
+--- slide 123 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 123 ---
+123
+--- slide 123 ---
+两种形式解决的是不同的协作关系。
+--- slide 123 ---
+比较
+--- slide 123 ---
+显式 Want
+--- slide 123 ---
+隐式 Want
+--- slide 123 ---
+目标
+--- slide 123 ---
+指定 bundleName 与 abilityName
+--- slide 123 ---
+指定 action / uri / type
+--- slide 123 ---
+耦合
+--- slide 123 ---
+调用者知道目标组件
+--- slide 123 ---
+调用者只知道能力需求
+--- slide 123 ---
+适合
+--- slide 123 ---
+应用内部固定流程
+--- slide 123 ---
+跨应用通用动作
+--- slide 123 ---
+结果
+--- slide 123 ---
+直接拉起目标
+--- slide 123 ---
+系统匹配或让用户选择
+--- slide 123 ---
+“任务详情”使用显式 Want；“打开图片附件”更适合隐式 Want。
+--- slide 124 ---
+Want 的数据与安全边界
+--- slide 124 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 124 ---
+124
+--- slide 124 ---
+Want 负责传递拉起组件所需的信息，不应成为任意数据通道。
+--- slide 124 ---
+传什么
+--- slide 124 ---
+小型参数放 parameters
+文件或资源使用 URI
+大对象留在数据层
+--- slide 124 ---
+谁能调用
+--- slide 124 ---
+应用内部组件可设 exported: false
+跨应用组件需要显式暴露
+敏感能力继续检查权限
+--- slide 124 ---
+Want 描述一次执行请求；持久数据和访问控制仍有独立职责。
+--- slide 125 ---
+Mission 与任务管理
+--- slide 125 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 125 ---
+125
+--- slide 126 ---
+新问题：关闭任务详情以后，返回到哪里
+--- slide 126 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 126 ---
+126
+--- slide 126 ---
+系统拉起 TaskDetailAbility 时，还要记住用户从哪个执行上下文进入。
+--- slide 126 ---
+EntryAbility
+Index Page
+--- slide 126 ---
+TaskDetailAbility
+TaskDetail Page
+--- slide 126 ---
+结束查看任务详情后（如点击“返回”键），应恢复此前的任务列表及其界面状态。
+--- slide 126 ---
+返回关系属于系统任务上下文，不能由目标组件自行猜测。
+--- slide 127 ---
+Mission：从 UIAbility 调用到系统任务记录
+--- slide 127 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 127 ---
+127
+--- slide 127 ---
+一个 Mission 只包含一个 AbilityRecord；多个 Mission 由 MissionList 按顺序组织。
+--- slide 127 ---
+UIAbility 调用关系
+--- slide 127 ---
+EntryAbility
+--- slide 127 ---
+任务列表
+--- slide 127 ---
+TaskDetailAbility
+--- slide 127 ---
+任务详情
+--- slide 127 ---
+startAbility(want)
+目标：TaskDetailAbility
+参数：taskId = T001
+--- slide 127 ---
+系统记录
+--- slide 127 ---
+MissionList 中的对应关系
+--- slide 127 ---
+栈顶（当前 Mission）
+--- slide 127 ---
+Mission：TaskDetailAbility
+--- slide 127 ---
+AbilityRecord：TaskDetailAbility
+Want：taskId = T001    运行状态：前台
+--- slide 127 ---
+返回后显示下一个 Mission
+--- slide 127 ---
+Mission：EntryAbility
+--- slide 127 ---
+AbilityRecord：EntryAbility
+Want：应用入口    运行状态：后台
+--- slide 127 ---
+应用发起 UIAbility 调用；系统为每个 UIAbility 维护 Mission，并通过 MissionList 保留返回关系。
+--- slide 128 ---
+首次拉起：MissionList 如何变化
+--- slide 128 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 128 ---
+128
+--- slide 128 ---
+首次拉起 TaskDetailAbility 时，系统创建实例，并为该实例创建 Mission。
+--- slide 128 ---
+拉起前
+--- slide 128 ---
+MissionList
+--- slide 128 ---
+Mission：EntryAbility
+--- slide 128 ---
+当前位于顶部
+--- slide 128 ---
+startAbility(want)
+--- slide 128 ---
+创建实例
+创建 Mission
+--- slide 128 ---
+拉起后
+--- slide 128 ---
+MissionList
+--- slide 128 ---
+Mission：TaskDetailAbility
+--- slide 128 ---
+新 Mission，加入顶部
+--- slide 128 ---
+Mission：EntryAbility
+--- slide 128 ---
+原 Mission，仍然保留
+--- slide 128 ---
+首次拉起时，系统创建 TaskDetailAbility 实例及其 Mission，并将该 Mission 加入 MissionList 顶部。
+--- slide 129 ---
+返回：MissionList 如何变化
+--- slide 129 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 129 ---
+129
+--- slide 129 ---
+TaskDetailAbility 调用 terminateSelf() 后，系统结束实例并移除对应 Mission。
+--- slide 129 ---
+返回前
+--- slide 129 ---
+MissionList
+--- slide 129 ---
+Mission：TaskDetailAbility
+--- slide 129 ---
+当前位于顶部
+--- slide 129 ---
+Mission：EntryAbility
+--- slide 129 ---
+仍在下层保留
+--- slide 129 ---
+terminateSelf()
+--- slide 129 ---
+结束实例
+移除对应 Mission
+--- slide 129 ---
+返回后
+--- slide 129 ---
+MissionList
+--- slide 129 ---
+Mission：EntryAbility
+--- slide 129 ---
+重新成为顶部，恢复前台
+--- slide 129 ---
+EntryAbility 的 Mission 仍在 MissionList 中，因此系统可以恢复此前的任务列表界面。
+--- slide 130 ---
+重复拉起：创建新实例还是复用已有实例
+--- slide 130 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 130 ---
+130
+--- slide 130 ---
+目标 UIAbility 已经存在时，OpenHarmony 使用 launchType 选择实例策略。
+--- slide 130 ---
+模式
+--- slide 130 ---
+实例策略
+--- slide 130 ---
+典型场景
+--- slide 130 ---
+singleton
+--- slide 130 ---
+应用内复用唯一实例
+--- slide 130 ---
+主入口、单一任务详情界面
+--- slide 130 ---
+multiton
+--- slide 130 ---
+允许多个实例并存
+--- slide 130 ---
+多个独立文档或任务
+--- slide 130 ---
+specified
+--- slide 130 ---
+由应用返回实例标识
+--- slide 130 ---
+按账号、会话或对象复用
+--- slide 130 ---
+launchType 是组件实例策略，不是业务数据的保存策略。
+--- slide 131 ---
+singleton：重复拉起时复用实例
+--- slide 131 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 131 ---
+131
+--- slide 131 ---
+TaskDetailAbility 配置为 singleton，新的拉起请求交给已有实例。
+--- slide 131 ---
+module.json5
+--- slide 131 ---
+{
+  "name": "TaskDetailAbility",
+  "srcEntry": "./ets/taskdetailability/TaskDetailAbility.ets",
+  "launchType": "singleton",
+  "exported": false
+}
+--- slide 131 ---
+重复点击“打开任务详情”
+--- slide 131 ---
+不再创建第二个实例
+已有实例收到 onNewWant()
+详情状态更新为新任务
+--- slide 131 ---
+复用实例时仍要处理新的 Want，不能只在 onCreate() 读取参数。
+--- slide 132 ---
+两种多实例策略：multiton 与 specified
+--- slide 132 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 132 ---
+132
+--- slide 132 ---
+一个按拉起次数创建实例，一个按业务对象确定复用边界。
+--- slide 132 ---
+multiton
+--- slide 132 ---
+按拉起次数区分实例
+
+类比场景：邮件客户端
+每次“写邮件”都打开新的草稿窗口
+--- slide 132 ---
+specified
+--- slide 132 ---
+按业务对象区分实例
+
+类比场景：文档编辑器
+同一文件复用窗口，不同文件各有窗口
+--- slide 132 ---
+multiton 适合每次都独立的操作；specified 适合每个业务对象保留一个实例。
+--- slide 133 ---
+巡检 App 的选择：复用任务详情实例
+--- slide 133 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 133 ---
+133
+--- slide 133 ---
+同一时刻只处理一个任务详情，新的 Want 更新已有 TaskDetailAbility。
+--- slide 133 ---
+A3 详情 Want
+B2 详情 Want
+网关 07 详情 Want
+--- slide 133 ---
+TaskDetailAbility
+singleton
+每次更新任务状态
+--- slide 134 ---
+无界面能力与轻量入口
+--- slide 134 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 134 ---
+134
+--- slide 135 ---
+后台工作不能写成无限循环
+--- slide 135 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 135 ---
+135
+--- slide 135 ---
+应用进入后台后，系统会限制资源；UIAbility 也不应承担长期无界面任务。
+--- slide 135 ---
+不合适的设计
+--- slide 135 ---
+onBackground() {
+  while (true) {
+    syncInspectionRecords()
+  }
+}
+--- slide 135 ---
+阻塞线程或持续占用资源
+--- slide 135 ---
+生命周期与任务需求不匹配
+--- slide 135 ---
+系统无法进行合理调度和回收
+--- slide 135 ---
+后台执行必须使用平台允许的任务或扩展机制。
+--- slide 136 ---
+两类后台任务：快速收尾与持续运行
+--- slide 136 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 136 ---
+136
+--- slide 136 ---
+应用进入后台后，按工作的持续时间和用户感知程度申请相应的执行资格。
+--- slide 136 ---
+短时任务
+--- slide 136 ---
+切到后台后完成一次快速收尾
+--- slide 136 ---
+作用：延缓应用挂起，完成正在进行的工作
+
+巡检例子：用户提交记录后立即切到后台，应用完成本次持久化并释放资源
+
+API：requestSuspendDelay()
+--- slide 136 ---
+连续任务
+--- slide 136 ---
+用户能够感知且需要持续进行的工作
+--- slide 136 ---
+作用：在系统允许的类型中持续后台运行
+
+常见例子：音乐播放、导航定位
+
+API：startBackgroundRunning()
+需要声明任务类型，并受权限与系统策略约束
+--- slide 136 ---
+两类机制授予已有应用后台执行资格，不会创建新的 Ability 组件。
+--- slide 137 ---
+服务卡片：把少量信息放到应用外
+--- slide 137 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 137 ---
+137
+--- slide 137 ---
+卡片提供轻量入口，但不复制完整应用。
+--- slide 137 ---
+巡检 App
+FormExtensionAbility
+--- slide 137 ---
+系统卡片管理服务
+刷新与路由
+--- slide 137 ---
+桌面
+显示待检数量
+--- slide 137 ---
+提供方给数据，宿主负责受限渲染，系统控制刷新频率。
+--- slide 138 ---
+巡检卡片：轻量查看与快速进入
+--- slide 138 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 138 ---
+138
+--- slide 138 ---
+用户在桌面看到待检数量，点击 A3 后通过 Want 进入应用。
+--- slide 138 ---
+桌面卡片
+--- slide 138 ---
+待检 2
+异常 0
+下一项：设备 A3
+--- slide 138 ---
+预定义 Want
+--- slide 138 ---
+bundleName
+abilityName
+parameters: { taskId: A3 }
+--- slide 138 ---
+卡片负责入口和摘要；完整业务仍在 UIAbility 中执行。
+--- slide 139 ---
+按需求选择执行抽象
+--- slide 139 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 139 ---
+139
+--- slide 139 ---
+不要为了“后台”或“轻量”而增加不必要的组件。
+--- slide 139 ---
+需求
+--- slide 139 ---
+抽象
+--- slide 139 ---
+完整交互页面
+--- slide 139 ---
+UIAbility + Page
+--- slide 139 ---
+同一 Page 内界面切换
+--- slide 139 ---
+@State / 条件渲染
+--- slide 139 ---
+启动另一组件并传参
+--- slide 139 ---
+Want
+--- slide 139 ---
+受控后台工作
+--- slide 139 ---
+BackgroundTasksKit 或特定 ExtensionAbility
+--- slide 139 ---
+桌面摘要与入口
+--- slide 139 ---
+FormExtensionAbility / 服务卡片
+--- slide 140 ---
+应用模型、包与进程
+--- slide 140 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 140 ---
+140
+--- slide 141 ---
+Module、HAP 与应用包
+--- slide 141 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 141 ---
+141
+--- slide 141 ---
+构建时的模块边界会影响部署、按需安装和 AbilityStage。
+--- slide 141 ---
+App Pack
+bundleName
+--- slide 141 ---
+Entry HAP
+主入口与核心功能
+--- slide 141 ---
+Feature HAP
+可选功能与按需安装
+--- slide 141 ---
+每个 HAP 模块拥有自己的 AbilityStage，可包含多个 UIAbility 或 ExtensionAbility。
+--- slide 141 ---
+巡检 Demo 当前只有一个 Entry HAP，EntryAbility 与 TaskDetailAbility 都在其中。
+--- slide 142 ---
+新问题：这些执行抽象如何组成一个应用？
+--- slide 142 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 142 ---
+142
+--- slide 142 ---
+卡片讲完后，我们已经见过页面、两类系统组件和 HAP 模块。
+--- slide 142 ---
+Module / HAP
+--- slide 142 ---
+构建与部署边界
+--- slide 142 ---
+UIAbility
+--- slide 142 ---
+完整界面与系统启动
+--- slide 142 ---
+FormExtensionAbility
+--- slide 142 ---
+卡片数据与轻量入口
+--- slide 142 ---
+Page
+--- slide 142 ---
+声明式 UI 内容
+--- slide 142 ---
+模块级问题
+--- slide 142 ---
+HAP 中的多个组件
+共享什么运行环境？
+--- slide 142 ---
+执行与显示问题
+--- slide 142 ---
+组件的运行状态
+如何与窗口和 Page 分离？
+--- slide 142 ---
+Stage 模型给出了这些对象在构建期和运行期的统一关系。
+--- slide 143 ---
+Stage 模型：模块、组件、窗口与页面
+--- slide 143 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 143 ---
+143
+--- slide 143 ---
+从 Application 到 Page，每一层都有明确的管理边界。
+--- slide 143 ---
+Application
+--- slide 143 ---
+Module / HAP
+--- slide 143 ---
+AbilityStage
+模块级运行环境
+--- slide 143 ---
+UIAbility
+--- slide 143 ---
+ExtensionAbility
+Form / 任务等
+--- slide 143 ---
+WindowStage
+窗口管理
+--- slide 143 ---
+Page
+--- slide 143 ---
+模块边界　　　　系统执行边界　　　　显示边界
+--- slide 143 ---
+一个 HAP 拥有一个 AbilityStage；UIAbility 通过 WindowStage 为 ArkUI Page 提供显示区域。
+--- slide 144 ---
+AbilityStage：HAP 的模块级运行环境
+--- slide 144 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 144 ---
+144
+--- slide 144 ---
+一个 Entry 或 Feature HAP 在运行期对应一个 AbilityStage 实例。
+--- slide 144 ---
+它管理什么
+--- slide 144 ---
+模块共享的 Context
+模块级资源与配置
+组件被加载前的初始化
+内存和配置变化回调
+--- slide 144 ---
+export default class MyAbilityStage
+  extends AbilityStage {
+  onCreate() { ... }
+  onConfigurationUpdated(config) { ... }
+  onMemoryLevel(level) { ... }
+}
+--- slide 144 ---
+它是不保存 Page 的 @State，
+也不用它代替 ViewModel 和 Repository。
+--- slide 144 ---
+AbilityStage 对应的是 HAP 模块边界，而不是某一个页面或某一次用户任务。
+--- slide 145 ---
+UIAbility 与 WindowStage：执行和显示分离
+--- slide 145 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 145 ---
+145
+--- slide 145 ---
+UIAbility 是系统调度单元；WindowStage 是应用进程内的窗口管理器。
+--- slide 145 ---
+UIAbility
+--- slide 145 ---
+创建 / 销毁 / 前台 / 后台
+拥有 UIAbilityContext
+可被 Want 定位和启动
+支持组件级跨端迁移与协同
+--- slide 145 ---
+1 : 1
+--- slide 145 ---
+WindowStage
+--- slide 145 ---
+持有 UIAbility 的主窗口
+为 ArkUI 提供绘制区域
+加载不同 Page
+暴露显示与交互相关事件
+--- slide 145 ---
+onWindowStageCreate(windowStage) {
+  windowStage.loadContent('pages/Index')
+}
+--- slide 145 ---
+执行状态与显示状态分离，为多设备、多窗口和跨端迁移保留了调整空间。
+--- slide 146 ---
+Page：WindowStage 中的声明式界面内容
+--- slide 146 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 146 ---
+146
+--- slide 146 ---
+Page 描述显示什么，但它不是系统启动和任务管理的基本单元。
+--- slide 146 ---
+TaskDetailAbility
+--- slide 146 ---
+WindowStage
+--- slide 146 ---
+TaskDetail Page
+--- slide 146 ---
+build()
+--- slide 146 ---
+Page 负责
+--- slide 146 ---
+@State 与 UI 状态
+build() 和组件树
+页面级显示与隐藏回调
+--- slide 146 ---
+UIAbility 负责
+--- slide 146 ---
+系统启动目标
+组件生命周期与 Context
+Mission 中的执行上下文
+--- slide 146 ---
+同一 UIAbility 可以在窗口中加载不同 Page；需要系统独立管理时才拆分 UIAbility。
+--- slide 147 ---
+Stage 模型的意义
+--- slide 147 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 147 ---
+147
+--- slide 147 ---
+这套分层既服务多设备与分布式目标，也服务复杂应用的模块化组织。
+--- slide 147 ---
+多设备与分布式
+--- slide 147 ---
+组件级跨端迁移和多端协同
+多设备与多窗口形态
+执行状态与显示窗口分离
+--- slide 147 ---
+模块化应用
+--- slide 147 ---
+HAP 对应 AbilityStage 运行环境
+统一组织 UIAbility 与 ExtensionAbility
+分离构建、执行、窗口和 UI 边界
+--- slide 147 ---
+一次启动如何落到界面
+--- slide 147 ---
+Want
+--- slide 147 ---
+UIAbility
+--- slide 147 ---
+WindowStage
+--- slide 147 ---
+Page / build()
+--- slide 147 ---
+本课主要开发本机应用，但这些抽象同时为跨设备运行和多形态显示提供基础。
+--- slide 148 ---
+进程与主线程：执行最终落到资源上
+--- slide 148 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 148 ---
+148
+--- slide 148 ---
+默认情况下，同一应用的大多数组件共享进程和主线程。
+--- slide 148 ---
+巡检应用进程
+--- slide 148 ---
+主线程
+--- slide 148 ---
+EntryAbility
+TaskDetailAbility
+--- slide 148 ---
+生命周期回调
+事件分发与 UI 渲染
+--- slide 148 ---
+转交重计算
+--- slide 148 ---
+Worker
+CPU 密集或长计算
+--- slide 148 ---
+UIAbility 生命周期和 UI 渲染默认运行在主线程；异步 I/O 不阻塞主线程，重计算交给 Worker。
+--- slide 149 ---
+执行抽象小结
+--- slide 149 ---
+上海交通大学并行与分布式系统研究所（IPADS@SJTU）
+--- slide 149 ---
+149
+--- slide 149 ---
+框架把应用代码组织成系统可以定位、调度和恢复的执行单元。
+--- slide 149 ---
+Page / WindowStage / UIAbility
+--- slide 149 ---
+分离界面、窗口与系统组件
+--- slide 149 ---
+Want
+--- slide 149 ---
+描述启动目标、数据和执行选项
+--- slide 149 ---
+Mission / launchType
+--- slide 149 ---
+维护任务上下文并决定实例复用
+--- slide 149 ---
+后台任务 / Extension / Form
+--- slide 149 ---
+提供受控的无界面工作和轻量入口
+--- slide 149 ---
+Module / HAP / Process
+--- slide 149 ---
+确定部署边界与运行资源
+--- slide 149 ---
+应用框架不仅帮助“画界面”，还负责把用户意图转换为可管理的应用执行。

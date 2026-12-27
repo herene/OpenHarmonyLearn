@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="834" viewBox="0 0 1160 834" role="img" aria-labelledby="title desc">
+<title id="title">拆开 planner 看 SUPER 如何从点云得到规划指令</title>
+<desc id="desc">一个 ROS 2 节点内，ROG-Map 用配准点云和里程计更新地图，状态机接收目标并安排重规划。典型计算经过引导路径搜索、走廊生成、轨迹优化与按需生成备用轨迹，最后采样已选轨迹向控制桥发送指令。</desc>
+<defs>
+<style>
+text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#162d40}
+.code{font:18px "DejaVu Sans Mono",Consolas,monospace}
+.h{font-size:22px;font-weight:700}
+.p{font-size:18px;fill:#405c70}
+.obs{font-size:17px;fill:#096b61;font-weight:600}
+.edge{stroke:#147a72;stroke-width:3;fill:none;marker-end:url(#a)}
+.card{fill:white;stroke:#afc7d3;stroke-width:1.6}
+</style>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#147a72" d="M0 0L10 5 0 10Z"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#ae531b" d="M0 0L10 5 0 10Z"/></marker>
+</defs>
+<rect width="1160" height="834" rx="20" fill="#f5f8fa"/>
+<text x="40" y="50" font-size="28" font-weight="700">planner 内部 · 从点云到规划指令</text>
+<text x="1120" y="48" class="p" text-anchor="end">STAGE 2　 /　一个 ROS 2 节点</text>
+<rect x="26" y="157" width="1108" height="568" rx="18" fill="#e7f0f5" stroke="#7595a8" stroke-width="2"/>
+<rect x="468" y="175" width="224" height="34" rx="17" fill="#264863"/>
+<text x="580" y="198" text-anchor="middle" font-size="16" style="fill:white">fsm_node　内部计算</text>
+<g text-anchor="middle">
+<text x="183" y="94" class="p">配准点云</text>
+<text x="183" y="122" class="code">/cloud_registered</text>
+<text x="436" y="94" class="p">里程计</text>
+<text x="436" y="122" class="code">/lidar_slam/odom</text>
+<text x="864" y="94" class="p">控制桥转发的目标</text>
+<text x="864" y="122" class="code">/planning/super/goal_pose</text>
+<path class="edge" d="M183 132V224"/><path class="edge" d="M436 132V224"/><path class="edge" d="M864 132V224"/>
+<rect x="59" y="227" width="486" height="123" rx="13" fill="#f2fffa" stroke="#65a99d" stroke-width="2"/>
+<text x="302" y="261" class="h">ROG-Map · 持续建图</text>
+<text x="302" y="294" class="p">用点云与位姿更新占据栅格和膨胀地图</text>
+<text x="302" y="326" class="obs">RViz　/　ROG-Map</text>
+<rect x="615" y="227" width="486" height="123" rx="13" class="card"/>
+<text x="858" y="261" class="h">FSM · 规划状态机</text>
+<text x="858" y="294" class="p">接收目标，安排首次规划与后续重规划</text>
+<text x="858" y="326" class="p">每次规划都可读取更新后的地图</text>
+<path class="edge" d="M183 350V425"/>
+<path class="edge" d="M858 350V387H298V425"/>
+<text x="161" y="393" class="p" text-anchor="end">地图</text>
+<text x="624" y="377" class="p">目标与规划请求</text>
+<rect class="card" x="59" y="429" width="295" height="132" rx="13"/>
+<rect class="card" x="409" y="429" width="295" height="132" rx="13"/>
+<rect class="card" x="759" y="429" width="342" height="132" rx="13"/>
+<path class="edge" d="M354 495H405"/><path class="edge" d="M704 495H755"/>
+<text x="206" y="466" class="h">路径搜索</text>
+<text x="206" y="499" class="p">按需用 A* 补充引导路径</text>
+<text x="206" y="534" class="obs">RViz　/　FrontendPath</text>
+<text x="556" y="466" class="h">走廊生成</text>
+<text x="556" y="499" class="p">沿引导路径构造可行区域</text>
+<text x="556" y="534" class="p">为轨迹优化提供空间约束</text>
+<text x="930" y="466" class="h">轨迹优化</text>
+<text x="930" y="499" class="p">求解随时间变化的位置与朝向</text>
+<text x="930" y="534" class="obs">RViz　/　ExpTraj</text>
+<path class="edge" d="M930 561V602"/>
+<rect class="card" x="615" y="605" width="486" height="95" rx="13"/>
+<text x="858" y="643" class="h">按需生成备用轨迹，确定执行轨迹</text>
+<text x="858" y="677" class="obs">RViz　/　BackupTraj</text>
+<path class="edge" d="M615 652H549"/>
+<rect class="card" x="59" y="605" width="486" height="95" rx="13"/>
+<text x="302" y="643" class="h">指令采样</text>
+<text x="302" y="677" class="p">按当前时刻从执行轨迹中取出参考状态</text>
+<path d="M302 700V758" fill="none" stroke="#ae531b" stroke-width="3" marker-end="url(#b)"/>
+<text x="302" y="791" class="code" style="fill:#9c4617">/planning/super/pos_cmd</text>
+<text x="302" y="818" class="p">返回控制桥</text>
+</g>
+<text x="607" y="772" class="p">框内箭头表示典型计算过程，框外标出 ROS 话题。</text>
+<text x="607" y="805" class="p">绿色文字对应 RViz 图层，可按需打开。</text>
+</svg>

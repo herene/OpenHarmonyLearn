@@ -1,0 +1,1855 @@
+DAY 2
+                                设备 A
+
+
+OH 模拟器与                                    设备 B
+
+
+多设备应用开发                                →
+                                点击传花
+
+配置虚拟网络，编写 Agent Skill，                     等待接收
+实现多台设备之间的应用协同
+
+
+
+上海交通大学 IPADS   /   2026.12.16
+01 课程导入     02 系统编译         03 虚拟组网        04 环境自动化      05 应用开发     06 击鼓传花
+
+
+
+今日课程安排
+今天以“击鼓传花”应用为例，走通从系统运行、多机组网到应用部署的完整流程
+
+ 阶段             主要内容                                  预期结果
+
+ 01 课程导入        熟悉 Agent 基本用法                         完成实验环境检查
+
+ 02 系统编译        使用 Docker 编译 OpenHarmony              生成内核与系统镜像
+
+ 03 虚拟组网        配置网桥与 TAP，启动两台虚拟机                     双机网络互通，跑通分布式计算器
+
+ 04 环境自动化       编写 oh-lab Skill                       通过 Agent 自动新增虚拟机
+
+ 05 应用开发        编译客户端，编写 oh-app Skill                 将同一份 HAP 安装到两台设备
+
+ 06 击鼓传花        对接传花服务，完成多机联调                         花朵在多台设备间循环传递
+
+
+  最终验收时需关闭 Agent，确保已部署的应用和服务能独立运行
+
+
+Day 2                                                                          03
+01 课程导入      02 系统编译   03 虚拟组网     04 环境自动化   05 应用开发    06 击鼓传花
+
+
+
+通过分布式软总线，实现多台设备之间传递 🌸
+
+
+
+          设备 A                   设备 B                   设备 C
+
+
+                       →                      →
+
+          点击传花                   等待接收                   等待接收
+
+
+
+
+  我们需要启动多台虚拟机，实现网络互联，并通过分布式软总线实现传递
+
+
+Day 2                                                              04
+01 课程导入   02 系统编译    03 虚拟组网   04 环境自动化   05 应用开发   06 击鼓传花
+
+
+
+Agent 的工作流程
+Agent 根据任务调用工具，查看执行结果后再决定下一步操作
+
+
+
+  01                   02                   03
+
+  了解环境                 修改与部署                验证效果
+  读文档、配置和现场日志，         修改页面代码并编译打包，         检查编译日志和启动状态，
+  获得环境的信息。             将签名后的 HAP 安装到        在两台设备的画面中确认
+                       指定的虚拟机               花朵能否正常传递
+
+
+
+
+  Prompt 讲清楚要什么结果，能改哪些目录，最终效果是什么
+
+
+Day 2                                                         05
+01 课程导入        02 系统编译   03 虚拟组网   04 环境自动化   05 应用开发   06 击鼓传花
+
+
+
+如何写好 Prompt
+每次只让 Agent 做一个小改动，确认效果后再继续下一步
+
+
+    发给 Agent 的任务
+
+
+    先阅读实验机 ~/eduoh 目录下的 README 和现有构建脚本
+
+    只修改我的传花工程，先在界面上显示本机 IP 和花朵，不要改动系统源码
+
+    使用现有工具链编译；安装前先列出目标设备，不要装到其他组的虚拟机上
+
+    完成后告诉我编译和启动结果，我会在 VNC 里查看实际画面
+
+
+
+
+  不要只写“帮我做个游戏”，要写清楚谁可以点击、点击后哪台设备会变化
+
+
+Day 2                                                             06
+01 课程导入        02 系统编译      03 虚拟组网     04 环境自动化        05 应用开发            06 击鼓传花
+
+
+
+实验环境与操作位置
+本次实验涉及本地 Windows、远程 Linux 服务器和 OH 虚拟机三层环境
+
+
+ 位置                  主要用途                          进入方式
+
+
+ Windows 笔记本         建立 SSH 隧道、查看远程桌面              PowerShell / Royal TS
+
+
+ Linux 宿主机           配置网桥、启动 QEMU、编译代码             SSH 登录后进入 ~/eduoh
+
+
+ OH 虚拟机              查看网卡 IP、测试互 ping、运行应用         串口 / VNC 桌面
+
+
+ HDC 客户端             连接目标设备、安装 HAP、启动应用            在宿主机执行 hdc.sh
+
+
+
+  后续命令中的 $B 均代表本组网桥名称，无默认值，需手动指定
+
+
+Day 2                                                                                07
+01 课程导入        02 系统编译   03 虚拟组网     04 环境自动化    05 应用开发      06 击鼓传花
+
+
+
+练习 1：检查实验环境
+将占位符替换为本组实验机地址；这一步只做检查，不安装软件也不启动虚拟机
+
+
+    发给 Agent 的任务
+
+
+    通过 ssh training@【实验机地址】登录并进入 ~/eduoh，检查 Docker 和 KVM 权限
+
+    查看 CPU、可用内存和磁盘空间，检查 QEMU、网络工具和系统镜像是否齐全
+
+    检查 OpenHarmony SDK、构建工具、签名工具和 HDC 是否可用
+
+    按“已就绪 / 缺失 / 待确认”整理成列表，并附上每项的检查结果
+
+
+
+
+  系统镜像、应用 SDK 和 KVM 权限相互独立，开始实验前需要分别确认
+
+
+Day 2                                                                   08
+01 课程导入           02 系统编译           03 虚拟组网           04 环境自动化   05 应用开发       06 击鼓传花
+
+
+
+编译环境与课程仓库
+宿主机为 Linux x86_64，若目录下已有 eduoh 仓库可直接使用，无需重复克隆
+
+
+   Linux / Bash                                                    硬件要求
+                                                                   编译建议至少 32 GB 内存、
+   ssh training@实验机地址                                              500 GB 可用磁盘空间，
+                                                                   目录需支持软链接
+   git clone https://gitcode.com/ipads-oh/eduoh.git
+   cd eduoh
+   ./eduoh help
+                                                                   Docker 环境
+                                                                   确认 Docker 服务已启动，
+                                                                   使用有 Docker 权限的普通
+                                                                   账号运行脚本
+
+
+
+
+  后续宿主机命令均在 ~/eduoh 下执行，共用服务器时请勿同时全量编译系统
+
+
+Day 2                                                                                    09
+01 课程导入      02 系统编译            03 虚拟组网   04 环境自动化     05 应用开发        06 击鼓传花
+
+
+
+系统构建的四个阶段
+首次构建可直接运行 ./eduoh all，如果中途中断，可按阶段单独重跑
+
+
+ 阶段             入口命令                         主要作用
+
+
+ 同步源码           ./eduoh sync                 拉取 manifest、源码及 LFS 文件
+
+
+ 准备工具链          ./eduoh prebuilts            下载预编译编译器与构建工具
+
+
+ 检查补丁           ./eduoh patch --check        检查课程补丁能否正常打入
+
+
+ 构建系统           ./eduoh build                打入补丁，编译分布式计算器与系统镜像
+
+
+
+  下载中断可重跑 sync 或 prebuilts，补丁冲突可先用 patch --check 查看报错文件
+
+
+Day 2                                                                           10
+01 课程导入           02 系统编译           03 虚拟组网           04 环境自动化   05 应用开发      06 击鼓传花
+
+
+
+首次编译 OpenHarmony
+先构建 Docker 编译镜像并检查环境依赖，首次下载加全量编译通常需要数小时
+
+
+   Linux / Bash                                                    编译前检查
+                                                                   doctor 检查通过后再开始编译，
+   ./eduoh image                                                   根据 CPU 核数和可用内存
+   ./eduoh doctor                                                  调整 BUILD_JOBS
+   set -o pipefail
+   BUILD_JOBS=32 ./eduoh all 2>&1 | tee build-first.log
+
+                                                                   保存编译日志
+                                                                   用 tee 将输出同时保存到
+                                                                   build-first.log，
+                                                                   配合 pipefail 捕获错误状态
+
+
+
+
+  修改 Dockerfile 或切换宿主机账号后，需重新执行 ./eduoh image
+
+
+Day 2                                                                                   11
+01 课程导入    02 系统编译    03 虚拟组网    04 环境自动化     05 应用开发   06 击鼓传花
+
+
+
+源码同步实录
+执行 all 会自动同步源码与 LFS 文件，网络中断后可单独重跑 sync 继续下载
+
+
+
+
+Day 2                                                             12
+01 课程导入   02 系统编译   03 虚拟组网   04 环境自动化   05 应用开发   06 击鼓传花
+
+
+
+工具链下载实录
+prebuilts 阶段负责下载编译器与构建工具，本地已存在的文件会自动复用
+
+
+
+
+Day 2                                                        13
+01 课程导入   02 系统编译   03 虚拟组网   04 环境自动化      05 应用开发   06 击鼓传花
+
+
+
+SDK 构建实录
+脚本自动编译所需的 OpenHarmony SDK，供内置计算器和后续应用开发使用
+
+
+
+
+Day 2                                                           14
+01 课程导入       02 系统编译       03 虚拟组网       04 环境自动化   05 应用开发   06 击鼓传花
+
+
+
+系统编译实录
+目标平台 x86_64_virt（OpenHarmony 5.1，BUILD_JOBS=32）
+
+
+
+
+Day 2                                                                    15
+01 课程导入           02 系统编译           03 虚拟组网           04 环境自动化   05 应用开发        06 击鼓传花
+
+
+
+检查系统镜像产物
+编译完成后先核对产物目录下的镜像文件，确认齐全后再启动 QEMU
+
+
+   Linux / Bash                                                    分区镜像
+                                                                   包含 updater、system、
+   IMG=source/out/x86_64_virt/packages/phone/images                vendor、sys_prod、chip_prod
+   ls -lh "$IMG"                                                   和 userdata 等镜像
+   # 内核、初始文件系统
+   ls -lh "$IMG/bzImage" "$IMG/ramdisk.img"
+                                                                   构建结果
+                                                                   确认编译退出码为 0，
+                                                                   镜像文件均存在且非空，
+                                                                   修改时间与本次构建一致
+
+
+
+
+  此处生成的是启动虚拟机用的系统镜像；后续开发的客户端则打包为 HAP 安装到系统中
+
+
+Day 2                                                                                          16
+01 课程导入   02 系统编译   03 虚拟组网   04 环境自动化   05 应用开发   06 击鼓传花
+
+
+
+编译产物实录
+全量构建完成，退出码为 0，共生成 9 个镜像文件
+
+
+
+
+Day 2                                                        17
+01 课程导入           02 系统编译           03 虚拟组网   04 环境自动化   05 应用开发    06 击鼓传花
+
+
+
+增量编译与更新虚拟机
+源码与工具链就绪后只需运行 build；下方启动命令需等下一节配好网桥后再执行
+
+
+   Linux / Bash                                            独立磁盘副本
+                                                           每个虚拟机实例使用独立的磁盘
+   BUILD_JOBS=32 ./eduoh build                             副本，重编系统不会自动覆盖
+                                                           已创建的磁盘
+   # 停止旧实例后，指定新的目录以加载新镜像
+   : "${B:?请先指定本组网桥}"
+   ./qemu_run_client.sh --bridge "$B" \
+     --count 2 --vnc \                                     何时复用目录
+     --state-dir ".cache/qemu-new-build/$B"                需要保留已安装的应用和配对
+                                                           记录时，继续使用原目录
+
+
+
+
+  脚本仅在首次创建实例目录时拷贝系统镜像；下一节先搭建虚拟网络
+
+
+Day 2                                                                         18
+01 课程导入     02 系统编译        03 虚拟组网     04 环境自动化   05 应用开发       06 击鼓传花
+
+
+
+使用 Network Namespace 隔离网络
+在启动虚拟机之前，先用 Linux Network Namespace 模拟两个相互隔离的网络环境
+
+
+
+          Namespace A                网络栈隔离          Namespace B
+          lo · 127.0.0.1                            lo · 127.0.0.1
+
+
+
+
+                      两个 Namespace 各自的 lo 均指向自身
+                       未连接虚拟网卡前，两端无法通信
+
+
+
+  每个 Namespace 拥有独立的网卡、路由表和端口空间，底层共享同一个 Linux 内核
+
+
+Day 2                                                                     19
+01 课程导入           02 系统编译              03 虚拟组网   04 环境自动化   05 应用开发      06 击鼓传花
+
+
+
+创建两个 Network Namespace
+本节在独立演示机上操作：先确认桥名和网段未被占用，并在同一终端内依次执行
+
+
+   Linux / Bash                                               命名约定
+                                                              使用演示专用的简短桥名
+   read -rp 'Bridge: ' B                                      （如 br-show），
+   : "${B:?}"                                                 避免与其他组的网桥重名
+   NS_A=${B}-a; NS_B=${B}-b
+   sudo ip netns add "$NS_A"
+   sudo ip netns add "$NS_B"
+   sudo ip -n "$NS_A" link set lo up                          查看网卡
+   sudo ip -n "$NS_B" link set lo up                          将末行 $NS_A 改为 $NS_B，
+   sudo ip -n "$NS_A" -br addr                                两侧目前都只有回环网卡 lo，
+                                                              看不到宿主机的物理网卡
+
+
+
+
+  每个 Namespace 都有独立的回环网卡，因此可以同时拥有 127.0.0.1
+
+
+Day 2                                                                               20
+01 课程导入      02 系统编译          03 虚拟组网       04 环境自动化   05 应用开发        06 击鼓传花
+
+
+
+用 veth 直连两个 Namespace
+veth 虚拟网卡总是成对创建，从一端发出的以太网帧会直接从另一端收到
+
+
+
+           Namespace A                  veth pair        Namespace B
+          veth · 10.77.0.11                             veth · 10.77.0.12
+
+
+
+
+                         一对 veth 相当于一根直连网线
+                     若要继续接入第三台设备，直连方式就不再够用
+
+
+
+  为两端配置同一网段的不同 IP 地址后，即可直接按 IP 互相访问
+
+
+Day 2                                                                           21
+01 课程导入           02 系统编译           03 虚拟组网              04 环境自动化   05 应用开发         06 击鼓传花
+
+
+
+将 veth 两端接入 A 和 B
+创建一对 veth 网卡，将两端分别移入两个 Namespace，再配置 IP 并启用
+
+
+   Linux / Bash                                                       移入 Namespace
+                                                                      只有将两端分别放入 A 和 B，
+   VA=${B}-va; VC=${B}-vb                                             流量才会经过两个独立的网络栈
+   sudo ip link add "$VA" type veth peer name "$VC"
+   sudo ip link set "$VA" netns "$NS_A"
+   sudo ip link set "$VC" netns "$NS_B"
+   sudo ip -n "$NS_A" addr add 10.77.0.11/24 dev "$VA"
+   sudo ip -n "$NS_B" addr add 10.77.0.12/24 dev "$VC"                测试连通性
+   sudo ip -n "$NS_A" link set "$VA" up                               从 A 向 B 发起 ping 测试，
+   sudo ip -n "$NS_B" link set "$VC" up                               再查看 ARP 邻居表记录的
+                                                                      IP 与 MAC 对应关系
+
+
+
+
+  执行 sudo ip netns exec "$NS_A" ping -c 3 10.77.0.12，再查看 sudo ip -n "$NS_A" neigh
+
+
+Day 2                                                                                         22
+01 课程导入      02 系统编译              03 虚拟组网   04 环境自动化       05 应用开发         06 击鼓传花
+
+
+
+用 Linux Bridge 连接多台设备
+Linux Bridge 相当于软件二层交换机，记录源 MAC 所在端口并按目标 MAC 转发数据帧
+
+
+
+           Namespace A                                        Namespace B
+          veth · 10.77.0.11                                 veth · 10.77.0.12
+
+
+               veth A                                            veth B
+
+
+
+
+             Linux Bridge     /     $B                 宿主地址 10.77.0.1/24
+
+
+
+  图中每条竖线各代表一对 veth；使用网桥后，新增设备只需在桥上多接一个端口
+
+
+Day 2                                                                                23
+01 课程导入               02 系统编译           03 虚拟组网   04 环境自动化   05 应用开发    06 击鼓传花
+
+
+
+删除直连网卡并创建网桥
+删除 veth 的其中一端，配对的另一端也会自动移除；原先的两个 Namespace 仍保留
+
+
+   Linux / Bash                                                新建空网桥
+                                                               此时桥上尚未挂载任何端口；
+   sudo   ip   -n "$NS_A" link del "$VA"                       网桥只负责二层转发，
+   sudo   ip   link add "$B" type bridge                       不会自动分配 IP 地址
+   sudo   ip   link set "$B" up
+   sudo   ip   addr add 10.77.0.1/24 dev "$B"
+
+   ip -br addr show "$B"                                       网桥 IP 的作用
+   bridge link show master "$B"                                配置 .1 地址是为了让宿主机
+                                                               能与桥上设备通信；纯二层
+                                                               转发本身不需要网桥有 IP
+
+
+
+
+  下一步重新创建两对 veth，将宿主机一侧的端口全部挂到网桥上
+
+
+Day 2                                                                             24
+01 课程导入           02 系统编译           03 虚拟组网           04 环境自动化   05 应用开发          06 击鼓传花
+
+
+
+将 A 和 B 接入网桥
+封装 wire 函数简化重复命令，四个参数依次为：Namespace、内部网卡、桥端网卡、IP 地址
+
+
+   Linux / Bash                                                    master 参数
+                                                                   将网卡挂载到指定网桥下；
+   wire() {                                                        挂在桥上的是宿主机一端，
+     sudo ip link add "$2" type veth peer name "$3"                另一端在 Namespace 内部
+     sudo ip link set "$2" netns "$1"
+     sudo ip link set "$3" master "$B"
+     sudo ip link set "$3" up
+     sudo ip -n "$1" addr add "$4/24" dev "$2"                     检查挂载端口
+     sudo ip -n "$1" link set "$2" up                              bridge link show master "$B"
+   }                                                               输出中应能看到两个桥端网卡
+   wire "$NS_A" "$VA" "$B-pa" 10.77.0.11
+   wire "$NS_B" "$VC" "$B-pb" 10.77.0.12
+
+
+
+  从 A 再次 ping 10.77.0.12，产生流量后再观察网桥转发表的变化
+
+
+Day 2                                                                                             25
+01 课程导入             02 系统编译      03 虚拟组网         04 环境自动化   05 应用开发          06 击鼓传花
+
+
+
+查看 ARP 表与网桥转发表
+结合以下四条命令的输出，对照查看 IP、MAC 地址与网桥端口的对应关系
+
+
+ 命令                           查看内容                          关键字段
+
+
+ ip -n "$NS_A" neigh          目标 IP 对应的 MAC 地址              IP → lladdr（需加 sudo）
+
+
+ bridge fdb show br "$B"      该 MAC 最近从网桥哪个端口进入             动态 MAC → dev
+
+
+ bridge link show             网卡挂载在哪座网桥下                    dev → master
+
+
+ ip -br addr                  各网卡已配置的 IP 地址                 接口 → IPv4 / 前缀
+
+
+
+  先从 A 的邻居表查出 B 的 MAC，再去网桥 FDB 表中查找该动态 MAC 对应的端口
+
+
+Day 2                                                                                  26
+01 课程导入      02 系统编译              03 虚拟组网   04 环境自动化       05 应用开发         06 击鼓传花
+
+
+
+将 Namespace 替换为 OH 虚拟机
+虚拟机内部识别为 eth0 网卡，宿主机侧对应 QEMU 打开的 TAP 接口，并挂载到网桥上
+
+
+
+          OpenHarmony A                                     OpenHarmony B
+          eth0 · 10.77.0.11                                 eth0 · 10.77.0.12
+
+
+                TAP A                                             TAP B
+
+
+
+
+             Linux Bridge     /     $B                 宿主地址 10.77.0.1/24
+
+
+
+  veth 用于连接两个内核网络栈；TAP 则供用户态的 QEMU 进程收发二层以太网帧
+
+
+Day 2                                                                                27
+01 课程导入           02 系统编译           03 虚拟组网              04 环境自动化   05 应用开发     06 击鼓传花
+
+
+
+创建 TAP 网卡并接入网桥
+先删除刚才用于演示的两个 Namespace，保留网桥，再创建两张 TAP 网卡挂入桥中
+
+
+   Linux / Bash                                                       指定所属用户
+                                                                      QEMU 以普通用户身份运行，
+   sudo ip netns del "$NS_A"                                          创建 TAP 时需通过 user 参数
+   sudo ip netns del "$NS_B"                                          赋给当前登录账号
+   for T in "$B-t1" "$B-t2"; do
+     sudo ip tuntap add dev "$T" mode tap user "$USER"
+     sudo ip link set "$T" master "$B"
+     sudo ip link set "$T" up                                         NO-CARRIER 状态
+   done                                                               QEMU 尚未启动前，TAP 接口
+   ip tuntap show                                                     会显示无载波（NO-CARRIER），
+   bridge link show master "$B"                                       虚拟机启动后即恢复正常
+
+
+
+
+  至此二层网络连接已就绪，下一步通过 DHCP 为虚拟机分配 IP 地址
+
+
+Day 2                                                                                       28
+01 课程导入           02 系统编译           03 虚拟组网           04 环境自动化   05 应用开发      06 击鼓传花
+
+
+
+用 dnsmasq 分配固定 IP
+在演示机前台启动仅监听本网桥的 dnsmasq；保持该终端开启，另开终端启动虚拟机
+
+
+   Linux / Bash                                                    MAC 与 IP 绑定
+                                                                   实例 1 的 MAC 尾号为 01，
+   sudo dnsmasq --keep-in-foreground --port=0 \                    固定分配 .11；实例 2 分配 .12
+     --conf-file=/dev/null --pid-file= \
+     --bind-interfaces --interface="$B" \
+     --except-interface=lo --dhcp-option=3 \
+     --dhcp-option=6 --dhcp-leasefile="/run/$B.leases" \
+     --dhcp-range=10.77.0.0,static,255.255.255.0,12h \             DHCP 静态租约
+     --dhcp-host=52:54:00:ed:00:01,10.77.0.11 \                    虚拟机内仍使用标准 DHCP 获取
+     --dhcp-host=52:54:00:ed:00:02,10.77.0.12                      地址，无需手动修改机内网络配置
+
+
+
+
+  10.77.0.0/24 仅用于独立演示机；共用实验机时请使用各组分配到的独立子网
+
+
+Day 2                                                                                     29
+01 课程导入           02 系统编译           03 虚拟组网           04 环境自动化   05 应用开发     06 击鼓传花
+
+
+
+预览 QEMU 启动参数
+新开终端进入 ~/eduoh，两台设备分别输入实例号 1 和 2，桥名需与前面一致
+
+
+   Linux / Bash                                                    script=no 参数
+                                                                   表示直接使用已创建好的 TAP，
+   read -rp 'Bridge: ' B                                           不再调用 QEMU 默认网络脚本
+   read -rp 'Instance: ' N
+   ./qemu_run_client.sh --bridge "$B" \
+     --instance "$N" --tap "$B-t$N" --vnc --dry-run
+
+   # 观察生成的 QEMU 参数                                                 实例号的作用
+   # -netdev tap,id=net0,ifname=...,script=no,...                  实例号用于自动生成 MAC、
+   # -device virtio-net-pci,netdev=net0,mac=...                    序列号、VNC 端口和磁盘目录
+
+
+
+
+  --dry-run 仅打印启动命令，不会拷贝磁盘或启动虚拟机；确认参数无误后再正式运行
+
+
+Day 2                                                                                  30
+01 课程导入           02 系统编译           03 虚拟组网   04 环境自动化   05 应用开发     06 击鼓传花
+
+
+
+启动两台虚拟机并测试网络
+在两个终端中分别启动实例 1 和 2；首次启动会拷贝独立磁盘文件，请等待系统进入控制台
+
+
+   Linux / Bash                                            资源配置
+                                                           确认镜像、KVM、磁盘和内存
+   ./qemu_run_client.sh --bridge "$B" \                    充足（默认每台 8 核、16 GiB）
+     --instance "$N" --tap "$B-t$N" --vnc
+
+   # 系统启动后，在当前 OH 串口内执行
+   ifconfig eth0
+                                                           前台串口说明
+   # 实例 1 执行下面命令，实例 2 改为 .11                               单机前台启动时，当前终端
+   ping -c 3 10.77.0.12                                    直接作为 OH 串口使用，
+                                                           无需另外连接 7001 端口
+
+
+
+
+  两台虚拟机都需执行互 ping 测试，仅查到 DHCP 租约还不足以确认双向网络已通
+
+
+Day 2                                                                            31
+01 课程导入           02 系统编译           03 虚拟组网           04 环境自动化   05 应用开发        06 击鼓传花
+
+
+
+备选方案：使用现成的 libvirt 网络
+本页仅适用于单人独占的演示机；已按前面手工 TAP 方式跑通的同学可直接跳到 VNC 连接
+
+
+   Linux / Bash                                                    查看网络配置
+                                                                   从 XML 中确认实际桥名和
+   sudo virsh -c qemu:///system net-info default                   DHCP 地址池，注意网络名
+   sudo virsh -c qemu:///system net-dumpxml default                default 并非实际网桥名
+   # 网络未启动时
+   sudo virsh -c qemu:///system net-start default
+
+                                                                   检查桥接权限
+                                                                   检查 qemu-bridge-helper 权限
+                                                                   及 /etc/qemu/bridge.conf 中
+                                                                   允许接入的网桥列表
+
+
+
+
+  多人共用宿主机时，各组必须使用各自独立的网桥，不能共用 default 网络
+
+
+Day 2                                                                                          32
+01 课程导入           02 系统编译           03 虚拟组网           04 环境自动化    05 应用开发   06 击鼓传花
+
+
+
+批量启动双机与参数预览
+基于已有网桥批量启动双机时需指定 --bridge；下方截图为旧版输出，请以顶部命令为准
+
+   ./qemu_run_client.sh --bridge "$B" --count 2 --vnc --dry-run
+
+
+
+
+  --dry-run 仅输出参数配置，不创建磁盘；核对桥名、实例号与端口无误后再去掉该参数
+
+
+Day 2                                                                                 33
+01 课程导入    02 系统编译          03 虚拟组网         04 环境自动化          05 应用开发          06 击鼓传花
+
+
+
+批量模式的端口与磁盘目录
+批量模式默认每台分配 8 vCPU、16 GiB 内存，可通过环境变量 QEMU_CPUS 和 QEMU_MEMORY 调整
+
+
+ 项目            实例 1                                    实例 2
+
+
+ VNC 端口        5901                                    5902
+
+
+ 批量模式串口        telnet 127.0.0.1 7001                   telnet 127.0.0.1 7002
+
+
+ 磁盘目录          .cache/qemu/$B/instance-1/              .cache/qemu/$B/instance-2/
+
+
+ 断开串口          按 Ctrl+] 后输入 quit                       虚拟机继续运行
+
+
+
+  单机前台模式直接使用启动终端；多人共用服务器时，同时运行的实例编号不能重复
+
+
+Day 2                                                                                    34
+01 课程导入            02 系统编译      03 虚拟组网   04 环境自动化   05 应用开发        06 击鼓传花
+
+
+
+通过 SSH 转发 VNC 端口
+在本地 Windows 的 PowerShell 中执行并保持窗口开启，行尾反引号表示命令换行
+
+
+   Windows / PowerShell                                本地 VNC 地址
+                                                       设备 1：127.0.0.1:5901
+   ssh -N `                                            设备 2：127.0.0.1:5902
+     -L 5901:127.0.0.1:5901 `
+     -L 5902:127.0.0.1:5902 `
+     training@实验机地址
+
+                                                       端口对应规则
+                                                       远端端口为 5900 + 实例号，
+                                                       本地转发端口需与后续
+                                                       Royal TS 中的配置一致
+
+
+
+
+  VNC 连接的是宿主机上 QEMU 的图形输出；能看到桌面后，仍需确认两台虚拟机之间网络互通
+
+
+Day 2                                                                         35
+01 课程导入        02 系统编译         03 虚拟组网   04 环境自动化     05 应用开发       06 击鼓传花
+
+
+
+下载并安装 Royal TS
+在本地 Windows 安装 Royal TS 客户端以便同时查看两台虚拟机桌面，点击底部链接打开下载页
+
+                                               官网下载
+
+                                               打开官网下载页选择 Royal TS，
+                                               下载与系统架构匹配的 .msi 包，
+                                               常见 Intel / AMD 电脑选 x64
+
+
+                                               安装与启动
+
+                                               双击 .msi 按向导完成安装，
+                                               安装后从开始菜单启动
+                                               Royal TS
+
+
+
+  www.royalapps.com/ts/win/download
+
+
+Day 2                                                                         36
+01 课程导入     02 系统编译    03 虚拟组网       04 环境自动化     05 应用开发      06 击鼓传花
+
+
+
+Royal TS 主界面说明
+启动后先看左侧导航栏，所有远程连接都需要保存在新建的 Document 下
+
+                                           界面布局
+
+                                           顶部为 Home 工具栏，
+                                           左侧 Navigation 面板中
+                                           默认只显示 Application
+
+
+                                           连接前准备
+
+                                           先新建一个 Document，
+                                           再在其中添加 VNC 连接；
+                                           软件已内置 VNC 支持
+
+
+
+  先新建 Document 再添加连接，无需额外安装 VNC 插件
+
+
+Day 2                                                                    37
+01 课程导入   02 系统编译   03 虚拟组网   04 环境自动化     05 应用开发            06 击鼓传花
+
+
+
+新建并保存连接文档
+为本次实验新建一份独立文档，用来统一存放两台虚拟机的 VNC 连接
+
+                                    新建 Document
+                                    点击 Home → File → New，
+                                    或直接按 Ctrl + N，
+                                    Display Name 填 OH-Day2，
+                                    点击 OK 完成创建
+
+                                    保存文档
+
+                                    选中左侧新建的文档点击 Save，
+                                    选择本地路径保存，
+                                    下次可直接通过 Open 打开
+
+
+
+  保存文档后，下次打开软件可直接加载，无需重新配置
+
+
+Day 2                                                                   38
+01 课程导入     02 系统编译      03 虚拟组网      04 环境自动化      05 应用开发         06 击鼓传花
+
+
+
+在文档中添加 VNC 连接
+选中 OH-Day2 文档下的 Connections，注意不要点到上方的 Application
+
+                                            选中 Connections
+                                            在左侧导航树中点击
+                                            OH-Day2 下的 Connections；
+                                            Application 为全局配置项，
+                                            下方无法添加连接
+
+                                            添加 VNC
+
+                                            点击 Home → Edit → Add，
+                                            在下拉列表中选择 VNC，
+                                            使用内置的 VNC 连接类型
+
+
+
+  接下来按下一页表格填写两台设备的名称、地址和端口
+
+
+Day 2                                                                         39
+01 课程导入          02 系统编译   03 虚拟组网     04 环境自动化   05 应用开发     06 击鼓传花
+
+
+
+配置两台设备的 VNC 参数
+在 Royal TS 中为两台虚拟机分别建立连接；连接前先确认 SSH 转发窗口仍在运行
+
+
+ 属性                        实例 1                   实例 2
+
+
+
+ Display Name              OH-1                   OH-2
+
+
+
+ Computer Name             127.0.0.1              127.0.0.1
+
+
+
+ Port                      5901                   5902
+
+
+
+  由于已通过 SSH 转发到本地，Computer Name 统一填 127.0.0.1，端口与本地转发端口一致
+
+
+Day 2                                                                   40
+01 课程导入    02 系统编译    03 虚拟组网    04 环境自动化    05 应用开发     06 击鼓传花
+
+
+
+连接双机桌面并解锁
+确认两个窗口分别对应两台不同的 OpenHarmony 虚拟机，并上滑解锁屏幕
+
+                                        两个 VNC 会话
+
+                                        双击打开两个 VNC 连接，
+                                        确认两侧都能看到系统桌面
+
+
+                                        配对前准备
+
+                                        解锁两台设备并保持亮屏，
+                                        在其中一台上打开计算器
+
+
+
+
+  同一台宿主机上现已同时运行两个相互独立的 OpenHarmony 实例
+
+
+Day 2                                                              41
+01 课程导入           02 系统编译           03 虚拟组网           04 环境自动化   05 应用开发       06 击鼓传花
+
+
+
+查看 DHCP 租约并测试双向连通
+根据当前使用的组网方式查看租约记录，确认两台设备均已拿到预期 IP
+
+
+   Linux / Bash                                                    虚拟机串口验证
+                                                                   先用 ifconfig eth0 看地址，
+   # 手工 dnsmasq 演示机                                                再在两台设备上分别执行：
+   sudo cat "/run/$B.leases"                                       ping -c 3 <对端实际IP>
+   # libvirt 独占演示机
+   sudo virsh -c qemu:///system net-dhcp-leases default
+   # ohctl 管理的实验网络
+   ./ohctl dhcp leases --bridge "$B"                               未获取到 IP
+                                                                   依次检查预留 MAC、网桥端口、
+                                                                   DHCP 进程和机内网卡状态
+
+
+
+
+  若已获取 IP 但无法 ping 通，请检查子网配置、网桥转发以及宿主机防火墙规则
+
+
+Day 2                                                                                      42
+01 课程导入   02 系统编译   03 虚拟组网   04 环境自动化   05 应用开发    06 击鼓传花
+
+
+
+开启分布式计算器协同权限
+使用系统预装的分布式计算器测试原生多设备协同功能
+
+                                    首次打开计算器
+
+                                    首次打开应用弹出协同权限提示时，
+                                    点击“允许”完成授权
+
+
+                                    准备连接对端
+
+                                    两台设备都允许权限后，
+                                    在发起端点击右上角选择设备
+
+
+
+
+  原生多机协同需要同时满足网络互通、协同权限授权和设备可信配对三个条件
+
+
+Day 2                                                         43
+01 课程导入   02 系统编译   03 虚拟组网   04 环境自动化     05 应用开发      06 击鼓传花
+
+
+
+选择对端设备并确认信任
+在发起端选择目标设备，在对端确认连接请求来源
+
+                                    发起端选择设备
+
+                                    点击计算器右上角协同图标，
+                                    在列表中选择 OpenHarmony EduDist
+
+
+                                    对端确认信任
+
+                                    确认弹窗来自本组另一台设备，
+                                    点击“临时信任”继续配对
+
+
+
+
+  多机同名时请核对发起时机，只接受本组设备发来的连接请求
+
+
+Day 2                                                             44
+01 课程导入   02 系统编译   03 虚拟组网   04 环境自动化   05 应用开发   06 击鼓传花
+
+
+
+输入连接码完成配对
+查看对端屏幕弹出的 6 位连接码，在发起端输入并等待配对完成
+
+
+          发起端：输入连接码                      对端：查看连接码
+
+
+
+
+  配对期间保持两侧弹窗开启，输入设备当前实时显示的连接码，不要填写截图中的示例数字
+
+
+Day 2                                                        45
+01 课程导入   02 系统编译   03 虚拟组网   04 环境自动化     05 应用开发      06 击鼓传花
+
+
+
+测试分布式计算器双向同步
+配对完成后，分别在两台设备上输入数字，观察对端界面是否实时同步
+
+                                    同步结果
+
+                                    如图所示，两台计算器已连接，
+                                    界面同步显示计算结果 5
+
+
+                                    双向输入测试
+
+                                    先在 A 端按键观察 B 端变化，
+                                    再在 B 端按键观察 A 端变化
+
+
+
+
+  分布式计算器基于系统原生协同能力；接下来的“击鼓传花”应用则通过 HTTP 服务同步状态
+
+
+Day 2                                                             46
+01 课程导入      02 系统编译       03 虚拟组网       04 环境自动化       05 应用开发   06 击鼓传花
+
+
+
+常见问题排查
+遇到报错先确认最后一步成功的环节，按表逐项排查，不必急于删除实例重来
+
+
+ 现象                       排查方向
+
+ 下载中断                     检查网络与代理配置，重跑 sync 或 prebuilts
+
+ 补丁冲突                     执行 ./eduoh patch --check 查看冲突文件
+
+ QEMU 无法启动                检查 KVM 权限、镜像文件、网桥与 TAP 权限
+
+ 更新后仍是旧系统                 停止旧实例，改用新的 --state-dir 目录启动
+
+ 网络不通或搜不到对端               依次检查 DHCP 租约、双向 ping、协同权限与配对
+
+
+  更多排错说明可参考仓库中的 README.md 和 logs/troubleshooting.log
+
+
+Day 2                                                                       47
+01 课程导入    02 系统编译   03 虚拟组网     04 环境自动化   05 应用开发    06 击鼓传花
+
+
+
+新增第三台设备需要做哪些操作
+先区分哪些资源可以直接复用、哪些需要新建，避免改动已经在正常运行的网桥和虚拟机
+
+
+
+  01                   02                     03
+
+  直接复用                 按需新建                   完成后检查
+  本组网桥与 DHCP 服务        一个新的全局实例号              TAP 是否挂在本组网桥下
+  已在运行的虚拟机 A、B         一张新 TAP 网卡与新 MAC       获取的 IP 是否与预留一致
+  已有磁盘文件与配对记录          一条地址预留与新虚拟机            多台虚拟机之间能否互 ping
+
+
+
+
+  将底层单步操作封装为工具命令，再把检查顺序与复用规则写进 Skill
+
+
+Day 2                                                            48
+01 课程导入       02 系统编译          03 虚拟组网              04 环境自动化       05 应用开发         06 击鼓传花
+
+
+
+使用 ohctl 命令管理实验环境
+每个子命令只负责一步操作并返回结构化结果，无需给 Agent 开放任意 sudo 权限
+
+
+ 手工操作               ohctl 子命令                                  核对内容
+
+ 创建网桥               net create / inspect                       网桥名、网段 CIDR、挂载端口
+
+ 预留固定地址             dhcp start / reserve / leases              预留 MAC 与实际租约记录
+
+ 创建 TAP、接桥          tap create / attach / list                 TAP 所属的 bridge 字段
+
+ 准备与启动              vm create / start                          实例配置、QEMU 进程与日志
+
+ 等待与验证              vm wait / check                            租约记录、互 ping 与邻居 MAC
+
+
+  可通过 ./ohctl vm start --help 查看参数说明；--json 输出结构化结果，--dry-run 仅预览命令
+
+
+Day 2                                                                                        49
+01 课程导入           02 系统编译           03 虚拟组网            04 环境自动化   05 应用开发     06 击鼓传花
+
+
+
+初始化本组独立网桥
+教师手工演示环境与 ohctl 分开管理；学生实验从空环境开始，使用本组分配的参数创建网桥
+
+
+   Linux / Bash                                                     填写实验卡参数
+                                                                    例如 br-az、10.43.7、9；
+   read -rp 'Bridge: ' B                                            桥名、网段和运行中的实例号
+   read -rp 'IPv4 prefix: ' P                                       在宿主机上均不能与其他组冲突
+   read -rp 'First ID: ' FIRST
+   : "${B:?}" "${P:?}" "${FIRST:?}"
+   ./ohctl net list
+   ./ohctl net create --bridge "$B" --cidr "$P.1/24"                网络分组说明
+   ./ohctl dhcp start --bridge "$B"                                 每座网桥独立管理端口与租约；
+   ./ohctl net inspect --bridge "$B"                                网桥仅隔离二层网络，宿主机
+                                                                    上的文件目录仍为共享环境
+
+
+
+
+  请按实验卡创建并操作本组网桥，不要修改其他组或公共演示网桥
+
+
+Day 2                                                                                     50
+01 课程导入           02 系统编译           03 虚拟组网            04 环境自动化   05 应用开发       06 击鼓传花
+
+
+
+手动启动第一台虚拟机
+在同一终端依次执行以下命令，核对 vm create 生成的 MAC 与预留一致后再启动虚拟机
+
+
+   Linux / Bash                                                     三个子命令
+                                                                    create：注册虚拟机配置
+   N=$FIRST; VM="oh-$N"; T="tap-${B#br-}-$N"                        start：创建磁盘并启动进程
+   ./ohctl vm create "$VM" --bridge "$B" --id "$N"                  wait：等待获取 IP 并检查连通
+   ./ohctl tap create "$T" --bridge "$B"
+   ./ohctl tap attach "$T" --bridge "$B"
+   printf -v MAC '52:54:00:ed:00:%02x' "$N"
+   ./ohctl dhcp reserve --bridge "$B" \                             连接后台串口
+     --mac "$MAC" --ip "$P.11"                                      ohctl 默认在后台运行 QEMU，
+   ./ohctl vm start "$VM" --tap "$T" --bridge "$B"                  可在宿主机通过 telnet 连接
+   ./ohctl vm wait "$VM" --bridge "$B" --timeout 240                127.0.0.1 的 7000 + N 端口
+
+
+
+
+  后续新增第二台设备只需分配新的 ID、TAP 和 IP，不要删除或重建第一台实例
+
+
+Day 2                                                                                         51
+01 课程导入     02 系统编译     03 虚拟组网     04 环境自动化    05 应用开发      06 击鼓传花
+
+
+
+通过 Skill 指导 Agent 操作
+本地 Agent 可直接执行 Bash 调用 ohctl，因此只需编写 Skill 文档，无需额外部署 MCP 服务
+
+
+
+  01                      02                      03
+
+  工具：负责执行                 Skill：定义规范              Agent：按现场决策
+  ohctl 接收明确的参数，          说明检查顺序、操作范围、            先查看当前状态再调用命令：
+  执行网络配置或 QEMU 操作，        异常处理和完成标准；              网桥已存在则直接复用，
+  出错时返回具体报错               本质是一份操作说明文档             发现地址冲突则暂停并询问
+
+
+
+
+  后续若需要跨机器、跨客户端暴露远程工具，再考虑将这套命令接入 MCP
+
+
+Day 2                                                                  52
+01 课程导入            02 系统编译         03 虚拟组网   04 环境自动化   05 应用开发      06 击鼓传花
+
+
+
+编写环境管理 Skill：oh-lab
+先编写最小可用版本：description 说明适用场景，正文写清检查与复用规则，不要只罗列命令
+
+
+   skills/oh-lab/SKILL.md / 最小示例                          补充命令参数
+                                                          用 --help 查清参数写法并写入
+   ---                                                    Skill；每条命令都需显式指定
+   name: oh-lab                                           --bridge，不要自行假设默认值
+   description: 创建或扩容本组 OpenHarmony 实验网络与虚拟机
+   ---
+   1. 缺少桥名、网段或实例号时，先向用户确认
+   2. 运行 net inspect、vm list 查看当前状态                       加载 Skill
+   3. 已存在且配置一致的资源直接复用；冲突则停止                               放入客户端的 Skills 目录，
+   4. 仅为缺失的虚拟机创建 TAP、预留 IP 并启动                            或在 Prompt 开头直接要求
+   5. 用 vm wait 验证连通性，汇总各台 MAC、IP 与端口                     先阅读该文件
+
+
+
+
+  小测试：发任务时故意省略桥名，观察 Agent 是否会主动询问，而不是随便选一座网桥操作
+
+
+Day 2                                                                          53
+01 课程导入        02 系统编译   03 虚拟组网    04 环境自动化   05 应用开发   06 击鼓传花
+
+
+
+练习 2：让 Agent 新增第二台虚拟机
+将方括号替换为实验卡上的实际参数，先查看 Agent 给出的执行计划，确认无误后再继续
+
+
+    发给 Agent 的任务
+
+
+    先阅读 skills/oh-lab/SKILL.md，检查本组网络状态，不要改动其他网桥
+
+    本组网桥为【桥名】，网段为【网段】，第一台虚拟机已经在运行
+
+    请新增虚拟机【VM 名 + 全局 ID】，预留【固定地址】，保持第一台的进程和磁盘不变
+
+    完成后列出两台设备的 TAP、MAC、实测 IP、VNC 端口以及需人工确认的事项
+
+
+
+
+  将同一条任务重复发送一次，虚拟机数量应保持为两台；最后从 A 串口 ping B 验证互通
+
+
+Day 2                                                              54
+01 课程导入   02 系统编译   03 虚拟组网   04 环境自动化   05 应用开发   06 击鼓传花
+
+
+
+传花客户端的三种界面状态
+所有设备安装同一个客户端应用，根据当前状态决定能否点击，不需要拆成两个不同应用
+
+
+
+  01                  02                   03
+
+  花在本机                花在其他设备               连接中断
+  显示本机 IP 和花朵图标，      显示当前持花设备的 IP，        界面提示无法连接服务端，
+  点击按钮发送传花请求，         本机按钮置为不可点状态，         不在本地猜测下一位持花人，
+  请求返回前禁用按钮防止连点       定时轮询等待状态更新           恢复连接后重新拉取状态
+
+
+
+
+  先在单个页面上把这三种状态的显示逻辑理顺，再接入多设备状态同步
+
+
+Day 2                                                        55
+01 课程导入           02 系统编译           03 虚拟组网   04 环境自动化   05 应用开发      06 击鼓传花
+
+
+
+初始化传花客户端工程
+基于现有的网络请求模板创建工程，模板已包含状态拉取请求，界面展示与传花交互由你补充
+
+
+   Linux / Bash                                            学生实验工程
+                                                           仅修改 .cache/my-flower，
+   cd ~/eduoh                                              初始化前确认该目录尚不存在，
+   APP=.cache/my-flower                                    创建后后续步骤直接复用
+   python3 examples/init.py network "$APP"
+
+   ls "$APP/entry/src/main/ets"
+   cat "$APP/AppScope/app.json5"                           参考工程说明
+                                                           flower-app 为完整参考实现，
+                                                           两个工程的 bundleName 不同，
+                                                           安装和启动时注意区分包名
+
+
+
+
+  起始模板的包名为 com.eduoh.network，可先将页面标题改为“击鼓传花”
+
+
+Day 2                                                                              56
+01 课程导入           02 系统编译            03 虚拟组网        04 环境自动化   05 应用开发          06 击鼓传花
+
+
+
+ArkTS 工程目录结构
+进入 $APP/entry/src/main/ 目录，下表中的 ets/ 与 resources/ 均相对于该路径
+
+
+ 文件                                            作用              关注重点
+
+ AppScope/app.json5（工程根目录）                     应用身份            bundleName
+
+ module.json5                                  入口和权限           INTERNET
+
+ ets/entryability/EntryAbility.ets             创建窗口            加载 pages/Index
+
+ ets/pages/Index.ets                           传花界面            @State、build、onClick
+
+ resources/base/profile/main_pages.json        页面路由            pages/Index
+
+
+  发送网络请求前，需确认 module.json5 的 requestPermissions 中已声明 ohos.permission.INTERNET
+
+
+Day 2                                                                                     57
+01 课程导入             02 系统编译         03 虚拟组网    04 环境自动化   05 应用开发    06 击鼓传花
+
+
+
+根据状态控制按钮显示与点击
+保留 Index.ets 中原有的网络请求代码，查看页面如何根据 me 和 holder 切换按钮状态
+
+
+   ArkTS / Index.ets 片段                                     两个状态变量
+                                                            me 表示本机 IP，
+   @State me: string = '';                                  holder 表示当前持花设备 IP，
+   @State holder: string = '';                              @State 变量更新后自动刷新界面
+   // 在 build() 的容器内
+   Text(this.me === '' ? '连接中' : this.me)
+   Button(this.me && this.me === this.holder                为什么要判空
+     ? '🌸 点击传花' : '等待接收')                                   刚启动尚未拉到状态时，
+     .enabled(this.me.length > 0 &&                         两个字段均为空字符串；
+       this.me === this.holder)                             若只判断相等会误判为本机持花
+
+
+
+
+  以上代码负责界面展示与按钮禁用；点击事件稍后接入 POST /pass，由服务端更新持花人
+
+
+Day 2                                                                             58
+01 课程导入           02 系统编译             03 虚拟组网   04 环境自动化   05 应用开发      06 击鼓传花
+
+
+
+编译客户端 HAP 安装包
+先将页面标题改为“击鼓传花”，保留地址输入框和 GET /state 按钮，确认工程能正常编译启动
+
+
+   Linux / Bash                                              编译与签名流程
+                                                             Hvigor 先构建未签名包，
+   APP=.cache/my-flower                                      签名工具写入 profile 生成
+   ./ohctl app build "$APP"                                  签名 HAP 并核对包名
+   ls -lh "$APP/dist/"
+   cat "$APP/dist/build-info.json"
+                                                             核对构建产物
+   # 编译失败时先定位第一条错误                                           检查退出码、构建时间、
+   tail -n 40 "$APP/logs/build.log"                          包名、文件大小与哈希值，
+                                                             避免误装上一次留下的旧包
+
+
+
+
+  系统镜像用于启动虚拟机，HAP 则是安装在系统上的应用；修改界面后只需重编 HAP
+
+
+Day 2                                                                             59
+01 课程导入           02 系统编译           03 虚拟组网   04 环境自动化   05 应用开发      06 击鼓传花
+
+
+
+手动安装客户端到第一台设备
+先用 vm list 确认第一台设备的实际 IP（示例为 .11），待 HDC 列出目标设备后再执行安装
+
+
+   Linux / Bash                                            HDC 连接端口
+                                                           -t 参数填写虚拟机 IP:55555，
+   SDK=source/prebuilts/ohos-sdk/linux/18                  注意不要将 VNC（590x）或
+   HDC="$SDK/toolchains/hdc"                               串口（700x）当成 HDC 端口
+   TARGET="$P.11:55555"
+   "$HDC" tconn "$TARGET"
+   "$HDC" list targets
+   "$HDC" -t "$TARGET" install -r \                        本步验证内容
+     "$APP/dist/my-flower-signed.hap"                      确认第一台能正常打开页面；
+   "$HDC" -t "$TARGET" shell aa start \                    此时第二台未装、服务未启动，
+     -a EntryAbility -b com.eduoh.network                  暂不测试传花功能
+
+
+
+
+  若环境中 SDK 路径不同请相应替换变量；应用启动后到 VNC 窗口确认界面显示
+
+
+Day 2                                                                             60
+01 课程导入    02 系统编译          03 虚拟组网         04 环境自动化       05 应用开发        06 击鼓传花
+
+
+
+使用 ohctl 编译与部署应用
+同一份源码只需编译一次，再按确认过的设备名单依次连接、安装并启动
+
+
+ 目的              ohctl 子命令                             核对内容
+
+ 生成签名包           app build "$APP"                      包名、签名 HAP 路径与哈希
+
+ 连接目标设备          device connect "$VM"                  设备实例名与 IP:55555
+
+ 安装与启动           app install / app launch              安装结果与 Ability 启动状态
+
+ 查看应用日志          app logs                              应用 PID 对应的 hilog
+
+ 检查界面画面          app screenshot                        截图文件，或在 VNC 中查看
+
+
+  除纯本地编译外，所有涉及设备的操作都必须指定本组 --bridge 和目标实例名
+
+
+Day 2                                                                               61
+01 课程导入           02 系统编译          03 虚拟组网   04 环境自动化   05 应用开发    06 击鼓传花
+
+
+
+编写应用部署 Skill：oh-app
+在 Skill 中明确区分“全组只构建一次”和“按设备列表逐台安装验证”两步流程
+
+
+   skills/oh-app/SKILL.md / 最小示例                          核对设备名称
+                                                          若只提到“第二台”，应先运行
+   ---                                                    vm list 查清对应的实例名，
+   name: oh-app                                           不确定时先向用户确认
+   description: 编译打包课堂 ArkTS 应用并部署到本组多台设备
+   ---
+   1. 确认工程路径、网桥、目标设备名单和包名
+   2. 阅读入口与页面代码，仅修改指定的工程目录                                保留现场数据
+   3. 执行一次 app build；若编译失败则停止并查看日志                        安装报错时先查看日志定位原因，
+   4. 对每台目标设备依次执行 connect、install、launch                  不要自行卸载应用或删除
+   5. 逐台汇报启动结果、应用日志与界面检查情况                                虚拟机的磁盘文件
+
+
+
+
+  可将下一页的批量部署命令作为模板写入 Skill，完整参考见 skills/oh-app/SKILL.md
+
+
+Day 2                                                                         62
+01 课程导入           02 系统编译           03 虚拟组网         04 环境自动化   05 应用开发   06 击鼓传花
+
+
+
+单次编译，多机依次部署
+下面是 Agent 需要串起来执行的流程：先编译一次安装包，成功后再按设备循环安装启动
+
+
+   Linux / Bash                                                  编号约定
+                                                                 示例默认两台设备实例号连续，
+   ./ohctl app build "$APP" &&                                   按 oh-编号 命名；若不连续，
+   for V in "oh-$FIRST" "oh-$((FIRST+1))"; do                    请替换为实际设备名列表
+     ./ohctl device connect "$V" --bridge "$B" &&
+     ./ohctl app install "$APP" \
+       --device "$V" --bridge "$B" &&
+     ./ohctl app launch "$APP" \                                 逐台检查
+       --device "$V" --bridge "$B" || break                      查看两台设备的启动日志，
+   done                                                          并在两个 VNC 窗口中核对
+                                                                 页面标题、输入框和按钮
+
+
+
+
+  两台设备现已运行同一份客户端应用，下一步通过服务端同步花朵状态
+
+
+Day 2                                                                               63
+01 课程导入        02 系统编译   03 虚拟组网   04 环境自动化   05 应用开发   06 击鼓传花
+
+
+
+练习 3：将客户端部署到两台虚拟机
+结合两个 Skill 完成部署：先核对设备状态，再编译一次安装包并分发到两台虚拟机
+
+
+    发给 Agent 的任务
+
+
+    先阅读 oh-lab 和 oh-app，检查【桥名】下【两台 VM】的 IP 与连通情况
+
+    在 .cache/my-flower 页面中补充“正在连接”和“等待接收”状态展示，保留原有请求代码
+
+    只编译一次，将生成的同一个签名 HAP 安装到这两台设备并启动，保留已有数据
+
+    分别列出每台设备的安装、启动和界面检查结果；无法自动验证的项目请直接说明
+
+
+
+
+  应用在两台设备上都启动后，接下来启动传花服务端，让两侧同步同一份状态
+
+
+Day 2                                                             64
+01 课程导入       02 系统编译           03 虚拟组网         04 环境自动化   05 应用开发    06 击鼓传花
+
+
+
+传花状态示意（1/3）：初始状态
+多台设备接入同一网桥并运行同一份应用；以下三页依次展示一次传递过程中的状态变化
+
+
+
+          设备 A                                设备 B                   设备 C
+
+
+
+                             →                             →
+
+          点击传花                               等待接收                    等待接收
+
+
+
+
+  第 0 轮（round = 0）   /   holder = A   /   当前仅设备 A 可以点击传花
+
+
+Day 2                                                                           65
+01 课程导入       02 系统编译            03 虚拟组网       04 环境自动化   05 应用开发    06 击鼓传花
+
+
+
+传花状态示意（2/3）：A 传给 B
+点击 A 后，A 切换为等待接收状态，B 变为当前持花设备，C 继续等待
+
+
+
+          设备 A                               设备 B                   设备 C
+
+
+
+                             →                            →
+
+          等待接收                               点击传花                   等待接收
+
+
+
+
+  第 1 轮（round = 1）   /   holder = B   /   即使 A 重复发送旧轮次请求也会被拒绝
+
+
+Day 2                                                                          66
+01 课程导入       02 系统编译            03 虚拟组网       04 环境自动化   05 应用开发    06 击鼓传花
+
+
+
+传花状态示意（3/3）：B 传给 C
+若只有两台设备，这一步花朵已回到 A；三台设备时，再点击 C 后传回 A
+
+
+
+          设备 A                               设备 B                   设备 C
+
+
+
+                             →                            →
+
+          等待接收                               等待接收                   点击传花
+
+
+
+
+  第 2 轮（round = 2）   /   holder = C   /   名单末尾设备点击后自动回到第一台
+
+
+Day 2                                                                          67
+01 课程导入        02 系统编译   03 虚拟组网           04 环境自动化     05 应用开发         06 击鼓传花
+
+
+
+基于服务端的多机状态同步
+每台设备都内置相同的界面资源，只需读取当前持花人是谁，即可决定显示花朵还是等待
+
+
+        设备 A   ·   .11     POST    /pass    →           宿主机上的 Python 服务
+
+                                                      players     [A, B, C]
+                                                      holder      A
+        设备 B   ·   .12    GET     /state    ↔
+                                                      round       0
+                                                      session     当前对局ID
+
+
+        设备 C   ·   .13    GET     /state    ↔               本组网桥地址 : 8080
+
+
+
+  服务端根据请求的源 IP 识别设备身份；本实验使用普通 HTTP 请求，不依赖分布式软总线配对
+
+
+Day 2                                                                             68
+01 课程导入           02 系统编译           03 虚拟组网          04 环境自动化   05 应用开发      06 击鼓传花
+
+
+
+启动本组传花服务端
+先确认两台虚拟机的实际 IP；--players 按传花顺序填写，排在第一位的设备初始持花
+
+
+   Linux / Bash                                                   服务端
+                                                                  保持运行服务端的终端开启，
+   ./ohctl vm list --bridge "$B" --json                           服务仅监听本组网桥的 IPv4
+                                                                  地址与 8080 端口
+   # 两台起步，第三台可在末尾追加地址
+   python3 flower-server/server.py --bridge "$B" \
+     --players "$P.11" "$P.12"
+                                                                  客户端
+                                                                  在两台设备上输入服务地址
+                                                                  http://网桥地址:8080，
+                                                                  点击 GET /state 测试连接
+
+
+
+
+  未在 --players 名单中的 IP 请求会返回 403；验收时请从虚拟机内发起请求，不要用宿主机代替
+
+
+Day 2                                                                                  69
+01 课程导入               02 系统编译          03 虚拟组网     04 环境自动化   05 应用开发      06 击鼓传花
+
+
+
+读取状态接口：GET /state
+各台设备定时请求同一个 GET /state 接口，下方为第一台设备收到的 JSON 响应示例
+
+
+   GET /state   /   JSON 示例                                     界面显示内容
+                                                                展示本机 IP、持花人和轮次；
+   {                                                            me 与 holder 相同时显示花朵，
+        "me": "10.43.7.11",                                     否则显示等待接收
+        "players": ["10.43.7.11", "10.43.7.12"],
+        "holder": "10.43.7.11",
+        "session": "a2c9...",
+        "round": 0                                              多机响应差异
+   }                                                            第二台收到的 holder 和 round
+                                                                与第一台相同，仅 me 字段变为
+                                                                第二台自身的 IP 地址
+
+
+
+
+  建议每隔约 800 ms 轮询一次，离开页面时销毁定时器；运行前确认已配置 INTERNET 权限
+
+
+Day 2                                                                                   70
+01 课程导入               02 系统编译         03 虚拟组网   04 环境自动化   05 应用开发       06 击鼓传花
+
+
+
+传递花朵接口：POST /pass
+点击传花时提交刚读到的 session 与 round，由服务端统一决定下一位持花设备
+
+
+   HTTP   /   传递协议                                           请求校验条件
+                                                             请求源 IP 必须是当前持花人，
+   POST /pass                                                且 session 与 round 均匹配，
+   Content-Type: application/json                            服务端加锁更新到下一台
+   {"session":"a2c9...", "round":0}
+
+   200    OK                                                 处理重复点击
+   409    Conflict                                           请求发送期间先禁用按钮；
+   403    Forbidden                                          过期的旧请求会返回 409，
+                                                             名单外设备访问返回 403
+
+
+
+
+  服务端同一时刻只维护一个持花人；受网络与轮询间隔影响，两块屏幕刷新存在短暂时间差属正常现象
+
+
+Day 2                                                                                 71
+01 课程导入        02 系统编译    03 虚拟组网     04 环境自动化    05 应用开发       06 击鼓传花
+
+
+
+练习 4：实现多设备击鼓传花
+将以下需求发给 Agent，先完成两台设备之间的完整传花闭环，再尝试扩展功能
+
+
+    发给 Agent 的任务
+
+
+    使用 oh-lab 核对【桥名】与【VM 名单】，再用 oh-app 开发 .cache/my-flower 工程
+
+    对接现有的 /state 与 /pass 接口，在界面显示本机 IP、轮次和持花人，仅持花设备可点击
+
+    点击后传给下一台，最后一台点完回到第一台；连续点击不能跳人，断网时界面给出提示
+
+    先给出修改方案再改代码；打包一个 HAP 安装到所有目标设备，并逐台核对传花效果
+
+
+
+
+  界面布局可自由设计；建议先把两台循环传花调通，再添加动画、音效或接入第三台设备
+
+
+Day 2                                                                     72
+01 课程导入    02 系统编译      03 虚拟组网    04 环境自动化       05 应用开发       06 击鼓传花
+
+
+
+多机联调与验收清单
+同时打开所有设备的画面，对照记录本机 IP、轮次和持花人，每次点击后等待一轮刷新再核对
+
+
+ 测试动作            期望结果                         失败先查
+
+ 打开所有客户端         第一台可点击，其余显示等待                设备 IP、玩家名单与服务 URL
+
+ 点击第一台           轮次 +1，第二台显示花朵                POST 状态码与定时轮询逻辑
+
+ 连续点击或重发         同一轮次仅生效一次                    请求体是否携带 session 与 round
+
+ 点击最后一台          花朵传回第一台，轮次继续 +1              名单顺序与循环取模下标
+
+ 暂停服务端进程         界面提示断线；重启后进入新局               定时器清理、异常处理与新 session
+
+
+  教学服务端状态保存在内存中，未做持久化；重启服务会生成新的 session 开启新局
+
+
+Day 2                                                                     73
+01 课程导入      02 系统编译    03 虚拟组网   04 环境自动化   05 应用开发     06 击鼓传花
+
+
+
+进阶扩展练习
+基础版验收通过后，可以选一个清晰的小功能，想好预期效果后再让 Agent 实现
+
+
+
+  01                      02                   03
+
+  随机传递                    真正的击鼓传花              接入第三台设备
+  启动服务端时加上 --shuffle，     增加随机停鼓倒计时，           用 oh-lab 新增第三台虚拟机，
+  多次点击，测试每次是否都会           由服务端统一判定本轮结果，        重启服务端并追加新设备 IP，
+  随机传给另一台设备               所有屏幕同步展示最终持花人        无需重编 HAP 直接三机传花
+
+
+
+
+  --shuffle 随机模式服务端已内置支持；倒计时、鼓声提示与淘汰规则可自行扩展实现
+
+
+Day 2                                                               74
+01 课程导入           02 系统编译           03 虚拟组网   04 环境自动化   05 应用开发      06 击鼓传花
+
+
+
+实验结束：按顺序清理资源
+先保存好代码与实验记录并停止传花服务端；核对网桥名后，对本组每台 VM 依次执行前两行命令
+
+
+   Linux / Bash                                            保留虚拟机磁盘
+                                                           vm stop 仅结束 QEMU 进程，
+   # 确认 VM 与 TAP 均属于本组且一一对应                                不会删除独立磁盘文件；
+   ./ohctl vm stop "$VM" --bridge "$B"                     执行前请核对名称避免误操作
+   ./ohctl tap delete "$T" --bridge "$B"
+
+   # 所有 VM 已停止且 ports 为空后，再停 DHCP 并删网桥
+   ./ohctl net inspect --bridge "$B"                       下次继续使用
+   ./ohctl dhcp stop --bridge "$B"                         删除网桥会一并清理固定租约；
+   ./ohctl net delete --bridge "$B"                        下次重建网桥、TAP 并预留 IP
+                                                           后，可直接复用原有实例目录
+
+
+
+
+  清理顺序：先停虚拟机并删除 TAP，确认桥上无挂载端口后再停止 DHCP、删除网桥
+
+
+Day 2                                                                             75
+01 课程导入     02 系统编译        03 虚拟组网            04 环境自动化         05 应用开发           06 击鼓传花
+
+
+
+课程仓库与配套资源
+点击下方卡片名称即可打开对应链接；课程脚本、参考实现与系统镜像分目录存放
+
+
+  课程仓库与脚本 ↗                     eduoh、ohctl、skills/、flower-app/、flower-server/
+
+
+
+  应用结构参考 ↗                      工程入口、页面代码与目录结构说明
+
+
+
+  系统镜像 · 百度网盘 ↗                 x86_64   /   提取码：hq43
+
+
+
+  系统镜像 · 交大云盘 ↗                 x86_64   /   提取码：vffs
+
+
+
+  实验操作单：labs/02-学生操作单.md    ·     参考客户端：flower-app        ·   服务端：flower-server
+
+
+Day 2                                                                                      76
+OPENHARMONY   /    DAY 2
+
+
+
+课程小结
+
+oh-lab            将虚拟机接入本组网桥，分配固定 IP 并验证网络互通
+
+
+oh-app            一次编译签名，将同一份 HAP 安装到指定的目标设备
+
+
+击鼓传花              服务端统一维护传花状态，各台设备轮询状态并刷新界面
+
+
+
+Agent 负责辅助搭建环境和部署应用；应用运行后，多台设备通过服务端同步状态
+

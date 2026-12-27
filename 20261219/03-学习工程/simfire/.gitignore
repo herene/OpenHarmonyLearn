@@ -1,0 +1,6 @@
+deepseek.local.key
+*.local.key
+*.local.json
+local.properties
+__pycache__/
+*.pyc
